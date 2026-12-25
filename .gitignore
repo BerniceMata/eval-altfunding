@@ -1,0 +1,5 @@
+node_modules/
+email_draft.md
+private/
+*.log
+.promptfoo/
