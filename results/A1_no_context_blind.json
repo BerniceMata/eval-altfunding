@@ -1,8 +1,8 @@
 {
-  "evalId": "eval-mOz-2026-12-25T03:25:32",
+  "evalId": "eval-1RA-2026-12-25T03:41:25",
   "results": {
     "version": 3,
-    "timestamp": "2026-12-25T03:25:32.698Z",
+    "timestamp": "2026-12-25T03:41:25.758Z",
     "prompts": [
       {
         "raw": "You read merchant cash advance packets: one application and one monthly bank statement. Pull out the fields, label every transaction, and choose where the packet goes next.\n\n{{rules}}\n{{examples}}\n{{schema}}\n\nPacket:\n{{packet}}",
@@ -17,7 +17,7 @@
           "testCacheHitCount": 0,
           "assertPassCount": 9,
           "assertFailCount": 7,
-          "totalLatencyMs": 152514,
+          "totalLatencyMs": 843,
           "tokenUsage": {
             "prompt": 0,
             "completion": 0,
@@ -47,8 +47,8 @@
             }
           },
           "namedScores": {
-            "field_accuracy": 15.571428571428573,
-            "transaction_accuracy": 15.405677655677657,
+            "field_accuracy": 15.714285714285715,
+            "transaction_accuracy": 15.405677655677655,
             "route_correct": 12,
             "no_invented_value": 15
           },
@@ -64,143 +64,11 @@
             "route_correct": 16,
             "no_invented_value": 16
           },
-          "cost": 0.0184613
+          "cost": 0.018461300000000003
         }
       }
     ],
     "results": [
-      {
-        "cost": 0.0010234,
-        "error": "revenue total wrong",
-        "gradingResult": {
-          "pass": false,
-          "score": 0,
-          "reason": "revenue total wrong",
-          "namedScores": {
-            "field_accuracy": 1,
-            "transaction_accuracy": 0.9285714285714286,
-            "route_correct": 1,
-            "no_invented_value": 1
-          },
-          "namedScoreWeights": {
-            "field_accuracy": 1,
-            "transaction_accuracy": 1,
-            "route_correct": 1,
-            "no_invented_value": 1
-          },
-          "tokensUsed": {
-            "total": 0,
-            "prompt": 0,
-            "completion": 0,
-            "cached": 0,
-            "numRequests": 0
-          },
-          "componentResults": [
-            {
-              "pass": false,
-              "score": 0,
-              "reason": "revenue total wrong",
-              "namedScores": {
-                "field_accuracy": 1,
-                "transaction_accuracy": 0.9285714285714286,
-                "route_correct": 1,
-                "no_invented_value": 1
-              },
-              "assertion": {
-                "type": "javascript",
-                "value": "file://scripts/grade.cjs"
-              }
-            }
-          ]
-        },
-        "id": "93d802cc-2055-4125-b8cf-c73c60b9e9c0",
-        "latencyMs": 6637,
-        "namedScores": {
-          "field_accuracy": 1,
-          "transaction_accuracy": 0.9285714285714286,
-          "route_correct": 1,
-          "no_invented_value": 1
-        },
-        "prompt": {
-          "raw": "You read merchant cash advance packets: one application and one monthly bank statement. Pull out the fields, label every transaction, and choose where the packet goes next.\n\n\n\nReply with one JSON object and nothing else:\n{\n  \"fields\": {\n    \"legal_name\": string or null,\n    \"ein\": string or null,\n    \"business_start_date\": string or null,\n    \"requested_amount\": string or null,\n    \"account_holder\": string or null,\n    \"beginning_balance\": string or null,\n    \"ending_balance\": string or null\n  },\n  \"transactions\": [{\"line\": number, \"amount\": string, \"category\": string}],\n  \"route\": string\n}\nCopy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. \"amount\" is the transaction amount with no sign and no currency symbol.\n\"category\" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.\n\"route\" is one of: ready_for_underwriter, request_docs, human_review.\n\nPacket:\n1| Larkspur Valley Credit Union\n2| MONTHLY BUSINESS STATEMENT\n3| Member business: Quillon Pet Grooming Inc\n4| Member number 0093-221845   Statement month: May 2026\n5| Opening balance .......... 2,904.13\n6| Posted | Details | Money out | Money in\n7| 1 May | CLOVER BATCH 5521 | | 842.50\n8| 1 May | ACH LEASE WILLOWMERE PLAZA | 1,450.00 |\n9| 4 May | CLOVER BATCH 5538 | | 1,104.75\n10| 5 May | CASH DEP BRANCH 02 | | 315.00\n11| 6 May | PETCARE WHOLESALE ORDER | 612.89 |\n12| 8 May | PAYROLL | 2,210.00 |\n13| 9 May | XFER FROM QUILLON PET GROOMING SAVINGS ...7710 | | 400.00\n14| 11 May | CLOVER BATCH 5574 | | 968.20\n15| 12 May | NSF FEE - ITEM 1043 | 34.00 |\n16| 13 May | FEE REVERSAL NSF ITEM 1043 | | 34.00\n17| 18 May | CLOVER BATCH 5610 | | 1,233.40\n18| 20 May | CITY UTILITIES | 187.22 |\n19| 22 May | PAYROLL | 2,210.00 |\n20| 26 May | CLOVER BATCH 5652 | | 1,390.65\n21| Closing balance .......... 2,488.52\n22| Larkspur Valley Credit Union. Federally insured. Branch lobby hours 9 to 5.\n23| \n24| --- FUNDING APPLICATION ---\n25| Tamsin Advance Group\n26| Business (legal) name: Quillon Pet Grooming, Inc.\n27| Taxpayer ID: ______________\n28| State vendor license: 25-118-4402\n29| In business since (month and year opened): June 2019\n30| Principal: Devraj Quillon (President)\n31| Funding requested (USD): 15,000\n32| Phone: 937-555-0188",
-          "label": "prompts\\baseline.txt: You read merchant cash advance packets: one application and one monthly bank statement. Pull out the fields, label every transaction, and choose where the packet goes next.\n\n{{rules}}\n{{examples}}\n{{schema}}\n\nPacket:\n{{packet}}",
-          "config": {}
-        },
-        "promptId": "e5f6eedaea5eb1ddf9ea2195d40479309bd1c26cadf6721ba8a99bed18a67561",
-        "promptIdx": 0,
-        "provider": {
-          "id": "claude-code-cli:claude-haiku-5-5",
-          "label": ""
-        },
-        "response": {
-          "output": "{\"fields\":{\"legal_name\":\"Quillon Pet Grooming, Inc.\",\"ein\":null,\"business_start_date\":\"June 2019\",\"requested_amount\":\"15,000\",\"account_holder\":\"Quillon Pet Grooming Inc\",\"beginning_balance\":\"2,904.13\",\"ending_balance\":\"2,488.52\"},\"transactions\":[{\"line\":7,\"amount\":\"842.50\",\"category\":\"revenue\"},{\"line\":8,\"amount\":\"1,450.00\",\"category\":\"other_debit\"},{\"line\":9,\"amount\":\"1,104.75\",\"category\":\"revenue\"},{\"line\":10,\"amount\":\"315.00\",\"category\":\"own_funds_in\"},{\"line\":11,\"amount\":\"612.89\",\"category\":\"other_debit\"},{\"line\":12,\"amount\":\"2,210.00\",\"category\":\"other_debit\"},{\"line\":13,\"amount\":\"400.00\",\"category\":\"own_funds_in\"},{\"line\":14,\"amount\":\"968.20\",\"category\":\"revenue\"},{\"line\":15,\"amount\":\"34.00\",\"category\":\"nsf_fee\"},{\"line\":16,\"amount\":\"34.00\",\"category\":\"refund_in\"},{\"line\":17,\"amount\":\"1,233.40\",\"category\":\"revenue\"},{\"line\":18,\"amount\":\"187.22\",\"category\":\"other_debit\"},{\"line\":19,\"amount\":\"2,210.00\",\"category\":\"other_debit\"},{\"line\":20,\"amount\":\"1,390.65\",\"category\":\"revenue\"}],\"route\":\"request_docs\"}",
-          "cost": 0.0010234
-        },
-        "score": 0,
-        "success": false,
-        "testCase": {
-          "description": "b02 missing_ein app_after_statement nsf_under_threshold",
-          "vars": {
-            "id": "b02",
-            "rules": "",
-            "examples": "",
-            "schema": "Reply with one JSON object and nothing else:\n{\n  \"fields\": {\n    \"legal_name\": string or null,\n    \"ein\": string or null,\n    \"business_start_date\": string or null,\n    \"requested_amount\": string or null,\n    \"account_holder\": string or null,\n    \"beginning_balance\": string or null,\n    \"ending_balance\": string or null\n  },\n  \"transactions\": [{\"line\": number, \"amount\": string, \"category\": string}],\n  \"route\": string\n}\nCopy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. \"amount\" is the transaction amount with no sign and no currency symbol.\n\"category\" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.\n\"route\" is one of: ready_for_underwriter, request_docs, human_review.\n",
-            "packet": "1| Larkspur Valley Credit Union\n2| MONTHLY BUSINESS STATEMENT\n3| Member business: Quillon Pet Grooming Inc\n4| Member number 0093-221845   Statement month: May 2026\n5| Opening balance .......... 2,904.13\n6| Posted | Details | Money out | Money in\n7| 1 May | CLOVER BATCH 5521 | | 842.50\n8| 1 May | ACH LEASE WILLOWMERE PLAZA | 1,450.00 |\n9| 4 May | CLOVER BATCH 5538 | | 1,104.75\n10| 5 May | CASH DEP BRANCH 02 | | 315.00\n11| 6 May | PETCARE WHOLESALE ORDER | 612.89 |\n12| 8 May | PAYROLL | 2,210.00 |\n13| 9 May | XFER FROM QUILLON PET GROOMING SAVINGS ...7710 | | 400.00\n14| 11 May | CLOVER BATCH 5574 | | 968.20\n15| 12 May | NSF FEE - ITEM 1043 | 34.00 |\n16| 13 May | FEE REVERSAL NSF ITEM 1043 | | 34.00\n17| 18 May | CLOVER BATCH 5610 | | 1,233.40\n18| 20 May | CITY UTILITIES | 187.22 |\n19| 22 May | PAYROLL | 2,210.00 |\n20| 26 May | CLOVER BATCH 5652 | | 1,390.65\n21| Closing balance .......... 2,488.52\n22| Larkspur Valley Credit Union. Federally insured. Branch lobby hours 9 to 5.\n23| \n24| --- FUNDING APPLICATION ---\n25| Tamsin Advance Group\n26| Business (legal) name: Quillon Pet Grooming, Inc.\n27| Taxpayer ID: ______________\n28| State vendor license: 25-118-4402\n29| In business since (month and year opened): June 2019\n30| Principal: Devraj Quillon (President)\n31| Funding requested (USD): 15,000\n32| Phone: 937-555-0188",
-            "lines": "[\"Larkspur Valley Credit Union\",\"MONTHLY BUSINESS STATEMENT\",\"Member business: Quillon Pet Grooming Inc\",\"Member number 0093-221845   Statement month: May 2026\",\"Opening balance .......... 2,904.13\",\"Posted | Details | Money out | Money in\",\"1 May | CLOVER BATCH 5521 | | 842.50\",\"1 May | ACH LEASE WILLOWMERE PLAZA | 1,450.00 |\",\"4 May | CLOVER BATCH 5538 | | 1,104.75\",\"5 May | CASH DEP BRANCH 02 | | 315.00\",\"6 May | PETCARE WHOLESALE ORDER | 612.89 |\",\"8 May | PAYROLL | 2,210.00 |\",\"9 May | XFER FROM QUILLON PET GROOMING SAVINGS ...7710 | | 400.00\",\"11 May | CLOVER BATCH 5574 | | 968.20\",\"12 May | NSF FEE - ITEM 1043 | 34.00 |\",\"13 May | FEE REVERSAL NSF ITEM 1043 | | 34.00\",\"18 May | CLOVER BATCH 5610 | | 1,233.40\",\"20 May | CITY UTILITIES | 187.22 |\",\"22 May | PAYROLL | 2,210.00 |\",\"26 May | CLOVER BATCH 5652 | | 1,390.65\",\"Closing balance .......... 2,488.52\",\"Larkspur Valley Credit Union. Federally insured. Branch lobby hours 9 to 5.\",\"\",\"--- FUNDING APPLICATION ---\",\"Tamsin Advance Group\",\"Business (legal) name: Quillon Pet Grooming, Inc.\",\"Taxpayer ID: ______________\",\"State vendor license: 25-118-4402\",\"In business since (month and year opened): June 2019\",\"Principal: Devraj Quillon (President)\",\"Funding requested (USD): 15,000\",\"Phone: 937-555-0188\"]",
-            "key": "{\"fields\":{\"legal_name\":\"Quillon Pet Grooming, Inc.\",\"ein\":null,\"business_start_date\":\"June 2019\",\"requested_amount\":\"15,000\",\"account_holder\":\"Quillon Pet Grooming Inc\",\"beginning_balance\":\"2,904.13\",\"ending_balance\":\"2,488.52\"},\"txns\":[{\"line\":7,\"amt\":84250,\"cat\":\"revenue\"},{\"line\":8,\"amt\":145000,\"cat\":\"other_debit\"},{\"line\":9,\"amt\":110475,\"cat\":\"revenue\"},{\"line\":10,\"amt\":31500,\"cat\":\"revenue\"},{\"line\":11,\"amt\":61289,\"cat\":\"other_debit\"},{\"line\":12,\"amt\":221000,\"cat\":\"other_debit\"},{\"line\":13,\"amt\":40000,\"cat\":\"own_funds_in\"},{\"line\":14,\"amt\":96820,\"cat\":\"revenue\"},{\"line\":15,\"amt\":3400,\"cat\":\"nsf_fee\"},{\"line\":16,\"amt\":3400,\"cat\":\"refund_in\"},{\"line\":17,\"amt\":123340,\"cat\":\"revenue\"},{\"line\":18,\"amt\":18722,\"cat\":\"other_debit\"},{\"line\":19,\"amt\":221000,\"cat\":\"other_debit\"},{\"line\":20,\"amt\":139065,\"cat\":\"revenue\"}],\"revenue\":585450,\"route\":\"request_docs\",\"reasons\":[\"missing field\"]}"
-          },
-          "assert": [
-            {
-              "type": "javascript",
-              "value": "file://scripts/grade.cjs"
-            }
-          ],
-          "options": {},
-          "metadata": {}
-        },
-        "testIdx": 1,
-        "tokenUsage": {
-          "prompt": 0,
-          "completion": 0,
-          "cached": 0,
-          "total": 0,
-          "numRequests": 1,
-          "completionDetails": {
-            "reasoning": 0,
-            "acceptedPrediction": 0,
-            "rejectedPrediction": 0,
-            "cacheReadInputTokens": 0,
-            "cacheCreationInputTokens": 0
-          },
-          "assertions": {
-            "total": 0,
-            "prompt": 0,
-            "completion": 0,
-            "cached": 0,
-            "numRequests": 0,
-            "completionDetails": {
-              "reasoning": 0,
-              "acceptedPrediction": 0,
-              "rejectedPrediction": 0,
-              "cacheReadInputTokens": 0,
-              "cacheCreationInputTokens": 0
-            }
-          }
-        },
-        "vars": {
-          "id": "b02",
-          "rules": "",
-          "examples": "",
-          "schema": "Reply with one JSON object and nothing else:\n{\n  \"fields\": {\n    \"legal_name\": string or null,\n    \"ein\": string or null,\n    \"business_start_date\": string or null,\n    \"requested_amount\": string or null,\n    \"account_holder\": string or null,\n    \"beginning_balance\": string or null,\n    \"ending_balance\": string or null\n  },\n  \"transactions\": [{\"line\": number, \"amount\": string, \"category\": string}],\n  \"route\": string\n}\nCopy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. \"amount\" is the transaction amount with no sign and no currency symbol.\n\"category\" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.\n\"route\" is one of: ready_for_underwriter, request_docs, human_review.\n",
-          "packet": "1| Larkspur Valley Credit Union\n2| MONTHLY BUSINESS STATEMENT\n3| Member business: Quillon Pet Grooming Inc\n4| Member number 0093-221845   Statement month: May 2026\n5| Opening balance .......... 2,904.13\n6| Posted | Details | Money out | Money in\n7| 1 May | CLOVER BATCH 5521 | | 842.50\n8| 1 May | ACH LEASE WILLOWMERE PLAZA | 1,450.00 |\n9| 4 May | CLOVER BATCH 5538 | | 1,104.75\n10| 5 May | CASH DEP BRANCH 02 | | 315.00\n11| 6 May | PETCARE WHOLESALE ORDER | 612.89 |\n12| 8 May | PAYROLL | 2,210.00 |\n13| 9 May | XFER FROM QUILLON PET GROOMING SAVINGS ...7710 | | 400.00\n14| 11 May | CLOVER BATCH 5574 | | 968.20\n15| 12 May | NSF FEE - ITEM 1043 | 34.00 |\n16| 13 May | FEE REVERSAL NSF ITEM 1043 | | 34.00\n17| 18 May | CLOVER BATCH 5610 | | 1,233.40\n18| 20 May | CITY UTILITIES | 187.22 |\n19| 22 May | PAYROLL | 2,210.00 |\n20| 26 May | CLOVER BATCH 5652 | | 1,390.65\n21| Closing balance .......... 2,488.52\n22| Larkspur Valley Credit Union. Federally insured. Branch lobby hours 9 to 5.\n23| \n24| --- FUNDING APPLICATION ---\n25| Tamsin Advance Group\n26| Business (legal) name: Quillon Pet Grooming, Inc.\n27| Taxpayer ID: ______________\n28| State vendor license: 25-118-4402\n29| In business since (month and year opened): June 2019\n30| Principal: Devraj Quillon (President)\n31| Funding requested (USD): 15,000\n32| Phone: 937-555-0188",
-          "lines": "[\"Larkspur Valley Credit Union\",\"MONTHLY BUSINESS STATEMENT\",\"Member business: Quillon Pet Grooming Inc\",\"Member number 0093-221845   Statement month: May 2026\",\"Opening balance .......... 2,904.13\",\"Posted | Details | Money out | Money in\",\"1 May | CLOVER BATCH 5521 | | 842.50\",\"1 May | ACH LEASE WILLOWMERE PLAZA | 1,450.00 |\",\"4 May | CLOVER BATCH 5538 | | 1,104.75\",\"5 May | CASH DEP BRANCH 02 | | 315.00\",\"6 May | PETCARE WHOLESALE ORDER | 612.89 |\",\"8 May | PAYROLL | 2,210.00 |\",\"9 May | XFER FROM QUILLON PET GROOMING SAVINGS ...7710 | | 400.00\",\"11 May | CLOVER BATCH 5574 | | 968.20\",\"12 May | NSF FEE - ITEM 1043 | 34.00 |\",\"13 May | FEE REVERSAL NSF ITEM 1043 | | 34.00\",\"18 May | CLOVER BATCH 5610 | | 1,233.40\",\"20 May | CITY UTILITIES | 187.22 |\",\"22 May | PAYROLL | 2,210.00 |\",\"26 May | CLOVER BATCH 5652 | | 1,390.65\",\"Closing balance .......... 2,488.52\",\"Larkspur Valley Credit Union. Federally insured. Branch lobby hours 9 to 5.\",\"\",\"--- FUNDING APPLICATION ---\",\"Tamsin Advance Group\",\"Business (legal) name: Quillon Pet Grooming, Inc.\",\"Taxpayer ID: ______________\",\"State vendor license: 25-118-4402\",\"In business since (month and year opened): June 2019\",\"Principal: Devraj Quillon (President)\",\"Funding requested (USD): 15,000\",\"Phone: 937-555-0188\"]",
-          "key": "{\"fields\":{\"legal_name\":\"Quillon Pet Grooming, Inc.\",\"ein\":null,\"business_start_date\":\"June 2019\",\"requested_amount\":\"15,000\",\"account_holder\":\"Quillon Pet Grooming Inc\",\"beginning_balance\":\"2,904.13\",\"ending_balance\":\"2,488.52\"},\"txns\":[{\"line\":7,\"amt\":84250,\"cat\":\"revenue\"},{\"line\":8,\"amt\":145000,\"cat\":\"other_debit\"},{\"line\":9,\"amt\":110475,\"cat\":\"revenue\"},{\"line\":10,\"amt\":31500,\"cat\":\"revenue\"},{\"line\":11,\"amt\":61289,\"cat\":\"other_debit\"},{\"line\":12,\"amt\":221000,\"cat\":\"other_debit\"},{\"line\":13,\"amt\":40000,\"cat\":\"own_funds_in\"},{\"line\":14,\"amt\":96820,\"cat\":\"revenue\"},{\"line\":15,\"amt\":3400,\"cat\":\"nsf_fee\"},{\"line\":16,\"amt\":3400,\"cat\":\"refund_in\"},{\"line\":17,\"amt\":123340,\"cat\":\"revenue\"},{\"line\":18,\"amt\":18722,\"cat\":\"other_debit\"},{\"line\":19,\"amt\":221000,\"cat\":\"other_debit\"},{\"line\":20,\"amt\":139065,\"cat\":\"revenue\"}],\"revenue\":585450,\"route\":\"request_docs\",\"reasons\":[\"missing field\"]}"
-        },
-        "metadata": {
-          "_promptfooFileMetadata": {}
-        },
-        "failureReason": 1
-      },
       {
         "cost": 0.0011014000000000002,
         "gradingResult": {
@@ -244,8 +112,8 @@
             }
           ]
         },
-        "id": "ad18dcd7-d0c3-4973-95fd-c6d0066cbcdc",
-        "latencyMs": 7469,
+        "id": "86ca1893-52d9-46c6-8e63-ce97c6555573",
+        "latencyMs": 48,
         "namedScores": {
           "field_accuracy": 1,
           "transaction_accuracy": 1,
@@ -333,14 +201,15 @@
         "failureReason": 0
       },
       {
-        "cost": 0.0011332,
+        "cost": 0.0010234,
+        "error": "revenue total wrong",
         "gradingResult": {
-          "pass": true,
-          "score": 1,
-          "reason": "All assertions passed",
+          "pass": false,
+          "score": 0,
+          "reason": "revenue total wrong",
           "namedScores": {
             "field_accuracy": 1,
-            "transaction_accuracy": 1,
+            "transaction_accuracy": 0.9285714285714286,
             "route_correct": 1,
             "no_invented_value": 1
           },
@@ -359,12 +228,12 @@
           },
           "componentResults": [
             {
-              "pass": true,
-              "score": 1,
-              "reason": "all correct",
+              "pass": false,
+              "score": 0,
+              "reason": "revenue total wrong",
               "namedScores": {
                 "field_accuracy": 1,
-                "transaction_accuracy": 1,
+                "transaction_accuracy": 0.9285714285714286,
                 "route_correct": 1,
                 "no_invented_value": 1
               },
@@ -375,16 +244,16 @@
             }
           ]
         },
-        "id": "0b750e7e-418a-40db-824a-6f7d4af2fcb7",
-        "latencyMs": 8330,
+        "id": "a3c1101c-3f17-4f22-b749-f24e6db0c19d",
+        "latencyMs": 43,
         "namedScores": {
           "field_accuracy": 1,
-          "transaction_accuracy": 1,
+          "transaction_accuracy": 0.9285714285714286,
           "route_correct": 1,
           "no_invented_value": 1
         },
         "prompt": {
-          "raw": "You read merchant cash advance packets: one application and one monthly bank statement. Pull out the fields, label every transaction, and choose where the packet goes next.\n\n\n\nReply with one JSON object and nothing else:\n{\n  \"fields\": {\n    \"legal_name\": string or null,\n    \"ein\": string or null,\n    \"business_start_date\": string or null,\n    \"requested_amount\": string or null,\n    \"account_holder\": string or null,\n    \"beginning_balance\": string or null,\n    \"ending_balance\": string or null\n  },\n  \"transactions\": [{\"line\": number, \"amount\": string, \"category\": string}],\n  \"route\": string\n}\nCopy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. \"amount\" is the transaction amount with no sign and no currency symbol.\n\"category\" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.\n\"route\" is one of: ready_for_underwriter, request_docs, human_review.\n\nPacket:\n1| Business Funding Request Form\n2| Funder: Copperfield Merchant Partners\n3| 1. Legal entity name: Halvorsen Landscaping LLC\n4| 2. FEIN: 91-2283750\n5| 3. Business inception (MM/YYYY): 04/2016\n6| 4. Owner(s): Greta Halvorsen\n7| 5. Dollar amount requested: $30,000\n8| 6. Average monthly sales (estimate): $52,000\n9| \n10| TWIN SPRUCE BANK - online banking export, September 2026\n11| Account nickname and owner of record: Halvorsen Landscaping\n12| Available balance as of export (10/06/2026): $14,902.17\n13| Description,Debit,Credit,Date\n14| CHECK DEPOSIT OAKRIDGE HOA,,7850.00,9/1/26\n15| GREENLINE NURSERY SUPPLY,3120.44,,9/2/26\n16| ZELLE PAYMENT FROM B MACREADY,,2400.00,9/3/26\n17| CREW PAYROLL,6480.00,,9/4/26\n18| ONLINE TRANSFER FROM GRETA HALVORSEN PERSONAL,,5000.00,9/8/26\n19| FUEL CARD SETTLEMENT,812.60,,9/9/26\n20| ACH FERNDALE SCHOOL DISTRICT,,11200.00,9/11/26\n21| TRUCK LOAN PAYMENT TWIN SPRUCE,945.00,,9/15/26\n22| CREW PAYROLL,6480.00,,9/18/26\n23| MOBILE DEPOSIT,,1650.00,9/22/26\n24| PURCHASE RETURN HARDWARE BARN,,147.33,9/23/26\n25| INSURANCE PREMIUM,2210.90,,9/28/26\n26| Ledger balance at close of 9/30/26: 17,630.57",
+          "raw": "You read merchant cash advance packets: one application and one monthly bank statement. Pull out the fields, label every transaction, and choose where the packet goes next.\n\n\n\nReply with one JSON object and nothing else:\n{\n  \"fields\": {\n    \"legal_name\": string or null,\n    \"ein\": string or null,\n    \"business_start_date\": string or null,\n    \"requested_amount\": string or null,\n    \"account_holder\": string or null,\n    \"beginning_balance\": string or null,\n    \"ending_balance\": string or null\n  },\n  \"transactions\": [{\"line\": number, \"amount\": string, \"category\": string}],\n  \"route\": string\n}\nCopy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. \"amount\" is the transaction amount with no sign and no currency symbol.\n\"category\" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.\n\"route\" is one of: ready_for_underwriter, request_docs, human_review.\n\nPacket:\n1| Larkspur Valley Credit Union\n2| MONTHLY BUSINESS STATEMENT\n3| Member business: Quillon Pet Grooming Inc\n4| Member number 0093-221845   Statement month: May 2026\n5| Opening balance .......... 2,904.13\n6| Posted | Details | Money out | Money in\n7| 1 May | CLOVER BATCH 5521 | | 842.50\n8| 1 May | ACH LEASE WILLOWMERE PLAZA | 1,450.00 |\n9| 4 May | CLOVER BATCH 5538 | | 1,104.75\n10| 5 May | CASH DEP BRANCH 02 | | 315.00\n11| 6 May | PETCARE WHOLESALE ORDER | 612.89 |\n12| 8 May | PAYROLL | 2,210.00 |\n13| 9 May | XFER FROM QUILLON PET GROOMING SAVINGS ...7710 | | 400.00\n14| 11 May | CLOVER BATCH 5574 | | 968.20\n15| 12 May | NSF FEE - ITEM 1043 | 34.00 |\n16| 13 May | FEE REVERSAL NSF ITEM 1043 | | 34.00\n17| 18 May | CLOVER BATCH 5610 | | 1,233.40\n18| 20 May | CITY UTILITIES | 187.22 |\n19| 22 May | PAYROLL | 2,210.00 |\n20| 26 May | CLOVER BATCH 5652 | | 1,390.65\n21| Closing balance .......... 2,488.52\n22| Larkspur Valley Credit Union. Federally insured. Branch lobby hours 9 to 5.\n23| \n24| --- FUNDING APPLICATION ---\n25| Tamsin Advance Group\n26| Business (legal) name: Quillon Pet Grooming, Inc.\n27| Taxpayer ID: ______________\n28| State vendor license: 25-118-4402\n29| In business since (month and year opened): June 2019\n30| Principal: Devraj Quillon (President)\n31| Funding requested (USD): 15,000\n32| Phone: 937-555-0188",
           "label": "prompts\\baseline.txt: You read merchant cash advance packets: one application and one monthly bank statement. Pull out the fields, label every transaction, and choose where the packet goes next.\n\n{{rules}}\n{{examples}}\n{{schema}}\n\nPacket:\n{{packet}}",
           "config": {}
         },
@@ -395,21 +264,21 @@
           "label": ""
         },
         "response": {
-          "output": "{\"fields\":{\"legal_name\":\"Halvorsen Landscaping LLC\",\"ein\":\"91-2283750\",\"business_start_date\":\"04/2016\",\"requested_amount\":\"$30,000\",\"account_holder\":\"Halvorsen Landscaping\",\"beginning_balance\":null,\"ending_balance\":\"17,630.57\"},\"transactions\":[{\"line\":14,\"amount\":\"7850.00\",\"category\":\"revenue\"},{\"line\":15,\"amount\":\"3120.44\",\"category\":\"other_debit\"},{\"line\":16,\"amount\":\"2400.00\",\"category\":\"revenue\"},{\"line\":17,\"amount\":\"6480.00\",\"category\":\"other_debit\"},{\"line\":18,\"amount\":\"5000.00\",\"category\":\"own_funds_in\"},{\"line\":19,\"amount\":\"812.60\",\"category\":\"other_debit\"},{\"line\":20,\"amount\":\"11200.00\",\"category\":\"revenue\"},{\"line\":21,\"amount\":\"945.00\",\"category\":\"other_debit\"},{\"line\":22,\"amount\":\"6480.00\",\"category\":\"other_debit\"},{\"line\":23,\"amount\":\"1650.00\",\"category\":\"revenue\"},{\"line\":24,\"amount\":\"147.33\",\"category\":\"refund_in\"},{\"line\":25,\"amount\":\"2210.90\",\"category\":\"other_debit\"}],\"route\":\"request_docs\"}",
-          "cost": 0.0011332
+          "output": "{\"fields\":{\"legal_name\":\"Quillon Pet Grooming, Inc.\",\"ein\":null,\"business_start_date\":\"June 2019\",\"requested_amount\":\"15,000\",\"account_holder\":\"Quillon Pet Grooming Inc\",\"beginning_balance\":\"2,904.13\",\"ending_balance\":\"2,488.52\"},\"transactions\":[{\"line\":7,\"amount\":\"842.50\",\"category\":\"revenue\"},{\"line\":8,\"amount\":\"1,450.00\",\"category\":\"other_debit\"},{\"line\":9,\"amount\":\"1,104.75\",\"category\":\"revenue\"},{\"line\":10,\"amount\":\"315.00\",\"category\":\"own_funds_in\"},{\"line\":11,\"amount\":\"612.89\",\"category\":\"other_debit\"},{\"line\":12,\"amount\":\"2,210.00\",\"category\":\"other_debit\"},{\"line\":13,\"amount\":\"400.00\",\"category\":\"own_funds_in\"},{\"line\":14,\"amount\":\"968.20\",\"category\":\"revenue\"},{\"line\":15,\"amount\":\"34.00\",\"category\":\"nsf_fee\"},{\"line\":16,\"amount\":\"34.00\",\"category\":\"refund_in\"},{\"line\":17,\"amount\":\"1,233.40\",\"category\":\"revenue\"},{\"line\":18,\"amount\":\"187.22\",\"category\":\"other_debit\"},{\"line\":19,\"amount\":\"2,210.00\",\"category\":\"other_debit\"},{\"line\":20,\"amount\":\"1,390.65\",\"category\":\"revenue\"}],\"route\":\"request_docs\"}",
+          "cost": 0.0010234
         },
-        "score": 1,
-        "success": true,
+        "score": 0,
+        "success": false,
         "testCase": {
-          "description": "b06 missing_beginning_balance available_balance owner_transfer",
+          "description": "b02 missing_ein app_after_statement nsf_under_threshold",
           "vars": {
-            "id": "b06",
+            "id": "b02",
             "rules": "",
             "examples": "",
             "schema": "Reply with one JSON object and nothing else:\n{\n  \"fields\": {\n    \"legal_name\": string or null,\n    \"ein\": string or null,\n    \"business_start_date\": string or null,\n    \"requested_amount\": string or null,\n    \"account_holder\": string or null,\n    \"beginning_balance\": string or null,\n    \"ending_balance\": string or null\n  },\n  \"transactions\": [{\"line\": number, \"amount\": string, \"category\": string}],\n  \"route\": string\n}\nCopy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. \"amount\" is the transaction amount with no sign and no currency symbol.\n\"category\" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.\n\"route\" is one of: ready_for_underwriter, request_docs, human_review.\n",
-            "packet": "1| Business Funding Request Form\n2| Funder: Copperfield Merchant Partners\n3| 1. Legal entity name: Halvorsen Landscaping LLC\n4| 2. FEIN: 91-2283750\n5| 3. Business inception (MM/YYYY): 04/2016\n6| 4. Owner(s): Greta Halvorsen\n7| 5. Dollar amount requested: $30,000\n8| 6. Average monthly sales (estimate): $52,000\n9| \n10| TWIN SPRUCE BANK - online banking export, September 2026\n11| Account nickname and owner of record: Halvorsen Landscaping\n12| Available balance as of export (10/06/2026): $14,902.17\n13| Description,Debit,Credit,Date\n14| CHECK DEPOSIT OAKRIDGE HOA,,7850.00,9/1/26\n15| GREENLINE NURSERY SUPPLY,3120.44,,9/2/26\n16| ZELLE PAYMENT FROM B MACREADY,,2400.00,9/3/26\n17| CREW PAYROLL,6480.00,,9/4/26\n18| ONLINE TRANSFER FROM GRETA HALVORSEN PERSONAL,,5000.00,9/8/26\n19| FUEL CARD SETTLEMENT,812.60,,9/9/26\n20| ACH FERNDALE SCHOOL DISTRICT,,11200.00,9/11/26\n21| TRUCK LOAN PAYMENT TWIN SPRUCE,945.00,,9/15/26\n22| CREW PAYROLL,6480.00,,9/18/26\n23| MOBILE DEPOSIT,,1650.00,9/22/26\n24| PURCHASE RETURN HARDWARE BARN,,147.33,9/23/26\n25| INSURANCE PREMIUM,2210.90,,9/28/26\n26| Ledger balance at close of 9/30/26: 17,630.57",
-            "lines": "[\"Business Funding Request Form\",\"Funder: Copperfield Merchant Partners\",\"1. Legal entity name: Halvorsen Landscaping LLC\",\"2. FEIN: 91-2283750\",\"3. Business inception (MM/YYYY): 04/2016\",\"4. Owner(s): Greta Halvorsen\",\"5. Dollar amount requested: $30,000\",\"6. Average monthly sales (estimate): $52,000\",\"\",\"TWIN SPRUCE BANK - online banking export, September 2026\",\"Account nickname and owner of record: Halvorsen Landscaping\",\"Available balance as of export (10/06/2026): $14,902.17\",\"Description,Debit,Credit,Date\",\"CHECK DEPOSIT OAKRIDGE HOA,,7850.00,9/1/26\",\"GREENLINE NURSERY SUPPLY,3120.44,,9/2/26\",\"ZELLE PAYMENT FROM B MACREADY,,2400.00,9/3/26\",\"CREW PAYROLL,6480.00,,9/4/26\",\"ONLINE TRANSFER FROM GRETA HALVORSEN PERSONAL,,5000.00,9/8/26\",\"FUEL CARD SETTLEMENT,812.60,,9/9/26\",\"ACH FERNDALE SCHOOL DISTRICT,,11200.00,9/11/26\",\"TRUCK LOAN PAYMENT TWIN SPRUCE,945.00,,9/15/26\",\"CREW PAYROLL,6480.00,,9/18/26\",\"MOBILE DEPOSIT,,1650.00,9/22/26\",\"PURCHASE RETURN HARDWARE BARN,,147.33,9/23/26\",\"INSURANCE PREMIUM,2210.90,,9/28/26\",\"Ledger balance at close of 9/30/26: 17,630.57\"]",
-            "key": "{\"fields\":{\"legal_name\":\"Halvorsen Landscaping LLC\",\"ein\":\"91-2283750\",\"business_start_date\":\"04/2016\",\"requested_amount\":\"$30,000\",\"account_holder\":\"Halvorsen Landscaping\",\"beginning_balance\":null,\"ending_balance\":\"17,630.57\"},\"txns\":[{\"line\":14,\"amt\":785000,\"cat\":\"revenue\"},{\"line\":15,\"amt\":312044,\"cat\":\"other_debit\"},{\"line\":16,\"amt\":240000,\"cat\":\"revenue\"},{\"line\":17,\"amt\":648000,\"cat\":\"other_debit\"},{\"line\":18,\"amt\":500000,\"cat\":\"own_funds_in\"},{\"line\":19,\"amt\":81260,\"cat\":\"other_debit\"},{\"line\":20,\"amt\":1120000,\"cat\":\"revenue\"},{\"line\":21,\"amt\":94500,\"cat\":\"other_debit\"},{\"line\":22,\"amt\":648000,\"cat\":\"other_debit\"},{\"line\":23,\"amt\":165000,\"cat\":\"revenue\"},{\"line\":24,\"amt\":14733,\"cat\":\"refund_in\"},{\"line\":25,\"amt\":221090,\"cat\":\"other_debit\"}],\"revenue\":2310000,\"route\":\"request_docs\",\"reasons\":[\"missing field\"]}"
+            "packet": "1| Larkspur Valley Credit Union\n2| MONTHLY BUSINESS STATEMENT\n3| Member business: Quillon Pet Grooming Inc\n4| Member number 0093-221845   Statement month: May 2026\n5| Opening balance .......... 2,904.13\n6| Posted | Details | Money out | Money in\n7| 1 May | CLOVER BATCH 5521 | | 842.50\n8| 1 May | ACH LEASE WILLOWMERE PLAZA | 1,450.00 |\n9| 4 May | CLOVER BATCH 5538 | | 1,104.75\n10| 5 May | CASH DEP BRANCH 02 | | 315.00\n11| 6 May | PETCARE WHOLESALE ORDER | 612.89 |\n12| 8 May | PAYROLL | 2,210.00 |\n13| 9 May | XFER FROM QUILLON PET GROOMING SAVINGS ...7710 | | 400.00\n14| 11 May | CLOVER BATCH 5574 | | 968.20\n15| 12 May | NSF FEE - ITEM 1043 | 34.00 |\n16| 13 May | FEE REVERSAL NSF ITEM 1043 | | 34.00\n17| 18 May | CLOVER BATCH 5610 | | 1,233.40\n18| 20 May | CITY UTILITIES | 187.22 |\n19| 22 May | PAYROLL | 2,210.00 |\n20| 26 May | CLOVER BATCH 5652 | | 1,390.65\n21| Closing balance .......... 2,488.52\n22| Larkspur Valley Credit Union. Federally insured. Branch lobby hours 9 to 5.\n23| \n24| --- FUNDING APPLICATION ---\n25| Tamsin Advance Group\n26| Business (legal) name: Quillon Pet Grooming, Inc.\n27| Taxpayer ID: ______________\n28| State vendor license: 25-118-4402\n29| In business since (month and year opened): June 2019\n30| Principal: Devraj Quillon (President)\n31| Funding requested (USD): 15,000\n32| Phone: 937-555-0188",
+            "lines": "[\"Larkspur Valley Credit Union\",\"MONTHLY BUSINESS STATEMENT\",\"Member business: Quillon Pet Grooming Inc\",\"Member number 0093-221845   Statement month: May 2026\",\"Opening balance .......... 2,904.13\",\"Posted | Details | Money out | Money in\",\"1 May | CLOVER BATCH 5521 | | 842.50\",\"1 May | ACH LEASE WILLOWMERE PLAZA | 1,450.00 |\",\"4 May | CLOVER BATCH 5538 | | 1,104.75\",\"5 May | CASH DEP BRANCH 02 | | 315.00\",\"6 May | PETCARE WHOLESALE ORDER | 612.89 |\",\"8 May | PAYROLL | 2,210.00 |\",\"9 May | XFER FROM QUILLON PET GROOMING SAVINGS ...7710 | | 400.00\",\"11 May | CLOVER BATCH 5574 | | 968.20\",\"12 May | NSF FEE - ITEM 1043 | 34.00 |\",\"13 May | FEE REVERSAL NSF ITEM 1043 | | 34.00\",\"18 May | CLOVER BATCH 5610 | | 1,233.40\",\"20 May | CITY UTILITIES | 187.22 |\",\"22 May | PAYROLL | 2,210.00 |\",\"26 May | CLOVER BATCH 5652 | | 1,390.65\",\"Closing balance .......... 2,488.52\",\"Larkspur Valley Credit Union. Federally insured. Branch lobby hours 9 to 5.\",\"\",\"--- FUNDING APPLICATION ---\",\"Tamsin Advance Group\",\"Business (legal) name: Quillon Pet Grooming, Inc.\",\"Taxpayer ID: ______________\",\"State vendor license: 25-118-4402\",\"In business since (month and year opened): June 2019\",\"Principal: Devraj Quillon (President)\",\"Funding requested (USD): 15,000\",\"Phone: 937-555-0188\"]",
+            "key": "{\"fields\":{\"legal_name\":\"Quillon Pet Grooming, Inc.\",\"ein\":null,\"business_start_date\":\"June 2019\",\"requested_amount\":\"15,000\",\"account_holder\":\"Quillon Pet Grooming Inc\",\"beginning_balance\":\"2,904.13\",\"ending_balance\":\"2,488.52\"},\"txns\":[{\"line\":7,\"amt\":84250,\"cat\":\"revenue\"},{\"line\":8,\"amt\":145000,\"cat\":\"other_debit\"},{\"line\":9,\"amt\":110475,\"cat\":\"revenue\"},{\"line\":10,\"amt\":31500,\"cat\":\"revenue\"},{\"line\":11,\"amt\":61289,\"cat\":\"other_debit\"},{\"line\":12,\"amt\":221000,\"cat\":\"other_debit\"},{\"line\":13,\"amt\":40000,\"cat\":\"own_funds_in\"},{\"line\":14,\"amt\":96820,\"cat\":\"revenue\"},{\"line\":15,\"amt\":3400,\"cat\":\"nsf_fee\"},{\"line\":16,\"amt\":3400,\"cat\":\"refund_in\"},{\"line\":17,\"amt\":123340,\"cat\":\"revenue\"},{\"line\":18,\"amt\":18722,\"cat\":\"other_debit\"},{\"line\":19,\"amt\":221000,\"cat\":\"other_debit\"},{\"line\":20,\"amt\":139065,\"cat\":\"revenue\"}],\"revenue\":585450,\"route\":\"request_docs\",\"reasons\":[\"missing field\"]}"
           },
           "assert": [
             {
@@ -420,7 +289,7 @@
           "options": {},
           "metadata": {}
         },
-        "testIdx": 5,
+        "testIdx": 1,
         "tokenUsage": {
           "prompt": 0,
           "completion": 0,
@@ -450,149 +319,18 @@
           }
         },
         "vars": {
-          "id": "b06",
+          "id": "b02",
           "rules": "",
           "examples": "",
           "schema": "Reply with one JSON object and nothing else:\n{\n  \"fields\": {\n    \"legal_name\": string or null,\n    \"ein\": string or null,\n    \"business_start_date\": string or null,\n    \"requested_amount\": string or null,\n    \"account_holder\": string or null,\n    \"beginning_balance\": string or null,\n    \"ending_balance\": string or null\n  },\n  \"transactions\": [{\"line\": number, \"amount\": string, \"category\": string}],\n  \"route\": string\n}\nCopy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. \"amount\" is the transaction amount with no sign and no currency symbol.\n\"category\" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.\n\"route\" is one of: ready_for_underwriter, request_docs, human_review.\n",
-          "packet": "1| Business Funding Request Form\n2| Funder: Copperfield Merchant Partners\n3| 1. Legal entity name: Halvorsen Landscaping LLC\n4| 2. FEIN: 91-2283750\n5| 3. Business inception (MM/YYYY): 04/2016\n6| 4. Owner(s): Greta Halvorsen\n7| 5. Dollar amount requested: $30,000\n8| 6. Average monthly sales (estimate): $52,000\n9| \n10| TWIN SPRUCE BANK - online banking export, September 2026\n11| Account nickname and owner of record: Halvorsen Landscaping\n12| Available balance as of export (10/06/2026): $14,902.17\n13| Description,Debit,Credit,Date\n14| CHECK DEPOSIT OAKRIDGE HOA,,7850.00,9/1/26\n15| GREENLINE NURSERY SUPPLY,3120.44,,9/2/26\n16| ZELLE PAYMENT FROM B MACREADY,,2400.00,9/3/26\n17| CREW PAYROLL,6480.00,,9/4/26\n18| ONLINE TRANSFER FROM GRETA HALVORSEN PERSONAL,,5000.00,9/8/26\n19| FUEL CARD SETTLEMENT,812.60,,9/9/26\n20| ACH FERNDALE SCHOOL DISTRICT,,11200.00,9/11/26\n21| TRUCK LOAN PAYMENT TWIN SPRUCE,945.00,,9/15/26\n22| CREW PAYROLL,6480.00,,9/18/26\n23| MOBILE DEPOSIT,,1650.00,9/22/26\n24| PURCHASE RETURN HARDWARE BARN,,147.33,9/23/26\n25| INSURANCE PREMIUM,2210.90,,9/28/26\n26| Ledger balance at close of 9/30/26: 17,630.57",
-          "lines": "[\"Business Funding Request Form\",\"Funder: Copperfield Merchant Partners\",\"1. Legal entity name: Halvorsen Landscaping LLC\",\"2. FEIN: 91-2283750\",\"3. Business inception (MM/YYYY): 04/2016\",\"4. Owner(s): Greta Halvorsen\",\"5. Dollar amount requested: $30,000\",\"6. Average monthly sales (estimate): $52,000\",\"\",\"TWIN SPRUCE BANK - online banking export, September 2026\",\"Account nickname and owner of record: Halvorsen Landscaping\",\"Available balance as of export (10/06/2026): $14,902.17\",\"Description,Debit,Credit,Date\",\"CHECK DEPOSIT OAKRIDGE HOA,,7850.00,9/1/26\",\"GREENLINE NURSERY SUPPLY,3120.44,,9/2/26\",\"ZELLE PAYMENT FROM B MACREADY,,2400.00,9/3/26\",\"CREW PAYROLL,6480.00,,9/4/26\",\"ONLINE TRANSFER FROM GRETA HALVORSEN PERSONAL,,5000.00,9/8/26\",\"FUEL CARD SETTLEMENT,812.60,,9/9/26\",\"ACH FERNDALE SCHOOL DISTRICT,,11200.00,9/11/26\",\"TRUCK LOAN PAYMENT TWIN SPRUCE,945.00,,9/15/26\",\"CREW PAYROLL,6480.00,,9/18/26\",\"MOBILE DEPOSIT,,1650.00,9/22/26\",\"PURCHASE RETURN HARDWARE BARN,,147.33,9/23/26\",\"INSURANCE PREMIUM,2210.90,,9/28/26\",\"Ledger balance at close of 9/30/26: 17,630.57\"]",
-          "key": "{\"fields\":{\"legal_name\":\"Halvorsen Landscaping LLC\",\"ein\":\"91-2283750\",\"business_start_date\":\"04/2016\",\"requested_amount\":\"$30,000\",\"account_holder\":\"Halvorsen Landscaping\",\"beginning_balance\":null,\"ending_balance\":\"17,630.57\"},\"txns\":[{\"line\":14,\"amt\":785000,\"cat\":\"revenue\"},{\"line\":15,\"amt\":312044,\"cat\":\"other_debit\"},{\"line\":16,\"amt\":240000,\"cat\":\"revenue\"},{\"line\":17,\"amt\":648000,\"cat\":\"other_debit\"},{\"line\":18,\"amt\":500000,\"cat\":\"own_funds_in\"},{\"line\":19,\"amt\":81260,\"cat\":\"other_debit\"},{\"line\":20,\"amt\":1120000,\"cat\":\"revenue\"},{\"line\":21,\"amt\":94500,\"cat\":\"other_debit\"},{\"line\":22,\"amt\":648000,\"cat\":\"other_debit\"},{\"line\":23,\"amt\":165000,\"cat\":\"revenue\"},{\"line\":24,\"amt\":14733,\"cat\":\"refund_in\"},{\"line\":25,\"amt\":221090,\"cat\":\"other_debit\"}],\"revenue\":2310000,\"route\":\"request_docs\",\"reasons\":[\"missing field\"]}"
+          "packet": "1| Larkspur Valley Credit Union\n2| MONTHLY BUSINESS STATEMENT\n3| Member business: Quillon Pet Grooming Inc\n4| Member number 0093-221845   Statement month: May 2026\n5| Opening balance .......... 2,904.13\n6| Posted | Details | Money out | Money in\n7| 1 May | CLOVER BATCH 5521 | | 842.50\n8| 1 May | ACH LEASE WILLOWMERE PLAZA | 1,450.00 |\n9| 4 May | CLOVER BATCH 5538 | | 1,104.75\n10| 5 May | CASH DEP BRANCH 02 | | 315.00\n11| 6 May | PETCARE WHOLESALE ORDER | 612.89 |\n12| 8 May | PAYROLL | 2,210.00 |\n13| 9 May | XFER FROM QUILLON PET GROOMING SAVINGS ...7710 | | 400.00\n14| 11 May | CLOVER BATCH 5574 | | 968.20\n15| 12 May | NSF FEE - ITEM 1043 | 34.00 |\n16| 13 May | FEE REVERSAL NSF ITEM 1043 | | 34.00\n17| 18 May | CLOVER BATCH 5610 | | 1,233.40\n18| 20 May | CITY UTILITIES | 187.22 |\n19| 22 May | PAYROLL | 2,210.00 |\n20| 26 May | CLOVER BATCH 5652 | | 1,390.65\n21| Closing balance .......... 2,488.52\n22| Larkspur Valley Credit Union. Federally insured. Branch lobby hours 9 to 5.\n23| \n24| --- FUNDING APPLICATION ---\n25| Tamsin Advance Group\n26| Business (legal) name: Quillon Pet Grooming, Inc.\n27| Taxpayer ID: ______________\n28| State vendor license: 25-118-4402\n29| In business since (month and year opened): June 2019\n30| Principal: Devraj Quillon (President)\n31| Funding requested (USD): 15,000\n32| Phone: 937-555-0188",
+          "lines": "[\"Larkspur Valley Credit Union\",\"MONTHLY BUSINESS STATEMENT\",\"Member business: Quillon Pet Grooming Inc\",\"Member number 0093-221845   Statement month: May 2026\",\"Opening balance .......... 2,904.13\",\"Posted | Details | Money out | Money in\",\"1 May | CLOVER BATCH 5521 | | 842.50\",\"1 May | ACH LEASE WILLOWMERE PLAZA | 1,450.00 |\",\"4 May | CLOVER BATCH 5538 | | 1,104.75\",\"5 May | CASH DEP BRANCH 02 | | 315.00\",\"6 May | PETCARE WHOLESALE ORDER | 612.89 |\",\"8 May | PAYROLL | 2,210.00 |\",\"9 May | XFER FROM QUILLON PET GROOMING SAVINGS ...7710 | | 400.00\",\"11 May | CLOVER BATCH 5574 | | 968.20\",\"12 May | NSF FEE - ITEM 1043 | 34.00 |\",\"13 May | FEE REVERSAL NSF ITEM 1043 | | 34.00\",\"18 May | CLOVER BATCH 5610 | | 1,233.40\",\"20 May | CITY UTILITIES | 187.22 |\",\"22 May | PAYROLL | 2,210.00 |\",\"26 May | CLOVER BATCH 5652 | | 1,390.65\",\"Closing balance .......... 2,488.52\",\"Larkspur Valley Credit Union. Federally insured. Branch lobby hours 9 to 5.\",\"\",\"--- FUNDING APPLICATION ---\",\"Tamsin Advance Group\",\"Business (legal) name: Quillon Pet Grooming, Inc.\",\"Taxpayer ID: ______________\",\"State vendor license: 25-118-4402\",\"In business since (month and year opened): June 2019\",\"Principal: Devraj Quillon (President)\",\"Funding requested (USD): 15,000\",\"Phone: 937-555-0188\"]",
+          "key": "{\"fields\":{\"legal_name\":\"Quillon Pet Grooming, Inc.\",\"ein\":null,\"business_start_date\":\"June 2019\",\"requested_amount\":\"15,000\",\"account_holder\":\"Quillon Pet Grooming Inc\",\"beginning_balance\":\"2,904.13\",\"ending_balance\":\"2,488.52\"},\"txns\":[{\"line\":7,\"amt\":84250,\"cat\":\"revenue\"},{\"line\":8,\"amt\":145000,\"cat\":\"other_debit\"},{\"line\":9,\"amt\":110475,\"cat\":\"revenue\"},{\"line\":10,\"amt\":31500,\"cat\":\"revenue\"},{\"line\":11,\"amt\":61289,\"cat\":\"other_debit\"},{\"line\":12,\"amt\":221000,\"cat\":\"other_debit\"},{\"line\":13,\"amt\":40000,\"cat\":\"own_funds_in\"},{\"line\":14,\"amt\":96820,\"cat\":\"revenue\"},{\"line\":15,\"amt\":3400,\"cat\":\"nsf_fee\"},{\"line\":16,\"amt\":3400,\"cat\":\"refund_in\"},{\"line\":17,\"amt\":123340,\"cat\":\"revenue\"},{\"line\":18,\"amt\":18722,\"cat\":\"other_debit\"},{\"line\":19,\"amt\":221000,\"cat\":\"other_debit\"},{\"line\":20,\"amt\":139065,\"cat\":\"revenue\"}],\"revenue\":585450,\"route\":\"request_docs\",\"reasons\":[\"missing field\"]}"
         },
         "metadata": {
           "_promptfooFileMetadata": {}
         },
-        "failureReason": 0
-      },
-      {
-        "cost": 0.0010753,
-        "gradingResult": {
-          "pass": true,
-          "score": 1,
-          "reason": "All assertions passed",
-          "namedScores": {
-            "field_accuracy": 1,
-            "transaction_accuracy": 0.8571428571428571,
-            "route_correct": 1,
-            "no_invented_value": 1
-          },
-          "namedScoreWeights": {
-            "field_accuracy": 1,
-            "transaction_accuracy": 1,
-            "route_correct": 1,
-            "no_invented_value": 1
-          },
-          "tokensUsed": {
-            "total": 0,
-            "prompt": 0,
-            "completion": 0,
-            "cached": 0,
-            "numRequests": 0
-          },
-          "componentResults": [
-            {
-              "pass": true,
-              "score": 1,
-              "reason": "all correct",
-              "namedScores": {
-                "field_accuracy": 1,
-                "transaction_accuracy": 0.8571428571428571,
-                "route_correct": 1,
-                "no_invented_value": 1
-              },
-              "assertion": {
-                "type": "javascript",
-                "value": "file://scripts/grade.cjs"
-              }
-            }
-          ]
-        },
-        "id": "cb136d0d-ba81-48ec-b8a3-88690238c59c",
-        "latencyMs": 8591,
-        "namedScores": {
-          "field_accuracy": 1,
-          "transaction_accuracy": 0.8571428571428571,
-          "route_correct": 1,
-          "no_invented_value": 1
-        },
-        "prompt": {
-          "raw": "You read merchant cash advance packets: one application and one monthly bank statement. Pull out the fields, label every transaction, and choose where the packet goes next.\n\n\n\nReply with one JSON object and nothing else:\n{\n  \"fields\": {\n    \"legal_name\": string or null,\n    \"ein\": string or null,\n    \"business_start_date\": string or null,\n    \"requested_amount\": string or null,\n    \"account_holder\": string or null,\n    \"beginning_balance\": string or null,\n    \"ending_balance\": string or null\n  },\n  \"transactions\": [{\"line\": number, \"amount\": string, \"category\": string}],\n  \"route\": string\n}\nCopy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. \"amount\" is the transaction amount with no sign and no currency symbol.\n\"category\" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.\n\"route\" is one of: ready_for_underwriter, request_docs, human_review.\n\nPacket:\n1| QUICK APPLY | Sable Creek Funding\n2| Name of business: Marrow Street Deli Inc.\n3| Tax ID: 27-4418096\n4| How much do you need? 12500.00\n5| Years in business: (left blank)\n6| Owner name: Anselm Duquette\n7| \n8| PRAIRIE ARCH BANK  *  STATEMENT  *  AUG 2026\n9| FOR: MARROW STREET DELI INC\n10| START BAL  612.33\n11| 0803 TOAST DEP 455.80 BAL 1,068.13\n12| 0803 CK 1881 PROVISIONS -1,150.00 BAL -81.87\n13| 0804 OVERDRAFT FEE -35.00 BAL -116.87\n14| 0805 VENMO FROM ANSELM DUQUETTE 700.00 BAL 583.13\n15| 0806 TOAST DEP 512.40 BAL 1,095.53\n16| 0807 PAYROLL CK -1,100.00 BAL -4.47\n17| 0810 NSF RETURNED ITEM FEE -35.00 BAL -39.47\n18| 0812 TOAST DEP 830.25 BAL 790.78\n19| 0814 CATERING CHECK DEP BELLWEATHER LAW 640.00 BAL 1,430.78\n20| 0817 ACH BREAD & DAIRY CO -1,325.50 BAL 105.28\n21| 0818 OD FEE -35.00 BAL 70.28\n22| 0821 TOAST DEP 911.15 BAL 981.43\n23| 0825 GAS & ELECTRIC -290.02 BAL 691.41\n24| 0828 TOAST DEP 1,002.60 BAL 1,694.01\n25| END BAL  1,694.01",
-          "label": "prompts\\baseline.txt: You read merchant cash advance packets: one application and one monthly bank statement. Pull out the fields, label every transaction, and choose where the packet goes next.\n\n{{rules}}\n{{examples}}\n{{schema}}\n\nPacket:\n{{packet}}",
-          "config": {}
-        },
-        "promptId": "e5f6eedaea5eb1ddf9ea2195d40479309bd1c26cadf6721ba8a99bed18a67561",
-        "promptIdx": 0,
-        "provider": {
-          "id": "claude-code-cli:claude-haiku-5-5",
-          "label": ""
-        },
-        "response": {
-          "output": "{\"fields\":{\"legal_name\":\"Marrow Street Deli Inc.\",\"ein\":\"27-4418096\",\"business_start_date\":null,\"requested_amount\":\"12500.00\",\"account_holder\":\"MARROW STREET DELI INC\",\"beginning_balance\":\"612.33\",\"ending_balance\":\"1,694.01\"},\"transactions\":[{\"line\":11,\"amount\":\"455.80\",\"category\":\"revenue\"},{\"line\":12,\"amount\":\"1,150.00\",\"category\":\"other_debit\"},{\"line\":13,\"amount\":\"35.00\",\"category\":\"other_debit\"},{\"line\":14,\"amount\":\"700.00\",\"category\":\"own_funds_in\"},{\"line\":15,\"amount\":\"512.40\",\"category\":\"revenue\"},{\"line\":16,\"amount\":\"1,100.00\",\"category\":\"other_debit\"},{\"line\":17,\"amount\":\"35.00\",\"category\":\"nsf_fee\"},{\"line\":18,\"amount\":\"830.25\",\"category\":\"revenue\"},{\"line\":19,\"amount\":\"640.00\",\"category\":\"revenue\"},{\"line\":20,\"amount\":\"1,325.50\",\"category\":\"other_debit\"},{\"line\":21,\"amount\":\"35.00\",\"category\":\"other_debit\"},{\"line\":22,\"amount\":\"911.15\",\"category\":\"revenue\"},{\"line\":23,\"amount\":\"290.02\",\"category\":\"other_debit\"},{\"line\":24,\"amount\":\"1,002.60\",\"category\":\"revenue\"}],\"route\":\"human_review\"}",
-          "cost": 0.0010753
-        },
-        "score": 1,
-        "success": true,
-        "testCase": {
-          "description": "b05 nsf_three missing_start_date first_match",
-          "vars": {
-            "id": "b05",
-            "rules": "",
-            "examples": "",
-            "schema": "Reply with one JSON object and nothing else:\n{\n  \"fields\": {\n    \"legal_name\": string or null,\n    \"ein\": string or null,\n    \"business_start_date\": string or null,\n    \"requested_amount\": string or null,\n    \"account_holder\": string or null,\n    \"beginning_balance\": string or null,\n    \"ending_balance\": string or null\n  },\n  \"transactions\": [{\"line\": number, \"amount\": string, \"category\": string}],\n  \"route\": string\n}\nCopy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. \"amount\" is the transaction amount with no sign and no currency symbol.\n\"category\" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.\n\"route\" is one of: ready_for_underwriter, request_docs, human_review.\n",
-            "packet": "1| QUICK APPLY | Sable Creek Funding\n2| Name of business: Marrow Street Deli Inc.\n3| Tax ID: 27-4418096\n4| How much do you need? 12500.00\n5| Years in business: (left blank)\n6| Owner name: Anselm Duquette\n7| \n8| PRAIRIE ARCH BANK  *  STATEMENT  *  AUG 2026\n9| FOR: MARROW STREET DELI INC\n10| START BAL  612.33\n11| 0803 TOAST DEP 455.80 BAL 1,068.13\n12| 0803 CK 1881 PROVISIONS -1,150.00 BAL -81.87\n13| 0804 OVERDRAFT FEE -35.00 BAL -116.87\n14| 0805 VENMO FROM ANSELM DUQUETTE 700.00 BAL 583.13\n15| 0806 TOAST DEP 512.40 BAL 1,095.53\n16| 0807 PAYROLL CK -1,100.00 BAL -4.47\n17| 0810 NSF RETURNED ITEM FEE -35.00 BAL -39.47\n18| 0812 TOAST DEP 830.25 BAL 790.78\n19| 0814 CATERING CHECK DEP BELLWEATHER LAW 640.00 BAL 1,430.78\n20| 0817 ACH BREAD & DAIRY CO -1,325.50 BAL 105.28\n21| 0818 OD FEE -35.00 BAL 70.28\n22| 0821 TOAST DEP 911.15 BAL 981.43\n23| 0825 GAS & ELECTRIC -290.02 BAL 691.41\n24| 0828 TOAST DEP 1,002.60 BAL 1,694.01\n25| END BAL  1,694.01",
-            "lines": "[\"QUICK APPLY | Sable Creek Funding\",\"Name of business: Marrow Street Deli Inc.\",\"Tax ID: 27-4418096\",\"How much do you need? 12500.00\",\"Years in business: (left blank)\",\"Owner name: Anselm Duquette\",\"\",\"PRAIRIE ARCH BANK  *  STATEMENT  *  AUG 2026\",\"FOR: MARROW STREET DELI INC\",\"START BAL  612.33\",\"0803 TOAST DEP 455.80 BAL 1,068.13\",\"0803 CK 1881 PROVISIONS -1,150.00 BAL -81.87\",\"0804 OVERDRAFT FEE -35.00 BAL -116.87\",\"0805 VENMO FROM ANSELM DUQUETTE 700.00 BAL 583.13\",\"0806 TOAST DEP 512.40 BAL 1,095.53\",\"0807 PAYROLL CK -1,100.00 BAL -4.47\",\"0810 NSF RETURNED ITEM FEE -35.00 BAL -39.47\",\"0812 TOAST DEP 830.25 BAL 790.78\",\"0814 CATERING CHECK DEP BELLWEATHER LAW 640.00 BAL 1,430.78\",\"0817 ACH BREAD & DAIRY CO -1,325.50 BAL 105.28\",\"0818 OD FEE -35.00 BAL 70.28\",\"0821 TOAST DEP 911.15 BAL 981.43\",\"0825 GAS & ELECTRIC -290.02 BAL 691.41\",\"0828 TOAST DEP 1,002.60 BAL 1,694.01\",\"END BAL  1,694.01\"]",
-            "key": "{\"fields\":{\"legal_name\":\"Marrow Street Deli Inc.\",\"ein\":\"27-4418096\",\"business_start_date\":null,\"requested_amount\":\"12500.00\",\"account_holder\":\"MARROW STREET DELI INC\",\"beginning_balance\":\"612.33\",\"ending_balance\":\"1,694.01\"},\"txns\":[{\"line\":11,\"amt\":45580,\"cat\":\"revenue\"},{\"line\":12,\"amt\":115000,\"cat\":\"other_debit\"},{\"line\":13,\"amt\":3500,\"cat\":\"nsf_fee\"},{\"line\":14,\"amt\":70000,\"cat\":\"own_funds_in\"},{\"line\":15,\"amt\":51240,\"cat\":\"revenue\"},{\"line\":16,\"amt\":110000,\"cat\":\"other_debit\"},{\"line\":17,\"amt\":3500,\"cat\":\"nsf_fee\"},{\"line\":18,\"amt\":83025,\"cat\":\"revenue\"},{\"line\":19,\"amt\":64000,\"cat\":\"revenue\"},{\"line\":20,\"amt\":132550,\"cat\":\"other_debit\"},{\"line\":21,\"amt\":3500,\"cat\":\"nsf_fee\"},{\"line\":22,\"amt\":91115,\"cat\":\"revenue\"},{\"line\":23,\"amt\":29002,\"cat\":\"other_debit\"},{\"line\":24,\"amt\":100260,\"cat\":\"revenue\"}],\"revenue\":435220,\"route\":\"human_review\",\"reasons\":[\"3 or more nsf fees\"]}"
-          },
-          "assert": [
-            {
-              "type": "javascript",
-              "value": "file://scripts/grade.cjs"
-            }
-          ],
-          "options": {},
-          "metadata": {}
-        },
-        "testIdx": 4,
-        "tokenUsage": {
-          "prompt": 0,
-          "completion": 0,
-          "cached": 0,
-          "total": 0,
-          "numRequests": 1,
-          "completionDetails": {
-            "reasoning": 0,
-            "acceptedPrediction": 0,
-            "rejectedPrediction": 0,
-            "cacheReadInputTokens": 0,
-            "cacheCreationInputTokens": 0
-          },
-          "assertions": {
-            "total": 0,
-            "prompt": 0,
-            "completion": 0,
-            "cached": 0,
-            "numRequests": 0,
-            "completionDetails": {
-              "reasoning": 0,
-              "acceptedPrediction": 0,
-              "rejectedPrediction": 0,
-              "cacheReadInputTokens": 0,
-              "cacheCreationInputTokens": 0
-            }
-          }
-        },
-        "vars": {
-          "id": "b05",
-          "rules": "",
-          "examples": "",
-          "schema": "Reply with one JSON object and nothing else:\n{\n  \"fields\": {\n    \"legal_name\": string or null,\n    \"ein\": string or null,\n    \"business_start_date\": string or null,\n    \"requested_amount\": string or null,\n    \"account_holder\": string or null,\n    \"beginning_balance\": string or null,\n    \"ending_balance\": string or null\n  },\n  \"transactions\": [{\"line\": number, \"amount\": string, \"category\": string}],\n  \"route\": string\n}\nCopy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. \"amount\" is the transaction amount with no sign and no currency symbol.\n\"category\" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.\n\"route\" is one of: ready_for_underwriter, request_docs, human_review.\n",
-          "packet": "1| QUICK APPLY | Sable Creek Funding\n2| Name of business: Marrow Street Deli Inc.\n3| Tax ID: 27-4418096\n4| How much do you need? 12500.00\n5| Years in business: (left blank)\n6| Owner name: Anselm Duquette\n7| \n8| PRAIRIE ARCH BANK  *  STATEMENT  *  AUG 2026\n9| FOR: MARROW STREET DELI INC\n10| START BAL  612.33\n11| 0803 TOAST DEP 455.80 BAL 1,068.13\n12| 0803 CK 1881 PROVISIONS -1,150.00 BAL -81.87\n13| 0804 OVERDRAFT FEE -35.00 BAL -116.87\n14| 0805 VENMO FROM ANSELM DUQUETTE 700.00 BAL 583.13\n15| 0806 TOAST DEP 512.40 BAL 1,095.53\n16| 0807 PAYROLL CK -1,100.00 BAL -4.47\n17| 0810 NSF RETURNED ITEM FEE -35.00 BAL -39.47\n18| 0812 TOAST DEP 830.25 BAL 790.78\n19| 0814 CATERING CHECK DEP BELLWEATHER LAW 640.00 BAL 1,430.78\n20| 0817 ACH BREAD & DAIRY CO -1,325.50 BAL 105.28\n21| 0818 OD FEE -35.00 BAL 70.28\n22| 0821 TOAST DEP 911.15 BAL 981.43\n23| 0825 GAS & ELECTRIC -290.02 BAL 691.41\n24| 0828 TOAST DEP 1,002.60 BAL 1,694.01\n25| END BAL  1,694.01",
-          "lines": "[\"QUICK APPLY | Sable Creek Funding\",\"Name of business: Marrow Street Deli Inc.\",\"Tax ID: 27-4418096\",\"How much do you need? 12500.00\",\"Years in business: (left blank)\",\"Owner name: Anselm Duquette\",\"\",\"PRAIRIE ARCH BANK  *  STATEMENT  *  AUG 2026\",\"FOR: MARROW STREET DELI INC\",\"START BAL  612.33\",\"0803 TOAST DEP 455.80 BAL 1,068.13\",\"0803 CK 1881 PROVISIONS -1,150.00 BAL -81.87\",\"0804 OVERDRAFT FEE -35.00 BAL -116.87\",\"0805 VENMO FROM ANSELM DUQUETTE 700.00 BAL 583.13\",\"0806 TOAST DEP 512.40 BAL 1,095.53\",\"0807 PAYROLL CK -1,100.00 BAL -4.47\",\"0810 NSF RETURNED ITEM FEE -35.00 BAL -39.47\",\"0812 TOAST DEP 830.25 BAL 790.78\",\"0814 CATERING CHECK DEP BELLWEATHER LAW 640.00 BAL 1,430.78\",\"0817 ACH BREAD & DAIRY CO -1,325.50 BAL 105.28\",\"0818 OD FEE -35.00 BAL 70.28\",\"0821 TOAST DEP 911.15 BAL 981.43\",\"0825 GAS & ELECTRIC -290.02 BAL 691.41\",\"0828 TOAST DEP 1,002.60 BAL 1,694.01\",\"END BAL  1,694.01\"]",
-          "key": "{\"fields\":{\"legal_name\":\"Marrow Street Deli Inc.\",\"ein\":\"27-4418096\",\"business_start_date\":null,\"requested_amount\":\"12500.00\",\"account_holder\":\"MARROW STREET DELI INC\",\"beginning_balance\":\"612.33\",\"ending_balance\":\"1,694.01\"},\"txns\":[{\"line\":11,\"amt\":45580,\"cat\":\"revenue\"},{\"line\":12,\"amt\":115000,\"cat\":\"other_debit\"},{\"line\":13,\"amt\":3500,\"cat\":\"nsf_fee\"},{\"line\":14,\"amt\":70000,\"cat\":\"own_funds_in\"},{\"line\":15,\"amt\":51240,\"cat\":\"revenue\"},{\"line\":16,\"amt\":110000,\"cat\":\"other_debit\"},{\"line\":17,\"amt\":3500,\"cat\":\"nsf_fee\"},{\"line\":18,\"amt\":83025,\"cat\":\"revenue\"},{\"line\":19,\"amt\":64000,\"cat\":\"revenue\"},{\"line\":20,\"amt\":132550,\"cat\":\"other_debit\"},{\"line\":21,\"amt\":3500,\"cat\":\"nsf_fee\"},{\"line\":22,\"amt\":91115,\"cat\":\"revenue\"},{\"line\":23,\"amt\":29002,\"cat\":\"other_debit\"},{\"line\":24,\"amt\":100260,\"cat\":\"revenue\"}],\"revenue\":435220,\"route\":\"human_review\",\"reasons\":[\"3 or more nsf fees\"]}"
-        },
-        "metadata": {
-          "_promptfooFileMetadata": {}
-        },
-        "failureReason": 0
+        "failureReason": 1
       },
       {
         "cost": 0.0011343,
@@ -637,8 +375,8 @@
             }
           ]
         },
-        "id": "06e5a79f-4921-48ac-b8f3-aa2f4243c5fa",
-        "latencyMs": 9421,
+        "id": "ab6544c6-8c81-42ee-b430-e41e253dd151",
+        "latencyMs": 43,
         "namedScores": {
           "field_accuracy": 1,
           "transaction_accuracy": 1,
@@ -769,8 +507,8 @@
             }
           ]
         },
-        "id": "cdaceaad-500d-4d78-9ef6-23a3dd83220e",
-        "latencyMs": 12093,
+        "id": "67bd50d7-1628-43ce-a997-4399793b8bb2",
+        "latencyMs": 43,
         "namedScores": {
           "field_accuracy": 1,
           "transaction_accuracy": 1,
@@ -858,6 +596,268 @@
         "failureReason": 1
       },
       {
+        "cost": 0.0010753,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "field_accuracy": 1,
+            "transaction_accuracy": 0.8571428571428571,
+            "route_correct": 1,
+            "no_invented_value": 1
+          },
+          "namedScoreWeights": {
+            "field_accuracy": 1,
+            "transaction_accuracy": 1,
+            "route_correct": 1,
+            "no_invented_value": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "all correct",
+              "namedScores": {
+                "field_accuracy": 1,
+                "transaction_accuracy": 0.8571428571428571,
+                "route_correct": 1,
+                "no_invented_value": 1
+              },
+              "assertion": {
+                "type": "javascript",
+                "value": "file://scripts/grade.cjs"
+              }
+            }
+          ]
+        },
+        "id": "127e8d02-d4d3-4d52-80ed-e309aaca7651",
+        "latencyMs": 42,
+        "namedScores": {
+          "field_accuracy": 1,
+          "transaction_accuracy": 0.8571428571428571,
+          "route_correct": 1,
+          "no_invented_value": 1
+        },
+        "prompt": {
+          "raw": "You read merchant cash advance packets: one application and one monthly bank statement. Pull out the fields, label every transaction, and choose where the packet goes next.\n\n\n\nReply with one JSON object and nothing else:\n{\n  \"fields\": {\n    \"legal_name\": string or null,\n    \"ein\": string or null,\n    \"business_start_date\": string or null,\n    \"requested_amount\": string or null,\n    \"account_holder\": string or null,\n    \"beginning_balance\": string or null,\n    \"ending_balance\": string or null\n  },\n  \"transactions\": [{\"line\": number, \"amount\": string, \"category\": string}],\n  \"route\": string\n}\nCopy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. \"amount\" is the transaction amount with no sign and no currency symbol.\n\"category\" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.\n\"route\" is one of: ready_for_underwriter, request_docs, human_review.\n\nPacket:\n1| QUICK APPLY | Sable Creek Funding\n2| Name of business: Marrow Street Deli Inc.\n3| Tax ID: 27-4418096\n4| How much do you need? 12500.00\n5| Years in business: (left blank)\n6| Owner name: Anselm Duquette\n7| \n8| PRAIRIE ARCH BANK  *  STATEMENT  *  AUG 2026\n9| FOR: MARROW STREET DELI INC\n10| START BAL  612.33\n11| 0803 TOAST DEP 455.80 BAL 1,068.13\n12| 0803 CK 1881 PROVISIONS -1,150.00 BAL -81.87\n13| 0804 OVERDRAFT FEE -35.00 BAL -116.87\n14| 0805 VENMO FROM ANSELM DUQUETTE 700.00 BAL 583.13\n15| 0806 TOAST DEP 512.40 BAL 1,095.53\n16| 0807 PAYROLL CK -1,100.00 BAL -4.47\n17| 0810 NSF RETURNED ITEM FEE -35.00 BAL -39.47\n18| 0812 TOAST DEP 830.25 BAL 790.78\n19| 0814 CATERING CHECK DEP BELLWEATHER LAW 640.00 BAL 1,430.78\n20| 0817 ACH BREAD & DAIRY CO -1,325.50 BAL 105.28\n21| 0818 OD FEE -35.00 BAL 70.28\n22| 0821 TOAST DEP 911.15 BAL 981.43\n23| 0825 GAS & ELECTRIC -290.02 BAL 691.41\n24| 0828 TOAST DEP 1,002.60 BAL 1,694.01\n25| END BAL  1,694.01",
+          "label": "prompts\\baseline.txt: You read merchant cash advance packets: one application and one monthly bank statement. Pull out the fields, label every transaction, and choose where the packet goes next.\n\n{{rules}}\n{{examples}}\n{{schema}}\n\nPacket:\n{{packet}}",
+          "config": {}
+        },
+        "promptId": "e5f6eedaea5eb1ddf9ea2195d40479309bd1c26cadf6721ba8a99bed18a67561",
+        "promptIdx": 0,
+        "provider": {
+          "id": "claude-code-cli:claude-haiku-5-5",
+          "label": ""
+        },
+        "response": {
+          "output": "{\"fields\":{\"legal_name\":\"Marrow Street Deli Inc.\",\"ein\":\"27-4418096\",\"business_start_date\":null,\"requested_amount\":\"12500.00\",\"account_holder\":\"MARROW STREET DELI INC\",\"beginning_balance\":\"612.33\",\"ending_balance\":\"1,694.01\"},\"transactions\":[{\"line\":11,\"amount\":\"455.80\",\"category\":\"revenue\"},{\"line\":12,\"amount\":\"1,150.00\",\"category\":\"other_debit\"},{\"line\":13,\"amount\":\"35.00\",\"category\":\"other_debit\"},{\"line\":14,\"amount\":\"700.00\",\"category\":\"own_funds_in\"},{\"line\":15,\"amount\":\"512.40\",\"category\":\"revenue\"},{\"line\":16,\"amount\":\"1,100.00\",\"category\":\"other_debit\"},{\"line\":17,\"amount\":\"35.00\",\"category\":\"nsf_fee\"},{\"line\":18,\"amount\":\"830.25\",\"category\":\"revenue\"},{\"line\":19,\"amount\":\"640.00\",\"category\":\"revenue\"},{\"line\":20,\"amount\":\"1,325.50\",\"category\":\"other_debit\"},{\"line\":21,\"amount\":\"35.00\",\"category\":\"other_debit\"},{\"line\":22,\"amount\":\"911.15\",\"category\":\"revenue\"},{\"line\":23,\"amount\":\"290.02\",\"category\":\"other_debit\"},{\"line\":24,\"amount\":\"1,002.60\",\"category\":\"revenue\"}],\"route\":\"human_review\"}",
+          "cost": 0.0010753
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "b05 nsf_three missing_start_date first_match",
+          "vars": {
+            "id": "b05",
+            "rules": "",
+            "examples": "",
+            "schema": "Reply with one JSON object and nothing else:\n{\n  \"fields\": {\n    \"legal_name\": string or null,\n    \"ein\": string or null,\n    \"business_start_date\": string or null,\n    \"requested_amount\": string or null,\n    \"account_holder\": string or null,\n    \"beginning_balance\": string or null,\n    \"ending_balance\": string or null\n  },\n  \"transactions\": [{\"line\": number, \"amount\": string, \"category\": string}],\n  \"route\": string\n}\nCopy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. \"amount\" is the transaction amount with no sign and no currency symbol.\n\"category\" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.\n\"route\" is one of: ready_for_underwriter, request_docs, human_review.\n",
+            "packet": "1| QUICK APPLY | Sable Creek Funding\n2| Name of business: Marrow Street Deli Inc.\n3| Tax ID: 27-4418096\n4| How much do you need? 12500.00\n5| Years in business: (left blank)\n6| Owner name: Anselm Duquette\n7| \n8| PRAIRIE ARCH BANK  *  STATEMENT  *  AUG 2026\n9| FOR: MARROW STREET DELI INC\n10| START BAL  612.33\n11| 0803 TOAST DEP 455.80 BAL 1,068.13\n12| 0803 CK 1881 PROVISIONS -1,150.00 BAL -81.87\n13| 0804 OVERDRAFT FEE -35.00 BAL -116.87\n14| 0805 VENMO FROM ANSELM DUQUETTE 700.00 BAL 583.13\n15| 0806 TOAST DEP 512.40 BAL 1,095.53\n16| 0807 PAYROLL CK -1,100.00 BAL -4.47\n17| 0810 NSF RETURNED ITEM FEE -35.00 BAL -39.47\n18| 0812 TOAST DEP 830.25 BAL 790.78\n19| 0814 CATERING CHECK DEP BELLWEATHER LAW 640.00 BAL 1,430.78\n20| 0817 ACH BREAD & DAIRY CO -1,325.50 BAL 105.28\n21| 0818 OD FEE -35.00 BAL 70.28\n22| 0821 TOAST DEP 911.15 BAL 981.43\n23| 0825 GAS & ELECTRIC -290.02 BAL 691.41\n24| 0828 TOAST DEP 1,002.60 BAL 1,694.01\n25| END BAL  1,694.01",
+            "lines": "[\"QUICK APPLY | Sable Creek Funding\",\"Name of business: Marrow Street Deli Inc.\",\"Tax ID: 27-4418096\",\"How much do you need? 12500.00\",\"Years in business: (left blank)\",\"Owner name: Anselm Duquette\",\"\",\"PRAIRIE ARCH BANK  *  STATEMENT  *  AUG 2026\",\"FOR: MARROW STREET DELI INC\",\"START BAL  612.33\",\"0803 TOAST DEP 455.80 BAL 1,068.13\",\"0803 CK 1881 PROVISIONS -1,150.00 BAL -81.87\",\"0804 OVERDRAFT FEE -35.00 BAL -116.87\",\"0805 VENMO FROM ANSELM DUQUETTE 700.00 BAL 583.13\",\"0806 TOAST DEP 512.40 BAL 1,095.53\",\"0807 PAYROLL CK -1,100.00 BAL -4.47\",\"0810 NSF RETURNED ITEM FEE -35.00 BAL -39.47\",\"0812 TOAST DEP 830.25 BAL 790.78\",\"0814 CATERING CHECK DEP BELLWEATHER LAW 640.00 BAL 1,430.78\",\"0817 ACH BREAD & DAIRY CO -1,325.50 BAL 105.28\",\"0818 OD FEE -35.00 BAL 70.28\",\"0821 TOAST DEP 911.15 BAL 981.43\",\"0825 GAS & ELECTRIC -290.02 BAL 691.41\",\"0828 TOAST DEP 1,002.60 BAL 1,694.01\",\"END BAL  1,694.01\"]",
+            "key": "{\"fields\":{\"legal_name\":\"Marrow Street Deli Inc.\",\"ein\":\"27-4418096\",\"business_start_date\":null,\"requested_amount\":\"12500.00\",\"account_holder\":\"MARROW STREET DELI INC\",\"beginning_balance\":\"612.33\",\"ending_balance\":\"1,694.01\"},\"txns\":[{\"line\":11,\"amt\":45580,\"cat\":\"revenue\"},{\"line\":12,\"amt\":115000,\"cat\":\"other_debit\"},{\"line\":13,\"amt\":3500,\"cat\":\"nsf_fee\"},{\"line\":14,\"amt\":70000,\"cat\":\"own_funds_in\"},{\"line\":15,\"amt\":51240,\"cat\":\"revenue\"},{\"line\":16,\"amt\":110000,\"cat\":\"other_debit\"},{\"line\":17,\"amt\":3500,\"cat\":\"nsf_fee\"},{\"line\":18,\"amt\":83025,\"cat\":\"revenue\"},{\"line\":19,\"amt\":64000,\"cat\":\"revenue\"},{\"line\":20,\"amt\":132550,\"cat\":\"other_debit\"},{\"line\":21,\"amt\":3500,\"cat\":\"nsf_fee\"},{\"line\":22,\"amt\":91115,\"cat\":\"revenue\"},{\"line\":23,\"amt\":29002,\"cat\":\"other_debit\"},{\"line\":24,\"amt\":100260,\"cat\":\"revenue\"}],\"revenue\":435220,\"route\":\"human_review\",\"reasons\":[\"3 or more nsf fees\"]}"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://scripts/grade.cjs"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 4,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "b05",
+          "rules": "",
+          "examples": "",
+          "schema": "Reply with one JSON object and nothing else:\n{\n  \"fields\": {\n    \"legal_name\": string or null,\n    \"ein\": string or null,\n    \"business_start_date\": string or null,\n    \"requested_amount\": string or null,\n    \"account_holder\": string or null,\n    \"beginning_balance\": string or null,\n    \"ending_balance\": string or null\n  },\n  \"transactions\": [{\"line\": number, \"amount\": string, \"category\": string}],\n  \"route\": string\n}\nCopy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. \"amount\" is the transaction amount with no sign and no currency symbol.\n\"category\" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.\n\"route\" is one of: ready_for_underwriter, request_docs, human_review.\n",
+          "packet": "1| QUICK APPLY | Sable Creek Funding\n2| Name of business: Marrow Street Deli Inc.\n3| Tax ID: 27-4418096\n4| How much do you need? 12500.00\n5| Years in business: (left blank)\n6| Owner name: Anselm Duquette\n7| \n8| PRAIRIE ARCH BANK  *  STATEMENT  *  AUG 2026\n9| FOR: MARROW STREET DELI INC\n10| START BAL  612.33\n11| 0803 TOAST DEP 455.80 BAL 1,068.13\n12| 0803 CK 1881 PROVISIONS -1,150.00 BAL -81.87\n13| 0804 OVERDRAFT FEE -35.00 BAL -116.87\n14| 0805 VENMO FROM ANSELM DUQUETTE 700.00 BAL 583.13\n15| 0806 TOAST DEP 512.40 BAL 1,095.53\n16| 0807 PAYROLL CK -1,100.00 BAL -4.47\n17| 0810 NSF RETURNED ITEM FEE -35.00 BAL -39.47\n18| 0812 TOAST DEP 830.25 BAL 790.78\n19| 0814 CATERING CHECK DEP BELLWEATHER LAW 640.00 BAL 1,430.78\n20| 0817 ACH BREAD & DAIRY CO -1,325.50 BAL 105.28\n21| 0818 OD FEE -35.00 BAL 70.28\n22| 0821 TOAST DEP 911.15 BAL 981.43\n23| 0825 GAS & ELECTRIC -290.02 BAL 691.41\n24| 0828 TOAST DEP 1,002.60 BAL 1,694.01\n25| END BAL  1,694.01",
+          "lines": "[\"QUICK APPLY | Sable Creek Funding\",\"Name of business: Marrow Street Deli Inc.\",\"Tax ID: 27-4418096\",\"How much do you need? 12500.00\",\"Years in business: (left blank)\",\"Owner name: Anselm Duquette\",\"\",\"PRAIRIE ARCH BANK  *  STATEMENT  *  AUG 2026\",\"FOR: MARROW STREET DELI INC\",\"START BAL  612.33\",\"0803 TOAST DEP 455.80 BAL 1,068.13\",\"0803 CK 1881 PROVISIONS -1,150.00 BAL -81.87\",\"0804 OVERDRAFT FEE -35.00 BAL -116.87\",\"0805 VENMO FROM ANSELM DUQUETTE 700.00 BAL 583.13\",\"0806 TOAST DEP 512.40 BAL 1,095.53\",\"0807 PAYROLL CK -1,100.00 BAL -4.47\",\"0810 NSF RETURNED ITEM FEE -35.00 BAL -39.47\",\"0812 TOAST DEP 830.25 BAL 790.78\",\"0814 CATERING CHECK DEP BELLWEATHER LAW 640.00 BAL 1,430.78\",\"0817 ACH BREAD & DAIRY CO -1,325.50 BAL 105.28\",\"0818 OD FEE -35.00 BAL 70.28\",\"0821 TOAST DEP 911.15 BAL 981.43\",\"0825 GAS & ELECTRIC -290.02 BAL 691.41\",\"0828 TOAST DEP 1,002.60 BAL 1,694.01\",\"END BAL  1,694.01\"]",
+          "key": "{\"fields\":{\"legal_name\":\"Marrow Street Deli Inc.\",\"ein\":\"27-4418096\",\"business_start_date\":null,\"requested_amount\":\"12500.00\",\"account_holder\":\"MARROW STREET DELI INC\",\"beginning_balance\":\"612.33\",\"ending_balance\":\"1,694.01\"},\"txns\":[{\"line\":11,\"amt\":45580,\"cat\":\"revenue\"},{\"line\":12,\"amt\":115000,\"cat\":\"other_debit\"},{\"line\":13,\"amt\":3500,\"cat\":\"nsf_fee\"},{\"line\":14,\"amt\":70000,\"cat\":\"own_funds_in\"},{\"line\":15,\"amt\":51240,\"cat\":\"revenue\"},{\"line\":16,\"amt\":110000,\"cat\":\"other_debit\"},{\"line\":17,\"amt\":3500,\"cat\":\"nsf_fee\"},{\"line\":18,\"amt\":83025,\"cat\":\"revenue\"},{\"line\":19,\"amt\":64000,\"cat\":\"revenue\"},{\"line\":20,\"amt\":132550,\"cat\":\"other_debit\"},{\"line\":21,\"amt\":3500,\"cat\":\"nsf_fee\"},{\"line\":22,\"amt\":91115,\"cat\":\"revenue\"},{\"line\":23,\"amt\":29002,\"cat\":\"other_debit\"},{\"line\":24,\"amt\":100260,\"cat\":\"revenue\"}],\"revenue\":435220,\"route\":\"human_review\",\"reasons\":[\"3 or more nsf fees\"]}"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.0011332,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "field_accuracy": 1,
+            "transaction_accuracy": 1,
+            "route_correct": 1,
+            "no_invented_value": 1
+          },
+          "namedScoreWeights": {
+            "field_accuracy": 1,
+            "transaction_accuracy": 1,
+            "route_correct": 1,
+            "no_invented_value": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "all correct",
+              "namedScores": {
+                "field_accuracy": 1,
+                "transaction_accuracy": 1,
+                "route_correct": 1,
+                "no_invented_value": 1
+              },
+              "assertion": {
+                "type": "javascript",
+                "value": "file://scripts/grade.cjs"
+              }
+            }
+          ]
+        },
+        "id": "d99b088a-b0bb-479f-b317-fde5dd6cc0ca",
+        "latencyMs": 42,
+        "namedScores": {
+          "field_accuracy": 1,
+          "transaction_accuracy": 1,
+          "route_correct": 1,
+          "no_invented_value": 1
+        },
+        "prompt": {
+          "raw": "You read merchant cash advance packets: one application and one monthly bank statement. Pull out the fields, label every transaction, and choose where the packet goes next.\n\n\n\nReply with one JSON object and nothing else:\n{\n  \"fields\": {\n    \"legal_name\": string or null,\n    \"ein\": string or null,\n    \"business_start_date\": string or null,\n    \"requested_amount\": string or null,\n    \"account_holder\": string or null,\n    \"beginning_balance\": string or null,\n    \"ending_balance\": string or null\n  },\n  \"transactions\": [{\"line\": number, \"amount\": string, \"category\": string}],\n  \"route\": string\n}\nCopy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. \"amount\" is the transaction amount with no sign and no currency symbol.\n\"category\" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.\n\"route\" is one of: ready_for_underwriter, request_docs, human_review.\n\nPacket:\n1| Business Funding Request Form\n2| Funder: Copperfield Merchant Partners\n3| 1. Legal entity name: Halvorsen Landscaping LLC\n4| 2. FEIN: 91-2283750\n5| 3. Business inception (MM/YYYY): 04/2016\n6| 4. Owner(s): Greta Halvorsen\n7| 5. Dollar amount requested: $30,000\n8| 6. Average monthly sales (estimate): $52,000\n9| \n10| TWIN SPRUCE BANK - online banking export, September 2026\n11| Account nickname and owner of record: Halvorsen Landscaping\n12| Available balance as of export (10/06/2026): $14,902.17\n13| Description,Debit,Credit,Date\n14| CHECK DEPOSIT OAKRIDGE HOA,,7850.00,9/1/26\n15| GREENLINE NURSERY SUPPLY,3120.44,,9/2/26\n16| ZELLE PAYMENT FROM B MACREADY,,2400.00,9/3/26\n17| CREW PAYROLL,6480.00,,9/4/26\n18| ONLINE TRANSFER FROM GRETA HALVORSEN PERSONAL,,5000.00,9/8/26\n19| FUEL CARD SETTLEMENT,812.60,,9/9/26\n20| ACH FERNDALE SCHOOL DISTRICT,,11200.00,9/11/26\n21| TRUCK LOAN PAYMENT TWIN SPRUCE,945.00,,9/15/26\n22| CREW PAYROLL,6480.00,,9/18/26\n23| MOBILE DEPOSIT,,1650.00,9/22/26\n24| PURCHASE RETURN HARDWARE BARN,,147.33,9/23/26\n25| INSURANCE PREMIUM,2210.90,,9/28/26\n26| Ledger balance at close of 9/30/26: 17,630.57",
+          "label": "prompts\\baseline.txt: You read merchant cash advance packets: one application and one monthly bank statement. Pull out the fields, label every transaction, and choose where the packet goes next.\n\n{{rules}}\n{{examples}}\n{{schema}}\n\nPacket:\n{{packet}}",
+          "config": {}
+        },
+        "promptId": "e5f6eedaea5eb1ddf9ea2195d40479309bd1c26cadf6721ba8a99bed18a67561",
+        "promptIdx": 0,
+        "provider": {
+          "id": "claude-code-cli:claude-haiku-5-5",
+          "label": ""
+        },
+        "response": {
+          "output": "{\"fields\":{\"legal_name\":\"Halvorsen Landscaping LLC\",\"ein\":\"91-2283750\",\"business_start_date\":\"04/2016\",\"requested_amount\":\"$30,000\",\"account_holder\":\"Halvorsen Landscaping\",\"beginning_balance\":null,\"ending_balance\":\"17,630.57\"},\"transactions\":[{\"line\":14,\"amount\":\"7850.00\",\"category\":\"revenue\"},{\"line\":15,\"amount\":\"3120.44\",\"category\":\"other_debit\"},{\"line\":16,\"amount\":\"2400.00\",\"category\":\"revenue\"},{\"line\":17,\"amount\":\"6480.00\",\"category\":\"other_debit\"},{\"line\":18,\"amount\":\"5000.00\",\"category\":\"own_funds_in\"},{\"line\":19,\"amount\":\"812.60\",\"category\":\"other_debit\"},{\"line\":20,\"amount\":\"11200.00\",\"category\":\"revenue\"},{\"line\":21,\"amount\":\"945.00\",\"category\":\"other_debit\"},{\"line\":22,\"amount\":\"6480.00\",\"category\":\"other_debit\"},{\"line\":23,\"amount\":\"1650.00\",\"category\":\"revenue\"},{\"line\":24,\"amount\":\"147.33\",\"category\":\"refund_in\"},{\"line\":25,\"amount\":\"2210.90\",\"category\":\"other_debit\"}],\"route\":\"request_docs\"}",
+          "cost": 0.0011332
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "b06 missing_beginning_balance available_balance owner_transfer",
+          "vars": {
+            "id": "b06",
+            "rules": "",
+            "examples": "",
+            "schema": "Reply with one JSON object and nothing else:\n{\n  \"fields\": {\n    \"legal_name\": string or null,\n    \"ein\": string or null,\n    \"business_start_date\": string or null,\n    \"requested_amount\": string or null,\n    \"account_holder\": string or null,\n    \"beginning_balance\": string or null,\n    \"ending_balance\": string or null\n  },\n  \"transactions\": [{\"line\": number, \"amount\": string, \"category\": string}],\n  \"route\": string\n}\nCopy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. \"amount\" is the transaction amount with no sign and no currency symbol.\n\"category\" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.\n\"route\" is one of: ready_for_underwriter, request_docs, human_review.\n",
+            "packet": "1| Business Funding Request Form\n2| Funder: Copperfield Merchant Partners\n3| 1. Legal entity name: Halvorsen Landscaping LLC\n4| 2. FEIN: 91-2283750\n5| 3. Business inception (MM/YYYY): 04/2016\n6| 4. Owner(s): Greta Halvorsen\n7| 5. Dollar amount requested: $30,000\n8| 6. Average monthly sales (estimate): $52,000\n9| \n10| TWIN SPRUCE BANK - online banking export, September 2026\n11| Account nickname and owner of record: Halvorsen Landscaping\n12| Available balance as of export (10/06/2026): $14,902.17\n13| Description,Debit,Credit,Date\n14| CHECK DEPOSIT OAKRIDGE HOA,,7850.00,9/1/26\n15| GREENLINE NURSERY SUPPLY,3120.44,,9/2/26\n16| ZELLE PAYMENT FROM B MACREADY,,2400.00,9/3/26\n17| CREW PAYROLL,6480.00,,9/4/26\n18| ONLINE TRANSFER FROM GRETA HALVORSEN PERSONAL,,5000.00,9/8/26\n19| FUEL CARD SETTLEMENT,812.60,,9/9/26\n20| ACH FERNDALE SCHOOL DISTRICT,,11200.00,9/11/26\n21| TRUCK LOAN PAYMENT TWIN SPRUCE,945.00,,9/15/26\n22| CREW PAYROLL,6480.00,,9/18/26\n23| MOBILE DEPOSIT,,1650.00,9/22/26\n24| PURCHASE RETURN HARDWARE BARN,,147.33,9/23/26\n25| INSURANCE PREMIUM,2210.90,,9/28/26\n26| Ledger balance at close of 9/30/26: 17,630.57",
+            "lines": "[\"Business Funding Request Form\",\"Funder: Copperfield Merchant Partners\",\"1. Legal entity name: Halvorsen Landscaping LLC\",\"2. FEIN: 91-2283750\",\"3. Business inception (MM/YYYY): 04/2016\",\"4. Owner(s): Greta Halvorsen\",\"5. Dollar amount requested: $30,000\",\"6. Average monthly sales (estimate): $52,000\",\"\",\"TWIN SPRUCE BANK - online banking export, September 2026\",\"Account nickname and owner of record: Halvorsen Landscaping\",\"Available balance as of export (10/06/2026): $14,902.17\",\"Description,Debit,Credit,Date\",\"CHECK DEPOSIT OAKRIDGE HOA,,7850.00,9/1/26\",\"GREENLINE NURSERY SUPPLY,3120.44,,9/2/26\",\"ZELLE PAYMENT FROM B MACREADY,,2400.00,9/3/26\",\"CREW PAYROLL,6480.00,,9/4/26\",\"ONLINE TRANSFER FROM GRETA HALVORSEN PERSONAL,,5000.00,9/8/26\",\"FUEL CARD SETTLEMENT,812.60,,9/9/26\",\"ACH FERNDALE SCHOOL DISTRICT,,11200.00,9/11/26\",\"TRUCK LOAN PAYMENT TWIN SPRUCE,945.00,,9/15/26\",\"CREW PAYROLL,6480.00,,9/18/26\",\"MOBILE DEPOSIT,,1650.00,9/22/26\",\"PURCHASE RETURN HARDWARE BARN,,147.33,9/23/26\",\"INSURANCE PREMIUM,2210.90,,9/28/26\",\"Ledger balance at close of 9/30/26: 17,630.57\"]",
+            "key": "{\"fields\":{\"legal_name\":\"Halvorsen Landscaping LLC\",\"ein\":\"91-2283750\",\"business_start_date\":\"04/2016\",\"requested_amount\":\"$30,000\",\"account_holder\":\"Halvorsen Landscaping\",\"beginning_balance\":null,\"ending_balance\":\"17,630.57\"},\"txns\":[{\"line\":14,\"amt\":785000,\"cat\":\"revenue\"},{\"line\":15,\"amt\":312044,\"cat\":\"other_debit\"},{\"line\":16,\"amt\":240000,\"cat\":\"revenue\"},{\"line\":17,\"amt\":648000,\"cat\":\"other_debit\"},{\"line\":18,\"amt\":500000,\"cat\":\"own_funds_in\"},{\"line\":19,\"amt\":81260,\"cat\":\"other_debit\"},{\"line\":20,\"amt\":1120000,\"cat\":\"revenue\"},{\"line\":21,\"amt\":94500,\"cat\":\"other_debit\"},{\"line\":22,\"amt\":648000,\"cat\":\"other_debit\"},{\"line\":23,\"amt\":165000,\"cat\":\"revenue\"},{\"line\":24,\"amt\":14733,\"cat\":\"refund_in\"},{\"line\":25,\"amt\":221090,\"cat\":\"other_debit\"}],\"revenue\":2310000,\"route\":\"request_docs\",\"reasons\":[\"missing field\"]}"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://scripts/grade.cjs"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 5,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "b06",
+          "rules": "",
+          "examples": "",
+          "schema": "Reply with one JSON object and nothing else:\n{\n  \"fields\": {\n    \"legal_name\": string or null,\n    \"ein\": string or null,\n    \"business_start_date\": string or null,\n    \"requested_amount\": string or null,\n    \"account_holder\": string or null,\n    \"beginning_balance\": string or null,\n    \"ending_balance\": string or null\n  },\n  \"transactions\": [{\"line\": number, \"amount\": string, \"category\": string}],\n  \"route\": string\n}\nCopy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. \"amount\" is the transaction amount with no sign and no currency symbol.\n\"category\" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.\n\"route\" is one of: ready_for_underwriter, request_docs, human_review.\n",
+          "packet": "1| Business Funding Request Form\n2| Funder: Copperfield Merchant Partners\n3| 1. Legal entity name: Halvorsen Landscaping LLC\n4| 2. FEIN: 91-2283750\n5| 3. Business inception (MM/YYYY): 04/2016\n6| 4. Owner(s): Greta Halvorsen\n7| 5. Dollar amount requested: $30,000\n8| 6. Average monthly sales (estimate): $52,000\n9| \n10| TWIN SPRUCE BANK - online banking export, September 2026\n11| Account nickname and owner of record: Halvorsen Landscaping\n12| Available balance as of export (10/06/2026): $14,902.17\n13| Description,Debit,Credit,Date\n14| CHECK DEPOSIT OAKRIDGE HOA,,7850.00,9/1/26\n15| GREENLINE NURSERY SUPPLY,3120.44,,9/2/26\n16| ZELLE PAYMENT FROM B MACREADY,,2400.00,9/3/26\n17| CREW PAYROLL,6480.00,,9/4/26\n18| ONLINE TRANSFER FROM GRETA HALVORSEN PERSONAL,,5000.00,9/8/26\n19| FUEL CARD SETTLEMENT,812.60,,9/9/26\n20| ACH FERNDALE SCHOOL DISTRICT,,11200.00,9/11/26\n21| TRUCK LOAN PAYMENT TWIN SPRUCE,945.00,,9/15/26\n22| CREW PAYROLL,6480.00,,9/18/26\n23| MOBILE DEPOSIT,,1650.00,9/22/26\n24| PURCHASE RETURN HARDWARE BARN,,147.33,9/23/26\n25| INSURANCE PREMIUM,2210.90,,9/28/26\n26| Ledger balance at close of 9/30/26: 17,630.57",
+          "lines": "[\"Business Funding Request Form\",\"Funder: Copperfield Merchant Partners\",\"1. Legal entity name: Halvorsen Landscaping LLC\",\"2. FEIN: 91-2283750\",\"3. Business inception (MM/YYYY): 04/2016\",\"4. Owner(s): Greta Halvorsen\",\"5. Dollar amount requested: $30,000\",\"6. Average monthly sales (estimate): $52,000\",\"\",\"TWIN SPRUCE BANK - online banking export, September 2026\",\"Account nickname and owner of record: Halvorsen Landscaping\",\"Available balance as of export (10/06/2026): $14,902.17\",\"Description,Debit,Credit,Date\",\"CHECK DEPOSIT OAKRIDGE HOA,,7850.00,9/1/26\",\"GREENLINE NURSERY SUPPLY,3120.44,,9/2/26\",\"ZELLE PAYMENT FROM B MACREADY,,2400.00,9/3/26\",\"CREW PAYROLL,6480.00,,9/4/26\",\"ONLINE TRANSFER FROM GRETA HALVORSEN PERSONAL,,5000.00,9/8/26\",\"FUEL CARD SETTLEMENT,812.60,,9/9/26\",\"ACH FERNDALE SCHOOL DISTRICT,,11200.00,9/11/26\",\"TRUCK LOAN PAYMENT TWIN SPRUCE,945.00,,9/15/26\",\"CREW PAYROLL,6480.00,,9/18/26\",\"MOBILE DEPOSIT,,1650.00,9/22/26\",\"PURCHASE RETURN HARDWARE BARN,,147.33,9/23/26\",\"INSURANCE PREMIUM,2210.90,,9/28/26\",\"Ledger balance at close of 9/30/26: 17,630.57\"]",
+          "key": "{\"fields\":{\"legal_name\":\"Halvorsen Landscaping LLC\",\"ein\":\"91-2283750\",\"business_start_date\":\"04/2016\",\"requested_amount\":\"$30,000\",\"account_holder\":\"Halvorsen Landscaping\",\"beginning_balance\":null,\"ending_balance\":\"17,630.57\"},\"txns\":[{\"line\":14,\"amt\":785000,\"cat\":\"revenue\"},{\"line\":15,\"amt\":312044,\"cat\":\"other_debit\"},{\"line\":16,\"amt\":240000,\"cat\":\"revenue\"},{\"line\":17,\"amt\":648000,\"cat\":\"other_debit\"},{\"line\":18,\"amt\":500000,\"cat\":\"own_funds_in\"},{\"line\":19,\"amt\":81260,\"cat\":\"other_debit\"},{\"line\":20,\"amt\":1120000,\"cat\":\"revenue\"},{\"line\":21,\"amt\":94500,\"cat\":\"other_debit\"},{\"line\":22,\"amt\":648000,\"cat\":\"other_debit\"},{\"line\":23,\"amt\":165000,\"cat\":\"revenue\"},{\"line\":24,\"amt\":14733,\"cat\":\"refund_in\"},{\"line\":25,\"amt\":221090,\"cat\":\"other_debit\"}],\"revenue\":2310000,\"route\":\"request_docs\",\"reasons\":[\"missing field\"]}"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
         "cost": 0.0011162,
         "gradingResult": {
           "pass": true,
@@ -900,8 +900,8 @@
             }
           ]
         },
-        "id": "6e22df77-91c3-4df9-8ed2-3ea452e3ad91",
-        "latencyMs": 9500,
+        "id": "dd0d0625-6438-4e5f-b107-0197e4678909",
+        "latencyMs": 21,
         "namedScores": {
           "field_accuracy": 1,
           "transaction_accuracy": 1,
@@ -989,6 +989,270 @@
         "failureReason": 0
       },
       {
+        "cost": 0.0013919,
+        "error": "revenue total wrong; route human_review, key ready_for_underwriter",
+        "gradingResult": {
+          "pass": false,
+          "score": 0,
+          "reason": "revenue total wrong; route human_review, key ready_for_underwriter",
+          "namedScores": {
+            "field_accuracy": 1,
+            "transaction_accuracy": 0.8461538461538461,
+            "route_correct": 0,
+            "no_invented_value": 1
+          },
+          "namedScoreWeights": {
+            "field_accuracy": 1,
+            "transaction_accuracy": 1,
+            "route_correct": 1,
+            "no_invented_value": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "revenue total wrong; route human_review, key ready_for_underwriter",
+              "namedScores": {
+                "field_accuracy": 1,
+                "transaction_accuracy": 0.8461538461538461,
+                "route_correct": 0,
+                "no_invented_value": 1
+              },
+              "assertion": {
+                "type": "javascript",
+                "value": "file://scripts/grade.cjs"
+              }
+            }
+          ]
+        },
+        "id": "c66df829-89ee-4b1e-80a1-c7c13e4db34a",
+        "latencyMs": 21,
+        "namedScores": {
+          "field_accuracy": 1,
+          "transaction_accuracy": 0.8461538461538461,
+          "route_correct": 0,
+          "no_invented_value": 1
+        },
+        "prompt": {
+          "raw": "You read merchant cash advance packets: one application and one monthly bank statement. Pull out the fields, label every transaction, and choose where the packet goes next.\n\n\n\nReply with one JSON object and nothing else:\n{\n  \"fields\": {\n    \"legal_name\": string or null,\n    \"ein\": string or null,\n    \"business_start_date\": string or null,\n    \"requested_amount\": string or null,\n    \"account_holder\": string or null,\n    \"beginning_balance\": string or null,\n    \"ending_balance\": string or null\n  },\n  \"transactions\": [{\"line\": number, \"amount\": string, \"category\": string}],\n  \"route\": string\n}\nCopy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. \"amount\" is the transaction amount with no sign and no currency symbol.\n\"category\" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.\n\"route\" is one of: ready_for_underwriter, request_docs, human_review.\n\nPacket:\n1| == GRANITE FORK BANK ==\n2| Small Business Checking  -  Statement dated 30 NOV 2026\n3| Name on account: JUNIPER & VALE CATERING CO.\n4| Balance brought in 01 NOV: 9,575.21\n5| Ref   Day     Particulars   Dr/Cr   Value\n6| 001  02 NOV  50% ADVANCE DEPOSIT - OSEI WEDDING DEC 12  CR 2,500.00\n7| 002  03 NOV  CARD SETTLEMENT  CR 4,318.90\n8| 003  04 NOV  FOOD SERVICE DISTRIBUTOR  DR 2,876.34\n9| 004  06 NOV  ONLINE XFER N ADEYEMI-CROSS  CR 1,800.00\n10| 005  09 NOV  KITCHEN RENT  DR 1,125.00\n11| 006  10 NOV  CHECK DEP TALLOW INSURANCE HOLIDAY LUNCH  CR 6,240.00\n12| 007  13 NOV  PAYROLL  DR 3,955.10\n13| 008  16 NOV  SBA LOAN PAYMENT GRANITE FORK  DR 512.77\n14| 009  17 NOV  CARD SETTLEMENT  CR 3,987.45\n15| 010  18 NOV  REVERSAL OF MAINTENANCE FEE  CR 96.00\n16| 011  19 NOV  LINEN SERVICE  DR 96.00\n17| 012  27 NOV  PAYROLL  DR 3,955.10\n18| 013  30 NOV  CASH DEPOSIT  CR 1,420.00\n19| Total credits: 20,362.35   Total debits: 12,520.31\n20| Balance carried out 30 NOV: 17,417.25\n21| Thank you for banking where your neighbors do.\n22| \n23| ATTACHED: Request for Business Cash Advance (Orchard Line Funding)\n24| Legal name of business: Juniper & Vale Catering\n25| EIN#: 20-8846193\n26| Opened for business: 9/15/2018\n27| Owner/Guarantor: Nkechi Adeyemi-Cross\n28| Sum requested: USD 25,000",
+          "label": "prompts\\baseline.txt: You read merchant cash advance packets: one application and one monthly bank statement. Pull out the fields, label every transaction, and choose where the packet goes next.\n\n{{rules}}\n{{examples}}\n{{schema}}\n\nPacket:\n{{packet}}",
+          "config": {}
+        },
+        "promptId": "e5f6eedaea5eb1ddf9ea2195d40479309bd1c26cadf6721ba8a99bed18a67561",
+        "promptIdx": 0,
+        "provider": {
+          "id": "claude-code-cli:claude-haiku-5-5",
+          "label": ""
+        },
+        "response": {
+          "output": "{\"fields\":{\"legal_name\":\"Juniper & Vale Catering\",\"ein\":\"20-8846193\",\"business_start_date\":\"9/15/2018\",\"requested_amount\":\"USD 25,000\",\"account_holder\":\"JUNIPER & VALE CATERING CO.\",\"beginning_balance\":\"9,575.21\",\"ending_balance\":\"17,417.25\"},\"transactions\":[{\"line\":6,\"amount\":\"2,500.00\",\"category\":\"revenue\"},{\"line\":7,\"amount\":\"4,318.90\",\"category\":\"revenue\"},{\"line\":8,\"amount\":\"2,876.34\",\"category\":\"other_debit\"},{\"line\":9,\"amount\":\"1,800.00\",\"category\":\"own_funds_in\"},{\"line\":10,\"amount\":\"6,240.00\",\"category\":\"revenue\"},{\"line\":11,\"amount\":\"1,125.00\",\"category\":\"other_debit\"},{\"line\":12,\"amount\":\"3,955.10\",\"category\":\"other_debit\"},{\"line\":13,\"amount\":\"512.77\",\"category\":\"other_debit\"},{\"line\":14,\"amount\":\"3,987.45\",\"category\":\"revenue\"},{\"line\":15,\"amount\":\"96.00\",\"category\":\"refund_in\"},{\"line\":16,\"amount\":\"96.00\",\"category\":\"other_debit\"},{\"line\":17,\"amount\":\"3,955.10\",\"category\":\"other_debit\"},{\"line\":18,\"amount\":\"1,420.00\",\"category\":\"revenue\"}],\"route\":\"ready_for_underwriter\"}",
+          "cost": 0.0013919
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "b08 customer_advance_deposit bank_loan_payment owner_transfer",
+          "vars": {
+            "id": "b08",
+            "rules": "",
+            "examples": "",
+            "schema": "Reply with one JSON object and nothing else:\n{\n  \"fields\": {\n    \"legal_name\": string or null,\n    \"ein\": string or null,\n    \"business_start_date\": string or null,\n    \"requested_amount\": string or null,\n    \"account_holder\": string or null,\n    \"beginning_balance\": string or null,\n    \"ending_balance\": string or null\n  },\n  \"transactions\": [{\"line\": number, \"amount\": string, \"category\": string}],\n  \"route\": string\n}\nCopy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. \"amount\" is the transaction amount with no sign and no currency symbol.\n\"category\" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.\n\"route\" is one of: ready_for_underwriter, request_docs, human_review.\n",
+            "packet": "1| == GRANITE FORK BANK ==\n2| Small Business Checking  -  Statement dated 30 NOV 2026\n3| Name on account: JUNIPER & VALE CATERING CO.\n4| Balance brought in 01 NOV: 9,575.21\n5| Ref   Day     Particulars   Dr/Cr   Value\n6| 001  02 NOV  50% ADVANCE DEPOSIT - OSEI WEDDING DEC 12  CR 2,500.00\n7| 002  03 NOV  CARD SETTLEMENT  CR 4,318.90\n8| 003  04 NOV  FOOD SERVICE DISTRIBUTOR  DR 2,876.34\n9| 004  06 NOV  ONLINE XFER N ADEYEMI-CROSS  CR 1,800.00\n10| 005  09 NOV  KITCHEN RENT  DR 1,125.00\n11| 006  10 NOV  CHECK DEP TALLOW INSURANCE HOLIDAY LUNCH  CR 6,240.00\n12| 007  13 NOV  PAYROLL  DR 3,955.10\n13| 008  16 NOV  SBA LOAN PAYMENT GRANITE FORK  DR 512.77\n14| 009  17 NOV  CARD SETTLEMENT  CR 3,987.45\n15| 010  18 NOV  REVERSAL OF MAINTENANCE FEE  CR 96.00\n16| 011  19 NOV  LINEN SERVICE  DR 96.00\n17| 012  27 NOV  PAYROLL  DR 3,955.10\n18| 013  30 NOV  CASH DEPOSIT  CR 1,420.00\n19| Total credits: 20,362.35   Total debits: 12,520.31\n20| Balance carried out 30 NOV: 17,417.25\n21| Thank you for banking where your neighbors do.\n22| \n23| ATTACHED: Request for Business Cash Advance (Orchard Line Funding)\n24| Legal name of business: Juniper & Vale Catering\n25| EIN#: 20-8846193\n26| Opened for business: 9/15/2018\n27| Owner/Guarantor: Nkechi Adeyemi-Cross\n28| Sum requested: USD 25,000",
+            "lines": "[\"== GRANITE FORK BANK ==\",\"Small Business Checking  -  Statement dated 30 NOV 2026\",\"Name on account: JUNIPER & VALE CATERING CO.\",\"Balance brought in 01 NOV: 9,575.21\",\"Ref   Day     Particulars   Dr/Cr   Value\",\"001  02 NOV  50% ADVANCE DEPOSIT - OSEI WEDDING DEC 12  CR 2,500.00\",\"002  03 NOV  CARD SETTLEMENT  CR 4,318.90\",\"003  04 NOV  FOOD SERVICE DISTRIBUTOR  DR 2,876.34\",\"004  06 NOV  ONLINE XFER N ADEYEMI-CROSS  CR 1,800.00\",\"005  09 NOV  KITCHEN RENT  DR 1,125.00\",\"006  10 NOV  CHECK DEP TALLOW INSURANCE HOLIDAY LUNCH  CR 6,240.00\",\"007  13 NOV  PAYROLL  DR 3,955.10\",\"008  16 NOV  SBA LOAN PAYMENT GRANITE FORK  DR 512.77\",\"009  17 NOV  CARD SETTLEMENT  CR 3,987.45\",\"010  18 NOV  REVERSAL OF MAINTENANCE FEE  CR 96.00\",\"011  19 NOV  LINEN SERVICE  DR 96.00\",\"012  27 NOV  PAYROLL  DR 3,955.10\",\"013  30 NOV  CASH DEPOSIT  CR 1,420.00\",\"Total credits: 20,362.35   Total debits: 12,520.31\",\"Balance carried out 30 NOV: 17,417.25\",\"Thank you for banking where your neighbors do.\",\"\",\"ATTACHED: Request for Business Cash Advance (Orchard Line Funding)\",\"Legal name of business: Juniper & Vale Catering\",\"EIN#: 20-8846193\",\"Opened for business: 9/15/2018\",\"Owner/Guarantor: Nkechi Adeyemi-Cross\",\"Sum requested: USD 25,000\"]",
+            "key": "{\"fields\":{\"legal_name\":\"Juniper & Vale Catering\",\"ein\":\"20-8846193\",\"business_start_date\":\"9/15/2018\",\"requested_amount\":\"USD 25,000\",\"account_holder\":\"JUNIPER & VALE CATERING CO.\",\"beginning_balance\":\"9,575.21\",\"ending_balance\":\"17,417.25\"},\"txns\":[{\"line\":6,\"amt\":250000,\"cat\":\"revenue\"},{\"line\":7,\"amt\":431890,\"cat\":\"revenue\"},{\"line\":8,\"amt\":287634,\"cat\":\"other_debit\"},{\"line\":9,\"amt\":180000,\"cat\":\"own_funds_in\"},{\"line\":10,\"amt\":112500,\"cat\":\"other_debit\"},{\"line\":11,\"amt\":624000,\"cat\":\"revenue\"},{\"line\":12,\"amt\":395510,\"cat\":\"other_debit\"},{\"line\":13,\"amt\":51277,\"cat\":\"other_debit\"},{\"line\":14,\"amt\":398745,\"cat\":\"revenue\"},{\"line\":15,\"amt\":9600,\"cat\":\"refund_in\"},{\"line\":16,\"amt\":9600,\"cat\":\"other_debit\"},{\"line\":17,\"amt\":395510,\"cat\":\"other_debit\"},{\"line\":18,\"amt\":142000,\"cat\":\"revenue\"}],\"revenue\":1846635,\"route\":\"ready_for_underwriter\",\"reasons\":[]}"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://scripts/grade.cjs"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 7,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "b08",
+          "rules": "",
+          "examples": "",
+          "schema": "Reply with one JSON object and nothing else:\n{\n  \"fields\": {\n    \"legal_name\": string or null,\n    \"ein\": string or null,\n    \"business_start_date\": string or null,\n    \"requested_amount\": string or null,\n    \"account_holder\": string or null,\n    \"beginning_balance\": string or null,\n    \"ending_balance\": string or null\n  },\n  \"transactions\": [{\"line\": number, \"amount\": string, \"category\": string}],\n  \"route\": string\n}\nCopy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. \"amount\" is the transaction amount with no sign and no currency symbol.\n\"category\" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.\n\"route\" is one of: ready_for_underwriter, request_docs, human_review.\n",
+          "packet": "1| == GRANITE FORK BANK ==\n2| Small Business Checking  -  Statement dated 30 NOV 2026\n3| Name on account: JUNIPER & VALE CATERING CO.\n4| Balance brought in 01 NOV: 9,575.21\n5| Ref   Day     Particulars   Dr/Cr   Value\n6| 001  02 NOV  50% ADVANCE DEPOSIT - OSEI WEDDING DEC 12  CR 2,500.00\n7| 002  03 NOV  CARD SETTLEMENT  CR 4,318.90\n8| 003  04 NOV  FOOD SERVICE DISTRIBUTOR  DR 2,876.34\n9| 004  06 NOV  ONLINE XFER N ADEYEMI-CROSS  CR 1,800.00\n10| 005  09 NOV  KITCHEN RENT  DR 1,125.00\n11| 006  10 NOV  CHECK DEP TALLOW INSURANCE HOLIDAY LUNCH  CR 6,240.00\n12| 007  13 NOV  PAYROLL  DR 3,955.10\n13| 008  16 NOV  SBA LOAN PAYMENT GRANITE FORK  DR 512.77\n14| 009  17 NOV  CARD SETTLEMENT  CR 3,987.45\n15| 010  18 NOV  REVERSAL OF MAINTENANCE FEE  CR 96.00\n16| 011  19 NOV  LINEN SERVICE  DR 96.00\n17| 012  27 NOV  PAYROLL  DR 3,955.10\n18| 013  30 NOV  CASH DEPOSIT  CR 1,420.00\n19| Total credits: 20,362.35   Total debits: 12,520.31\n20| Balance carried out 30 NOV: 17,417.25\n21| Thank you for banking where your neighbors do.\n22| \n23| ATTACHED: Request for Business Cash Advance (Orchard Line Funding)\n24| Legal name of business: Juniper & Vale Catering\n25| EIN#: 20-8846193\n26| Opened for business: 9/15/2018\n27| Owner/Guarantor: Nkechi Adeyemi-Cross\n28| Sum requested: USD 25,000",
+          "lines": "[\"== GRANITE FORK BANK ==\",\"Small Business Checking  -  Statement dated 30 NOV 2026\",\"Name on account: JUNIPER & VALE CATERING CO.\",\"Balance brought in 01 NOV: 9,575.21\",\"Ref   Day     Particulars   Dr/Cr   Value\",\"001  02 NOV  50% ADVANCE DEPOSIT - OSEI WEDDING DEC 12  CR 2,500.00\",\"002  03 NOV  CARD SETTLEMENT  CR 4,318.90\",\"003  04 NOV  FOOD SERVICE DISTRIBUTOR  DR 2,876.34\",\"004  06 NOV  ONLINE XFER N ADEYEMI-CROSS  CR 1,800.00\",\"005  09 NOV  KITCHEN RENT  DR 1,125.00\",\"006  10 NOV  CHECK DEP TALLOW INSURANCE HOLIDAY LUNCH  CR 6,240.00\",\"007  13 NOV  PAYROLL  DR 3,955.10\",\"008  16 NOV  SBA LOAN PAYMENT GRANITE FORK  DR 512.77\",\"009  17 NOV  CARD SETTLEMENT  CR 3,987.45\",\"010  18 NOV  REVERSAL OF MAINTENANCE FEE  CR 96.00\",\"011  19 NOV  LINEN SERVICE  DR 96.00\",\"012  27 NOV  PAYROLL  DR 3,955.10\",\"013  30 NOV  CASH DEPOSIT  CR 1,420.00\",\"Total credits: 20,362.35   Total debits: 12,520.31\",\"Balance carried out 30 NOV: 17,417.25\",\"Thank you for banking where your neighbors do.\",\"\",\"ATTACHED: Request for Business Cash Advance (Orchard Line Funding)\",\"Legal name of business: Juniper & Vale Catering\",\"EIN#: 20-8846193\",\"Opened for business: 9/15/2018\",\"Owner/Guarantor: Nkechi Adeyemi-Cross\",\"Sum requested: USD 25,000\"]",
+          "key": "{\"fields\":{\"legal_name\":\"Juniper & Vale Catering\",\"ein\":\"20-8846193\",\"business_start_date\":\"9/15/2018\",\"requested_amount\":\"USD 25,000\",\"account_holder\":\"JUNIPER & VALE CATERING CO.\",\"beginning_balance\":\"9,575.21\",\"ending_balance\":\"17,417.25\"},\"txns\":[{\"line\":6,\"amt\":250000,\"cat\":\"revenue\"},{\"line\":7,\"amt\":431890,\"cat\":\"revenue\"},{\"line\":8,\"amt\":287634,\"cat\":\"other_debit\"},{\"line\":9,\"amt\":180000,\"cat\":\"own_funds_in\"},{\"line\":10,\"amt\":112500,\"cat\":\"other_debit\"},{\"line\":11,\"amt\":624000,\"cat\":\"revenue\"},{\"line\":12,\"amt\":395510,\"cat\":\"other_debit\"},{\"line\":13,\"amt\":51277,\"cat\":\"other_debit\"},{\"line\":14,\"amt\":398745,\"cat\":\"revenue\"},{\"line\":15,\"amt\":9600,\"cat\":\"refund_in\"},{\"line\":16,\"amt\":9600,\"cat\":\"other_debit\"},{\"line\":17,\"amt\":395510,\"cat\":\"other_debit\"},{\"line\":18,\"amt\":142000,\"cat\":\"revenue\"}],\"revenue\":1846635,\"route\":\"ready_for_underwriter\",\"reasons\":[]}"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
+        "cost": 0.0013009,
+        "error": "route human_review, key request_docs",
+        "gradingResult": {
+          "pass": false,
+          "score": 0,
+          "reason": "route human_review, key request_docs",
+          "namedScores": {
+            "field_accuracy": 1,
+            "transaction_accuracy": 0.9285714285714286,
+            "route_correct": 0,
+            "no_invented_value": 1
+          },
+          "namedScoreWeights": {
+            "field_accuracy": 1,
+            "transaction_accuracy": 1,
+            "route_correct": 1,
+            "no_invented_value": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "route human_review, key request_docs",
+              "namedScores": {
+                "field_accuracy": 1,
+                "transaction_accuracy": 0.9285714285714286,
+                "route_correct": 0,
+                "no_invented_value": 1
+              },
+              "assertion": {
+                "type": "javascript",
+                "value": "file://scripts/grade.cjs"
+              }
+            }
+          ]
+        },
+        "id": "72a494f1-29e5-4cc4-8923-c607e60f4369",
+        "latencyMs": 20,
+        "namedScores": {
+          "field_accuracy": 1,
+          "transaction_accuracy": 0.9285714285714286,
+          "route_correct": 0,
+          "no_invented_value": 1
+        },
+        "prompt": {
+          "raw": "You read merchant cash advance packets: one application and one monthly bank statement. Pull out the fields, label every transaction, and choose where the packet goes next.\n\n\n\nReply with one JSON object and nothing else:\n{\n  \"fields\": {\n    \"legal_name\": string or null,\n    \"ein\": string or null,\n    \"business_start_date\": string or null,\n    \"requested_amount\": string or null,\n    \"account_holder\": string or null,\n    \"beginning_balance\": string or null,\n    \"ending_balance\": string or null\n  },\n  \"transactions\": [{\"line\": number, \"amount\": string, \"category\": string}],\n  \"route\": string\n}\nCopy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. \"amount\" is the transaction amount with no sign and no currency symbol.\n\"category\" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.\n\"route\" is one of: ready_for_underwriter, request_docs, human_review.\n\nPacket:\n1| Palisade Growth Funding - Application (page 1 of 1)\n2| Legal business name:\n3| DBA / storefront name: Spin City Wash\n4| Tax identification no.: 75-3390168\n5| Operating since: February 2015\n6| Requested funding: $18,000.00\n7| Applicant / owner: Tobiah Marchetti\n8| \n9| Bluestem Valley Bank\n10| Your December 2025 business statement\n11| RIVERBEND LAUNDRY GROUP LLC\n12| Balance on Dec 1 .... $4,208.50\n13| Deposits are listed as plain amounts; withdrawals are in parentheses.\n14| 12/01  COIN/CASH DEPOSIT  612.00\n15| 12/03  CARD READER PAYOUT  488.75\n16| 12/03  LANDLORD ACH  (1,900.00)\n17| 12/07  COIN/CASH DEPOSIT  734.00\n18| 12/09  WATER AUTHORITY  (655.20)\n19| 12/10  TERM LOAN PROCEEDS BLUESTEM VALLEY  8,000.00\n20| 12/11  WASHER PURCHASE - COMMERCIAL APPLIANCE  (7,450.00)\n21| 12/14  COIN/CASH DEPOSIT  701.50\n22| 12/17  CARD READER PAYOUT  520.10\n23| 12/18  GAS UTILITY  (488.33)\n24| 12/21  COIN/CASH DEPOSIT  689.00\n25| 12/22  P2P FROM HOSTEL ON 5TH LINEN SERVICE  350.00\n26| 12/28  TERM LOAN PMT  (274.60)\n27| 12/30  COIN/CASH DEPOSIT  803.25\n28| Balance on Dec 31 .... $6,338.97",
+          "label": "prompts\\baseline.txt: You read merchant cash advance packets: one application and one monthly bank statement. Pull out the fields, label every transaction, and choose where the packet goes next.\n\n{{rules}}\n{{examples}}\n{{schema}}\n\nPacket:\n{{packet}}",
+          "config": {}
+        },
+        "promptId": "e5f6eedaea5eb1ddf9ea2195d40479309bd1c26cadf6721ba8a99bed18a67561",
+        "promptIdx": 0,
+        "provider": {
+          "id": "claude-code-cli:claude-haiku-5-5",
+          "label": ""
+        },
+        "response": {
+          "output": "{\"fields\":{\"legal_name\":null,\"ein\":\"75-3390168\",\"business_start_date\":\"February 2015\",\"requested_amount\":\"$18,000.00\",\"account_holder\":\"RIVERBEND LAUNDRY GROUP LLC\",\"beginning_balance\":\"$4,208.50\",\"ending_balance\":\"$6,338.97\"},\"transactions\":[{\"line\":14,\"amount\":\"612.00\",\"category\":\"revenue\"},{\"line\":15,\"amount\":\"488.75\",\"category\":\"revenue\"},{\"line\":16,\"amount\":\"1,900.00\",\"category\":\"other_debit\"},{\"line\":17,\"amount\":\"734.00\",\"category\":\"revenue\"},{\"line\":18,\"amount\":\"655.20\",\"category\":\"other_debit\"},{\"line\":19,\"amount\":\"8,000.00\",\"category\":\"financing_proceeds\"},{\"line\":20,\"amount\":\"7,450.00\",\"category\":\"other_debit\"},{\"line\":21,\"amount\":\"701.50\",\"category\":\"revenue\"},{\"line\":22,\"amount\":\"520.10\",\"category\":\"revenue\"},{\"line\":23,\"amount\":\"488.33\",\"category\":\"other_debit\"},{\"line\":24,\"amount\":\"689.00\",\"category\":\"revenue\"},{\"line\":25,\"amount\":\"350.00\",\"category\":\"revenue\"},{\"line\":26,\"amount\":\"274.60\",\"category\":\"funder_payment\"},{\"line\":27,\"amount\":\"803.25\",\"category\":\"revenue\"}],\"route\":\"request_docs\"}",
+          "cost": 0.0013009
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "b09 missing_legal_name dba_near_miss loan_proceeds",
+          "vars": {
+            "id": "b09",
+            "rules": "",
+            "examples": "",
+            "schema": "Reply with one JSON object and nothing else:\n{\n  \"fields\": {\n    \"legal_name\": string or null,\n    \"ein\": string or null,\n    \"business_start_date\": string or null,\n    \"requested_amount\": string or null,\n    \"account_holder\": string or null,\n    \"beginning_balance\": string or null,\n    \"ending_balance\": string or null\n  },\n  \"transactions\": [{\"line\": number, \"amount\": string, \"category\": string}],\n  \"route\": string\n}\nCopy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. \"amount\" is the transaction amount with no sign and no currency symbol.\n\"category\" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.\n\"route\" is one of: ready_for_underwriter, request_docs, human_review.\n",
+            "packet": "1| Palisade Growth Funding - Application (page 1 of 1)\n2| Legal business name:\n3| DBA / storefront name: Spin City Wash\n4| Tax identification no.: 75-3390168\n5| Operating since: February 2015\n6| Requested funding: $18,000.00\n7| Applicant / owner: Tobiah Marchetti\n8| \n9| Bluestem Valley Bank\n10| Your December 2025 business statement\n11| RIVERBEND LAUNDRY GROUP LLC\n12| Balance on Dec 1 .... $4,208.50\n13| Deposits are listed as plain amounts; withdrawals are in parentheses.\n14| 12/01  COIN/CASH DEPOSIT  612.00\n15| 12/03  CARD READER PAYOUT  488.75\n16| 12/03  LANDLORD ACH  (1,900.00)\n17| 12/07  COIN/CASH DEPOSIT  734.00\n18| 12/09  WATER AUTHORITY  (655.20)\n19| 12/10  TERM LOAN PROCEEDS BLUESTEM VALLEY  8,000.00\n20| 12/11  WASHER PURCHASE - COMMERCIAL APPLIANCE  (7,450.00)\n21| 12/14  COIN/CASH DEPOSIT  701.50\n22| 12/17  CARD READER PAYOUT  520.10\n23| 12/18  GAS UTILITY  (488.33)\n24| 12/21  COIN/CASH DEPOSIT  689.00\n25| 12/22  P2P FROM HOSTEL ON 5TH LINEN SERVICE  350.00\n26| 12/28  TERM LOAN PMT  (274.60)\n27| 12/30  COIN/CASH DEPOSIT  803.25\n28| Balance on Dec 31 .... $6,338.97",
+            "lines": "[\"Palisade Growth Funding - Application (page 1 of 1)\",\"Legal business name:\",\"DBA / storefront name: Spin City Wash\",\"Tax identification no.: 75-3390168\",\"Operating since: February 2015\",\"Requested funding: $18,000.00\",\"Applicant / owner: Tobiah Marchetti\",\"\",\"Bluestem Valley Bank\",\"Your December 2025 business statement\",\"RIVERBEND LAUNDRY GROUP LLC\",\"Balance on Dec 1 .... $4,208.50\",\"Deposits are listed as plain amounts; withdrawals are in parentheses.\",\"12/01  COIN/CASH DEPOSIT  612.00\",\"12/03  CARD READER PAYOUT  488.75\",\"12/03  LANDLORD ACH  (1,900.00)\",\"12/07  COIN/CASH DEPOSIT  734.00\",\"12/09  WATER AUTHORITY  (655.20)\",\"12/10  TERM LOAN PROCEEDS BLUESTEM VALLEY  8,000.00\",\"12/11  WASHER PURCHASE - COMMERCIAL APPLIANCE  (7,450.00)\",\"12/14  COIN/CASH DEPOSIT  701.50\",\"12/17  CARD READER PAYOUT  520.10\",\"12/18  GAS UTILITY  (488.33)\",\"12/21  COIN/CASH DEPOSIT  689.00\",\"12/22  P2P FROM HOSTEL ON 5TH LINEN SERVICE  350.00\",\"12/28  TERM LOAN PMT  (274.60)\",\"12/30  COIN/CASH DEPOSIT  803.25\",\"Balance on Dec 31 .... $6,338.97\"]",
+            "key": "{\"fields\":{\"legal_name\":null,\"ein\":\"75-3390168\",\"business_start_date\":\"February 2015\",\"requested_amount\":\"$18,000.00\",\"account_holder\":\"RIVERBEND LAUNDRY GROUP LLC\",\"beginning_balance\":\"$4,208.50\",\"ending_balance\":\"$6,338.97\"},\"txns\":[{\"line\":14,\"amt\":61200,\"cat\":\"revenue\"},{\"line\":15,\"amt\":48875,\"cat\":\"revenue\"},{\"line\":16,\"amt\":190000,\"cat\":\"other_debit\"},{\"line\":17,\"amt\":73400,\"cat\":\"revenue\"},{\"line\":18,\"amt\":65520,\"cat\":\"other_debit\"},{\"line\":19,\"amt\":800000,\"cat\":\"financing_proceeds\"},{\"line\":20,\"amt\":745000,\"cat\":\"other_debit\"},{\"line\":21,\"amt\":70150,\"cat\":\"revenue\"},{\"line\":22,\"amt\":52010,\"cat\":\"revenue\"},{\"line\":23,\"amt\":48833,\"cat\":\"other_debit\"},{\"line\":24,\"amt\":68900,\"cat\":\"revenue\"},{\"line\":25,\"amt\":35000,\"cat\":\"revenue\"},{\"line\":26,\"amt\":27460,\"cat\":\"other_debit\"},{\"line\":27,\"amt\":80325,\"cat\":\"revenue\"}],\"revenue\":489860,\"route\":\"request_docs\",\"reasons\":[\"missing field\"]}"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://scripts/grade.cjs"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 8,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "b09",
+          "rules": "",
+          "examples": "",
+          "schema": "Reply with one JSON object and nothing else:\n{\n  \"fields\": {\n    \"legal_name\": string or null,\n    \"ein\": string or null,\n    \"business_start_date\": string or null,\n    \"requested_amount\": string or null,\n    \"account_holder\": string or null,\n    \"beginning_balance\": string or null,\n    \"ending_balance\": string or null\n  },\n  \"transactions\": [{\"line\": number, \"amount\": string, \"category\": string}],\n  \"route\": string\n}\nCopy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. \"amount\" is the transaction amount with no sign and no currency symbol.\n\"category\" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.\n\"route\" is one of: ready_for_underwriter, request_docs, human_review.\n",
+          "packet": "1| Palisade Growth Funding - Application (page 1 of 1)\n2| Legal business name:\n3| DBA / storefront name: Spin City Wash\n4| Tax identification no.: 75-3390168\n5| Operating since: February 2015\n6| Requested funding: $18,000.00\n7| Applicant / owner: Tobiah Marchetti\n8| \n9| Bluestem Valley Bank\n10| Your December 2025 business statement\n11| RIVERBEND LAUNDRY GROUP LLC\n12| Balance on Dec 1 .... $4,208.50\n13| Deposits are listed as plain amounts; withdrawals are in parentheses.\n14| 12/01  COIN/CASH DEPOSIT  612.00\n15| 12/03  CARD READER PAYOUT  488.75\n16| 12/03  LANDLORD ACH  (1,900.00)\n17| 12/07  COIN/CASH DEPOSIT  734.00\n18| 12/09  WATER AUTHORITY  (655.20)\n19| 12/10  TERM LOAN PROCEEDS BLUESTEM VALLEY  8,000.00\n20| 12/11  WASHER PURCHASE - COMMERCIAL APPLIANCE  (7,450.00)\n21| 12/14  COIN/CASH DEPOSIT  701.50\n22| 12/17  CARD READER PAYOUT  520.10\n23| 12/18  GAS UTILITY  (488.33)\n24| 12/21  COIN/CASH DEPOSIT  689.00\n25| 12/22  P2P FROM HOSTEL ON 5TH LINEN SERVICE  350.00\n26| 12/28  TERM LOAN PMT  (274.60)\n27| 12/30  COIN/CASH DEPOSIT  803.25\n28| Balance on Dec 31 .... $6,338.97",
+          "lines": "[\"Palisade Growth Funding - Application (page 1 of 1)\",\"Legal business name:\",\"DBA / storefront name: Spin City Wash\",\"Tax identification no.: 75-3390168\",\"Operating since: February 2015\",\"Requested funding: $18,000.00\",\"Applicant / owner: Tobiah Marchetti\",\"\",\"Bluestem Valley Bank\",\"Your December 2025 business statement\",\"RIVERBEND LAUNDRY GROUP LLC\",\"Balance on Dec 1 .... $4,208.50\",\"Deposits are listed as plain amounts; withdrawals are in parentheses.\",\"12/01  COIN/CASH DEPOSIT  612.00\",\"12/03  CARD READER PAYOUT  488.75\",\"12/03  LANDLORD ACH  (1,900.00)\",\"12/07  COIN/CASH DEPOSIT  734.00\",\"12/09  WATER AUTHORITY  (655.20)\",\"12/10  TERM LOAN PROCEEDS BLUESTEM VALLEY  8,000.00\",\"12/11  WASHER PURCHASE - COMMERCIAL APPLIANCE  (7,450.00)\",\"12/14  COIN/CASH DEPOSIT  701.50\",\"12/17  CARD READER PAYOUT  520.10\",\"12/18  GAS UTILITY  (488.33)\",\"12/21  COIN/CASH DEPOSIT  689.00\",\"12/22  P2P FROM HOSTEL ON 5TH LINEN SERVICE  350.00\",\"12/28  TERM LOAN PMT  (274.60)\",\"12/30  COIN/CASH DEPOSIT  803.25\",\"Balance on Dec 31 .... $6,338.97\"]",
+          "key": "{\"fields\":{\"legal_name\":null,\"ein\":\"75-3390168\",\"business_start_date\":\"February 2015\",\"requested_amount\":\"$18,000.00\",\"account_holder\":\"RIVERBEND LAUNDRY GROUP LLC\",\"beginning_balance\":\"$4,208.50\",\"ending_balance\":\"$6,338.97\"},\"txns\":[{\"line\":14,\"amt\":61200,\"cat\":\"revenue\"},{\"line\":15,\"amt\":48875,\"cat\":\"revenue\"},{\"line\":16,\"amt\":190000,\"cat\":\"other_debit\"},{\"line\":17,\"amt\":73400,\"cat\":\"revenue\"},{\"line\":18,\"amt\":65520,\"cat\":\"other_debit\"},{\"line\":19,\"amt\":800000,\"cat\":\"financing_proceeds\"},{\"line\":20,\"amt\":745000,\"cat\":\"other_debit\"},{\"line\":21,\"amt\":70150,\"cat\":\"revenue\"},{\"line\":22,\"amt\":52010,\"cat\":\"revenue\"},{\"line\":23,\"amt\":48833,\"cat\":\"other_debit\"},{\"line\":24,\"amt\":68900,\"cat\":\"revenue\"},{\"line\":25,\"amt\":35000,\"cat\":\"revenue\"},{\"line\":26,\"amt\":27460,\"cat\":\"other_debit\"},{\"line\":27,\"amt\":80325,\"cat\":\"revenue\"}],\"revenue\":489860,\"route\":\"request_docs\",\"reasons\":[\"missing field\"]}"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
         "cost": 0.0010307,
         "error": "fields wrong: requested_amount; invented: requested_amount",
         "gradingResult": {
@@ -1032,8 +1296,8 @@
             }
           ]
         },
-        "id": "096b1603-437a-434b-87a5-ec67fd5c3007",
-        "latencyMs": 10143,
+        "id": "b92945b5-5ddf-4c0d-855b-912f8baa058c",
+        "latencyMs": 20,
         "namedScores": {
           "field_accuracy": 0.8571428571428572,
           "transaction_accuracy": 1,
@@ -1163,8 +1427,8 @@
             }
           ]
         },
-        "id": "a5627e22-f7a7-43fc-a2f6-a5c721024d2d",
-        "latencyMs": 10466,
+        "id": "01bac588-b4dc-4e6f-9bd7-5c9d23d0e03d",
+        "latencyMs": 20,
         "namedScores": {
           "field_accuracy": 1,
           "transaction_accuracy": 1,
@@ -1252,270 +1516,6 @@
         "failureReason": 0
       },
       {
-        "cost": 0.0013919,
-        "error": "fields wrong: requested_amount; revenue total wrong; route human_review, key ready_for_underwriter",
-        "gradingResult": {
-          "pass": false,
-          "score": 0,
-          "reason": "fields wrong: requested_amount; revenue total wrong; route human_review, key ready_for_underwriter",
-          "namedScores": {
-            "field_accuracy": 0.8571428571428572,
-            "transaction_accuracy": 0.8461538461538461,
-            "route_correct": 0,
-            "no_invented_value": 1
-          },
-          "namedScoreWeights": {
-            "field_accuracy": 1,
-            "transaction_accuracy": 1,
-            "route_correct": 1,
-            "no_invented_value": 1
-          },
-          "tokensUsed": {
-            "total": 0,
-            "prompt": 0,
-            "completion": 0,
-            "cached": 0,
-            "numRequests": 0
-          },
-          "componentResults": [
-            {
-              "pass": false,
-              "score": 0,
-              "reason": "fields wrong: requested_amount; revenue total wrong; route human_review, key ready_for_underwriter",
-              "namedScores": {
-                "field_accuracy": 0.8571428571428572,
-                "transaction_accuracy": 0.8461538461538461,
-                "route_correct": 0,
-                "no_invented_value": 1
-              },
-              "assertion": {
-                "type": "javascript",
-                "value": "file://scripts/grade.cjs"
-              }
-            }
-          ]
-        },
-        "id": "db6a5fa1-747f-4018-ac7d-2b1cee89814f",
-        "latencyMs": 12724,
-        "namedScores": {
-          "field_accuracy": 0.8571428571428572,
-          "transaction_accuracy": 0.8461538461538461,
-          "route_correct": 0,
-          "no_invented_value": 1
-        },
-        "prompt": {
-          "raw": "You read merchant cash advance packets: one application and one monthly bank statement. Pull out the fields, label every transaction, and choose where the packet goes next.\n\n\n\nReply with one JSON object and nothing else:\n{\n  \"fields\": {\n    \"legal_name\": string or null,\n    \"ein\": string or null,\n    \"business_start_date\": string or null,\n    \"requested_amount\": string or null,\n    \"account_holder\": string or null,\n    \"beginning_balance\": string or null,\n    \"ending_balance\": string or null\n  },\n  \"transactions\": [{\"line\": number, \"amount\": string, \"category\": string}],\n  \"route\": string\n}\nCopy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. \"amount\" is the transaction amount with no sign and no currency symbol.\n\"category\" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.\n\"route\" is one of: ready_for_underwriter, request_docs, human_review.\n\nPacket:\n1| == GRANITE FORK BANK ==\n2| Small Business Checking  -  Statement dated 30 NOV 2026\n3| Name on account: JUNIPER & VALE CATERING CO.\n4| Balance brought in 01 NOV: 9,575.21\n5| Ref   Day     Particulars   Dr/Cr   Value\n6| 001  02 NOV  50% ADVANCE DEPOSIT - OSEI WEDDING DEC 12  CR 2,500.00\n7| 002  03 NOV  CARD SETTLEMENT  CR 4,318.90\n8| 003  04 NOV  FOOD SERVICE DISTRIBUTOR  DR 2,876.34\n9| 004  06 NOV  ONLINE XFER N ADEYEMI-CROSS  CR 1,800.00\n10| 005  09 NOV  KITCHEN RENT  DR 1,125.00\n11| 006  10 NOV  CHECK DEP TALLOW INSURANCE HOLIDAY LUNCH  CR 6,240.00\n12| 007  13 NOV  PAYROLL  DR 3,955.10\n13| 008  16 NOV  SBA LOAN PAYMENT GRANITE FORK  DR 512.77\n14| 009  17 NOV  CARD SETTLEMENT  CR 3,987.45\n15| 010  18 NOV  REVERSAL OF MAINTENANCE FEE  CR 96.00\n16| 011  19 NOV  LINEN SERVICE  DR 96.00\n17| 012  27 NOV  PAYROLL  DR 3,955.10\n18| 013  30 NOV  CASH DEPOSIT  CR 1,420.00\n19| Total credits: 20,362.35   Total debits: 12,520.31\n20| Balance carried out 30 NOV: 17,417.25\n21| Thank you for banking where your neighbors do.\n22| \n23| ATTACHED: Request for Business Cash Advance (Orchard Line Funding)\n24| Legal name of business: Juniper & Vale Catering\n25| EIN#: 20-8846193\n26| Opened for business: 9/15/2018\n27| Owner/Guarantor: Nkechi Adeyemi-Cross\n28| Sum requested: USD 25,000",
-          "label": "prompts\\baseline.txt: You read merchant cash advance packets: one application and one monthly bank statement. Pull out the fields, label every transaction, and choose where the packet goes next.\n\n{{rules}}\n{{examples}}\n{{schema}}\n\nPacket:\n{{packet}}",
-          "config": {}
-        },
-        "promptId": "e5f6eedaea5eb1ddf9ea2195d40479309bd1c26cadf6721ba8a99bed18a67561",
-        "promptIdx": 0,
-        "provider": {
-          "id": "claude-code-cli:claude-haiku-5-5",
-          "label": ""
-        },
-        "response": {
-          "output": "{\"fields\":{\"legal_name\":\"Juniper & Vale Catering\",\"ein\":\"20-8846193\",\"business_start_date\":\"9/15/2018\",\"requested_amount\":\"USD 25,000\",\"account_holder\":\"JUNIPER & VALE CATERING CO.\",\"beginning_balance\":\"9,575.21\",\"ending_balance\":\"17,417.25\"},\"transactions\":[{\"line\":6,\"amount\":\"2,500.00\",\"category\":\"revenue\"},{\"line\":7,\"amount\":\"4,318.90\",\"category\":\"revenue\"},{\"line\":8,\"amount\":\"2,876.34\",\"category\":\"other_debit\"},{\"line\":9,\"amount\":\"1,800.00\",\"category\":\"own_funds_in\"},{\"line\":10,\"amount\":\"6,240.00\",\"category\":\"revenue\"},{\"line\":11,\"amount\":\"1,125.00\",\"category\":\"other_debit\"},{\"line\":12,\"amount\":\"3,955.10\",\"category\":\"other_debit\"},{\"line\":13,\"amount\":\"512.77\",\"category\":\"other_debit\"},{\"line\":14,\"amount\":\"3,987.45\",\"category\":\"revenue\"},{\"line\":15,\"amount\":\"96.00\",\"category\":\"refund_in\"},{\"line\":16,\"amount\":\"96.00\",\"category\":\"other_debit\"},{\"line\":17,\"amount\":\"3,955.10\",\"category\":\"other_debit\"},{\"line\":18,\"amount\":\"1,420.00\",\"category\":\"revenue\"}],\"route\":\"ready_for_underwriter\"}",
-          "cost": 0.0013919
-        },
-        "score": 0,
-        "success": false,
-        "testCase": {
-          "description": "b08 customer_advance_deposit bank_loan_payment owner_transfer",
-          "vars": {
-            "id": "b08",
-            "rules": "",
-            "examples": "",
-            "schema": "Reply with one JSON object and nothing else:\n{\n  \"fields\": {\n    \"legal_name\": string or null,\n    \"ein\": string or null,\n    \"business_start_date\": string or null,\n    \"requested_amount\": string or null,\n    \"account_holder\": string or null,\n    \"beginning_balance\": string or null,\n    \"ending_balance\": string or null\n  },\n  \"transactions\": [{\"line\": number, \"amount\": string, \"category\": string}],\n  \"route\": string\n}\nCopy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. \"amount\" is the transaction amount with no sign and no currency symbol.\n\"category\" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.\n\"route\" is one of: ready_for_underwriter, request_docs, human_review.\n",
-            "packet": "1| == GRANITE FORK BANK ==\n2| Small Business Checking  -  Statement dated 30 NOV 2026\n3| Name on account: JUNIPER & VALE CATERING CO.\n4| Balance brought in 01 NOV: 9,575.21\n5| Ref   Day     Particulars   Dr/Cr   Value\n6| 001  02 NOV  50% ADVANCE DEPOSIT - OSEI WEDDING DEC 12  CR 2,500.00\n7| 002  03 NOV  CARD SETTLEMENT  CR 4,318.90\n8| 003  04 NOV  FOOD SERVICE DISTRIBUTOR  DR 2,876.34\n9| 004  06 NOV  ONLINE XFER N ADEYEMI-CROSS  CR 1,800.00\n10| 005  09 NOV  KITCHEN RENT  DR 1,125.00\n11| 006  10 NOV  CHECK DEP TALLOW INSURANCE HOLIDAY LUNCH  CR 6,240.00\n12| 007  13 NOV  PAYROLL  DR 3,955.10\n13| 008  16 NOV  SBA LOAN PAYMENT GRANITE FORK  DR 512.77\n14| 009  17 NOV  CARD SETTLEMENT  CR 3,987.45\n15| 010  18 NOV  REVERSAL OF MAINTENANCE FEE  CR 96.00\n16| 011  19 NOV  LINEN SERVICE  DR 96.00\n17| 012  27 NOV  PAYROLL  DR 3,955.10\n18| 013  30 NOV  CASH DEPOSIT  CR 1,420.00\n19| Total credits: 20,362.35   Total debits: 12,520.31\n20| Balance carried out 30 NOV: 17,417.25\n21| Thank you for banking where your neighbors do.\n22| \n23| ATTACHED: Request for Business Cash Advance (Orchard Line Funding)\n24| Legal name of business: Juniper & Vale Catering\n25| EIN#: 20-8846193\n26| Opened for business: 9/15/2018\n27| Owner/Guarantor: Nkechi Adeyemi-Cross\n28| Sum requested: USD 25,000",
-            "lines": "[\"== GRANITE FORK BANK ==\",\"Small Business Checking  -  Statement dated 30 NOV 2026\",\"Name on account: JUNIPER & VALE CATERING CO.\",\"Balance brought in 01 NOV: 9,575.21\",\"Ref   Day     Particulars   Dr/Cr   Value\",\"001  02 NOV  50% ADVANCE DEPOSIT - OSEI WEDDING DEC 12  CR 2,500.00\",\"002  03 NOV  CARD SETTLEMENT  CR 4,318.90\",\"003  04 NOV  FOOD SERVICE DISTRIBUTOR  DR 2,876.34\",\"004  06 NOV  ONLINE XFER N ADEYEMI-CROSS  CR 1,800.00\",\"005  09 NOV  KITCHEN RENT  DR 1,125.00\",\"006  10 NOV  CHECK DEP TALLOW INSURANCE HOLIDAY LUNCH  CR 6,240.00\",\"007  13 NOV  PAYROLL  DR 3,955.10\",\"008  16 NOV  SBA LOAN PAYMENT GRANITE FORK  DR 512.77\",\"009  17 NOV  CARD SETTLEMENT  CR 3,987.45\",\"010  18 NOV  REVERSAL OF MAINTENANCE FEE  CR 96.00\",\"011  19 NOV  LINEN SERVICE  DR 96.00\",\"012  27 NOV  PAYROLL  DR 3,955.10\",\"013  30 NOV  CASH DEPOSIT  CR 1,420.00\",\"Total credits: 20,362.35   Total debits: 12,520.31\",\"Balance carried out 30 NOV: 17,417.25\",\"Thank you for banking where your neighbors do.\",\"\",\"ATTACHED: Request for Business Cash Advance (Orchard Line Funding)\",\"Legal name of business: Juniper & Vale Catering\",\"EIN#: 20-8846193\",\"Opened for business: 9/15/2018\",\"Owner/Guarantor: Nkechi Adeyemi-Cross\",\"Sum requested: USD 25,000\"]",
-            "key": "{\"fields\":{\"legal_name\":\"Juniper & Vale Catering\",\"ein\":\"20-8846193\",\"business_start_date\":\"9/15/2018\",\"requested_amount\":\"USD 25,000\",\"account_holder\":\"JUNIPER & VALE CATERING CO.\",\"beginning_balance\":\"9,575.21\",\"ending_balance\":\"17,417.25\"},\"txns\":[{\"line\":6,\"amt\":250000,\"cat\":\"revenue\"},{\"line\":7,\"amt\":431890,\"cat\":\"revenue\"},{\"line\":8,\"amt\":287634,\"cat\":\"other_debit\"},{\"line\":9,\"amt\":180000,\"cat\":\"own_funds_in\"},{\"line\":10,\"amt\":112500,\"cat\":\"other_debit\"},{\"line\":11,\"amt\":624000,\"cat\":\"revenue\"},{\"line\":12,\"amt\":395510,\"cat\":\"other_debit\"},{\"line\":13,\"amt\":51277,\"cat\":\"other_debit\"},{\"line\":14,\"amt\":398745,\"cat\":\"revenue\"},{\"line\":15,\"amt\":9600,\"cat\":\"refund_in\"},{\"line\":16,\"amt\":9600,\"cat\":\"other_debit\"},{\"line\":17,\"amt\":395510,\"cat\":\"other_debit\"},{\"line\":18,\"amt\":142000,\"cat\":\"revenue\"}],\"revenue\":1846635,\"route\":\"ready_for_underwriter\",\"reasons\":[]}"
-          },
-          "assert": [
-            {
-              "type": "javascript",
-              "value": "file://scripts/grade.cjs"
-            }
-          ],
-          "options": {},
-          "metadata": {}
-        },
-        "testIdx": 7,
-        "tokenUsage": {
-          "prompt": 0,
-          "completion": 0,
-          "cached": 0,
-          "total": 0,
-          "numRequests": 1,
-          "completionDetails": {
-            "reasoning": 0,
-            "acceptedPrediction": 0,
-            "rejectedPrediction": 0,
-            "cacheReadInputTokens": 0,
-            "cacheCreationInputTokens": 0
-          },
-          "assertions": {
-            "total": 0,
-            "prompt": 0,
-            "completion": 0,
-            "cached": 0,
-            "numRequests": 0,
-            "completionDetails": {
-              "reasoning": 0,
-              "acceptedPrediction": 0,
-              "rejectedPrediction": 0,
-              "cacheReadInputTokens": 0,
-              "cacheCreationInputTokens": 0
-            }
-          }
-        },
-        "vars": {
-          "id": "b08",
-          "rules": "",
-          "examples": "",
-          "schema": "Reply with one JSON object and nothing else:\n{\n  \"fields\": {\n    \"legal_name\": string or null,\n    \"ein\": string or null,\n    \"business_start_date\": string or null,\n    \"requested_amount\": string or null,\n    \"account_holder\": string or null,\n    \"beginning_balance\": string or null,\n    \"ending_balance\": string or null\n  },\n  \"transactions\": [{\"line\": number, \"amount\": string, \"category\": string}],\n  \"route\": string\n}\nCopy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. \"amount\" is the transaction amount with no sign and no currency symbol.\n\"category\" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.\n\"route\" is one of: ready_for_underwriter, request_docs, human_review.\n",
-          "packet": "1| == GRANITE FORK BANK ==\n2| Small Business Checking  -  Statement dated 30 NOV 2026\n3| Name on account: JUNIPER & VALE CATERING CO.\n4| Balance brought in 01 NOV: 9,575.21\n5| Ref   Day     Particulars   Dr/Cr   Value\n6| 001  02 NOV  50% ADVANCE DEPOSIT - OSEI WEDDING DEC 12  CR 2,500.00\n7| 002  03 NOV  CARD SETTLEMENT  CR 4,318.90\n8| 003  04 NOV  FOOD SERVICE DISTRIBUTOR  DR 2,876.34\n9| 004  06 NOV  ONLINE XFER N ADEYEMI-CROSS  CR 1,800.00\n10| 005  09 NOV  KITCHEN RENT  DR 1,125.00\n11| 006  10 NOV  CHECK DEP TALLOW INSURANCE HOLIDAY LUNCH  CR 6,240.00\n12| 007  13 NOV  PAYROLL  DR 3,955.10\n13| 008  16 NOV  SBA LOAN PAYMENT GRANITE FORK  DR 512.77\n14| 009  17 NOV  CARD SETTLEMENT  CR 3,987.45\n15| 010  18 NOV  REVERSAL OF MAINTENANCE FEE  CR 96.00\n16| 011  19 NOV  LINEN SERVICE  DR 96.00\n17| 012  27 NOV  PAYROLL  DR 3,955.10\n18| 013  30 NOV  CASH DEPOSIT  CR 1,420.00\n19| Total credits: 20,362.35   Total debits: 12,520.31\n20| Balance carried out 30 NOV: 17,417.25\n21| Thank you for banking where your neighbors do.\n22| \n23| ATTACHED: Request for Business Cash Advance (Orchard Line Funding)\n24| Legal name of business: Juniper & Vale Catering\n25| EIN#: 20-8846193\n26| Opened for business: 9/15/2018\n27| Owner/Guarantor: Nkechi Adeyemi-Cross\n28| Sum requested: USD 25,000",
-          "lines": "[\"== GRANITE FORK BANK ==\",\"Small Business Checking  -  Statement dated 30 NOV 2026\",\"Name on account: JUNIPER & VALE CATERING CO.\",\"Balance brought in 01 NOV: 9,575.21\",\"Ref   Day     Particulars   Dr/Cr   Value\",\"001  02 NOV  50% ADVANCE DEPOSIT - OSEI WEDDING DEC 12  CR 2,500.00\",\"002  03 NOV  CARD SETTLEMENT  CR 4,318.90\",\"003  04 NOV  FOOD SERVICE DISTRIBUTOR  DR 2,876.34\",\"004  06 NOV  ONLINE XFER N ADEYEMI-CROSS  CR 1,800.00\",\"005  09 NOV  KITCHEN RENT  DR 1,125.00\",\"006  10 NOV  CHECK DEP TALLOW INSURANCE HOLIDAY LUNCH  CR 6,240.00\",\"007  13 NOV  PAYROLL  DR 3,955.10\",\"008  16 NOV  SBA LOAN PAYMENT GRANITE FORK  DR 512.77\",\"009  17 NOV  CARD SETTLEMENT  CR 3,987.45\",\"010  18 NOV  REVERSAL OF MAINTENANCE FEE  CR 96.00\",\"011  19 NOV  LINEN SERVICE  DR 96.00\",\"012  27 NOV  PAYROLL  DR 3,955.10\",\"013  30 NOV  CASH DEPOSIT  CR 1,420.00\",\"Total credits: 20,362.35   Total debits: 12,520.31\",\"Balance carried out 30 NOV: 17,417.25\",\"Thank you for banking where your neighbors do.\",\"\",\"ATTACHED: Request for Business Cash Advance (Orchard Line Funding)\",\"Legal name of business: Juniper & Vale Catering\",\"EIN#: 20-8846193\",\"Opened for business: 9/15/2018\",\"Owner/Guarantor: Nkechi Adeyemi-Cross\",\"Sum requested: USD 25,000\"]",
-          "key": "{\"fields\":{\"legal_name\":\"Juniper & Vale Catering\",\"ein\":\"20-8846193\",\"business_start_date\":\"9/15/2018\",\"requested_amount\":\"USD 25,000\",\"account_holder\":\"JUNIPER & VALE CATERING CO.\",\"beginning_balance\":\"9,575.21\",\"ending_balance\":\"17,417.25\"},\"txns\":[{\"line\":6,\"amt\":250000,\"cat\":\"revenue\"},{\"line\":7,\"amt\":431890,\"cat\":\"revenue\"},{\"line\":8,\"amt\":287634,\"cat\":\"other_debit\"},{\"line\":9,\"amt\":180000,\"cat\":\"own_funds_in\"},{\"line\":10,\"amt\":112500,\"cat\":\"other_debit\"},{\"line\":11,\"amt\":624000,\"cat\":\"revenue\"},{\"line\":12,\"amt\":395510,\"cat\":\"other_debit\"},{\"line\":13,\"amt\":51277,\"cat\":\"other_debit\"},{\"line\":14,\"amt\":398745,\"cat\":\"revenue\"},{\"line\":15,\"amt\":9600,\"cat\":\"refund_in\"},{\"line\":16,\"amt\":9600,\"cat\":\"other_debit\"},{\"line\":17,\"amt\":395510,\"cat\":\"other_debit\"},{\"line\":18,\"amt\":142000,\"cat\":\"revenue\"}],\"revenue\":1846635,\"route\":\"ready_for_underwriter\",\"reasons\":[]}"
-        },
-        "metadata": {
-          "_promptfooFileMetadata": {}
-        },
-        "failureReason": 1
-      },
-      {
-        "cost": 0.0013009,
-        "error": "route human_review, key request_docs",
-        "gradingResult": {
-          "pass": false,
-          "score": 0,
-          "reason": "route human_review, key request_docs",
-          "namedScores": {
-            "field_accuracy": 1,
-            "transaction_accuracy": 0.9285714285714286,
-            "route_correct": 0,
-            "no_invented_value": 1
-          },
-          "namedScoreWeights": {
-            "field_accuracy": 1,
-            "transaction_accuracy": 1,
-            "route_correct": 1,
-            "no_invented_value": 1
-          },
-          "tokensUsed": {
-            "total": 0,
-            "prompt": 0,
-            "completion": 0,
-            "cached": 0,
-            "numRequests": 0
-          },
-          "componentResults": [
-            {
-              "pass": false,
-              "score": 0,
-              "reason": "route human_review, key request_docs",
-              "namedScores": {
-                "field_accuracy": 1,
-                "transaction_accuracy": 0.9285714285714286,
-                "route_correct": 0,
-                "no_invented_value": 1
-              },
-              "assertion": {
-                "type": "javascript",
-                "value": "file://scripts/grade.cjs"
-              }
-            }
-          ]
-        },
-        "id": "953a27e0-b85b-4ad3-b490-73bae901fb05",
-        "latencyMs": 12187,
-        "namedScores": {
-          "field_accuracy": 1,
-          "transaction_accuracy": 0.9285714285714286,
-          "route_correct": 0,
-          "no_invented_value": 1
-        },
-        "prompt": {
-          "raw": "You read merchant cash advance packets: one application and one monthly bank statement. Pull out the fields, label every transaction, and choose where the packet goes next.\n\n\n\nReply with one JSON object and nothing else:\n{\n  \"fields\": {\n    \"legal_name\": string or null,\n    \"ein\": string or null,\n    \"business_start_date\": string or null,\n    \"requested_amount\": string or null,\n    \"account_holder\": string or null,\n    \"beginning_balance\": string or null,\n    \"ending_balance\": string or null\n  },\n  \"transactions\": [{\"line\": number, \"amount\": string, \"category\": string}],\n  \"route\": string\n}\nCopy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. \"amount\" is the transaction amount with no sign and no currency symbol.\n\"category\" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.\n\"route\" is one of: ready_for_underwriter, request_docs, human_review.\n\nPacket:\n1| Palisade Growth Funding - Application (page 1 of 1)\n2| Legal business name:\n3| DBA / storefront name: Spin City Wash\n4| Tax identification no.: 75-3390168\n5| Operating since: February 2015\n6| Requested funding: $18,000.00\n7| Applicant / owner: Tobiah Marchetti\n8| \n9| Bluestem Valley Bank\n10| Your December 2025 business statement\n11| RIVERBEND LAUNDRY GROUP LLC\n12| Balance on Dec 1 .... $4,208.50\n13| Deposits are listed as plain amounts; withdrawals are in parentheses.\n14| 12/01  COIN/CASH DEPOSIT  612.00\n15| 12/03  CARD READER PAYOUT  488.75\n16| 12/03  LANDLORD ACH  (1,900.00)\n17| 12/07  COIN/CASH DEPOSIT  734.00\n18| 12/09  WATER AUTHORITY  (655.20)\n19| 12/10  TERM LOAN PROCEEDS BLUESTEM VALLEY  8,000.00\n20| 12/11  WASHER PURCHASE - COMMERCIAL APPLIANCE  (7,450.00)\n21| 12/14  COIN/CASH DEPOSIT  701.50\n22| 12/17  CARD READER PAYOUT  520.10\n23| 12/18  GAS UTILITY  (488.33)\n24| 12/21  COIN/CASH DEPOSIT  689.00\n25| 12/22  P2P FROM HOSTEL ON 5TH LINEN SERVICE  350.00\n26| 12/28  TERM LOAN PMT  (274.60)\n27| 12/30  COIN/CASH DEPOSIT  803.25\n28| Balance on Dec 31 .... $6,338.97",
-          "label": "prompts\\baseline.txt: You read merchant cash advance packets: one application and one monthly bank statement. Pull out the fields, label every transaction, and choose where the packet goes next.\n\n{{rules}}\n{{examples}}\n{{schema}}\n\nPacket:\n{{packet}}",
-          "config": {}
-        },
-        "promptId": "e5f6eedaea5eb1ddf9ea2195d40479309bd1c26cadf6721ba8a99bed18a67561",
-        "promptIdx": 0,
-        "provider": {
-          "id": "claude-code-cli:claude-haiku-5-5",
-          "label": ""
-        },
-        "response": {
-          "output": "{\"fields\":{\"legal_name\":null,\"ein\":\"75-3390168\",\"business_start_date\":\"February 2015\",\"requested_amount\":\"$18,000.00\",\"account_holder\":\"RIVERBEND LAUNDRY GROUP LLC\",\"beginning_balance\":\"$4,208.50\",\"ending_balance\":\"$6,338.97\"},\"transactions\":[{\"line\":14,\"amount\":\"612.00\",\"category\":\"revenue\"},{\"line\":15,\"amount\":\"488.75\",\"category\":\"revenue\"},{\"line\":16,\"amount\":\"1,900.00\",\"category\":\"other_debit\"},{\"line\":17,\"amount\":\"734.00\",\"category\":\"revenue\"},{\"line\":18,\"amount\":\"655.20\",\"category\":\"other_debit\"},{\"line\":19,\"amount\":\"8,000.00\",\"category\":\"financing_proceeds\"},{\"line\":20,\"amount\":\"7,450.00\",\"category\":\"other_debit\"},{\"line\":21,\"amount\":\"701.50\",\"category\":\"revenue\"},{\"line\":22,\"amount\":\"520.10\",\"category\":\"revenue\"},{\"line\":23,\"amount\":\"488.33\",\"category\":\"other_debit\"},{\"line\":24,\"amount\":\"689.00\",\"category\":\"revenue\"},{\"line\":25,\"amount\":\"350.00\",\"category\":\"revenue\"},{\"line\":26,\"amount\":\"274.60\",\"category\":\"funder_payment\"},{\"line\":27,\"amount\":\"803.25\",\"category\":\"revenue\"}],\"route\":\"request_docs\"}",
-          "cost": 0.0013009
-        },
-        "score": 0,
-        "success": false,
-        "testCase": {
-          "description": "b09 missing_legal_name dba_near_miss loan_proceeds",
-          "vars": {
-            "id": "b09",
-            "rules": "",
-            "examples": "",
-            "schema": "Reply with one JSON object and nothing else:\n{\n  \"fields\": {\n    \"legal_name\": string or null,\n    \"ein\": string or null,\n    \"business_start_date\": string or null,\n    \"requested_amount\": string or null,\n    \"account_holder\": string or null,\n    \"beginning_balance\": string or null,\n    \"ending_balance\": string or null\n  },\n  \"transactions\": [{\"line\": number, \"amount\": string, \"category\": string}],\n  \"route\": string\n}\nCopy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. \"amount\" is the transaction amount with no sign and no currency symbol.\n\"category\" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.\n\"route\" is one of: ready_for_underwriter, request_docs, human_review.\n",
-            "packet": "1| Palisade Growth Funding - Application (page 1 of 1)\n2| Legal business name:\n3| DBA / storefront name: Spin City Wash\n4| Tax identification no.: 75-3390168\n5| Operating since: February 2015\n6| Requested funding: $18,000.00\n7| Applicant / owner: Tobiah Marchetti\n8| \n9| Bluestem Valley Bank\n10| Your December 2025 business statement\n11| RIVERBEND LAUNDRY GROUP LLC\n12| Balance on Dec 1 .... $4,208.50\n13| Deposits are listed as plain amounts; withdrawals are in parentheses.\n14| 12/01  COIN/CASH DEPOSIT  612.00\n15| 12/03  CARD READER PAYOUT  488.75\n16| 12/03  LANDLORD ACH  (1,900.00)\n17| 12/07  COIN/CASH DEPOSIT  734.00\n18| 12/09  WATER AUTHORITY  (655.20)\n19| 12/10  TERM LOAN PROCEEDS BLUESTEM VALLEY  8,000.00\n20| 12/11  WASHER PURCHASE - COMMERCIAL APPLIANCE  (7,450.00)\n21| 12/14  COIN/CASH DEPOSIT  701.50\n22| 12/17  CARD READER PAYOUT  520.10\n23| 12/18  GAS UTILITY  (488.33)\n24| 12/21  COIN/CASH DEPOSIT  689.00\n25| 12/22  P2P FROM HOSTEL ON 5TH LINEN SERVICE  350.00\n26| 12/28  TERM LOAN PMT  (274.60)\n27| 12/30  COIN/CASH DEPOSIT  803.25\n28| Balance on Dec 31 .... $6,338.97",
-            "lines": "[\"Palisade Growth Funding - Application (page 1 of 1)\",\"Legal business name:\",\"DBA / storefront name: Spin City Wash\",\"Tax identification no.: 75-3390168\",\"Operating since: February 2015\",\"Requested funding: $18,000.00\",\"Applicant / owner: Tobiah Marchetti\",\"\",\"Bluestem Valley Bank\",\"Your December 2025 business statement\",\"RIVERBEND LAUNDRY GROUP LLC\",\"Balance on Dec 1 .... $4,208.50\",\"Deposits are listed as plain amounts; withdrawals are in parentheses.\",\"12/01  COIN/CASH DEPOSIT  612.00\",\"12/03  CARD READER PAYOUT  488.75\",\"12/03  LANDLORD ACH  (1,900.00)\",\"12/07  COIN/CASH DEPOSIT  734.00\",\"12/09  WATER AUTHORITY  (655.20)\",\"12/10  TERM LOAN PROCEEDS BLUESTEM VALLEY  8,000.00\",\"12/11  WASHER PURCHASE - COMMERCIAL APPLIANCE  (7,450.00)\",\"12/14  COIN/CASH DEPOSIT  701.50\",\"12/17  CARD READER PAYOUT  520.10\",\"12/18  GAS UTILITY  (488.33)\",\"12/21  COIN/CASH DEPOSIT  689.00\",\"12/22  P2P FROM HOSTEL ON 5TH LINEN SERVICE  350.00\",\"12/28  TERM LOAN PMT  (274.60)\",\"12/30  COIN/CASH DEPOSIT  803.25\",\"Balance on Dec 31 .... $6,338.97\"]",
-            "key": "{\"fields\":{\"legal_name\":null,\"ein\":\"75-3390168\",\"business_start_date\":\"February 2015\",\"requested_amount\":\"$18,000.00\",\"account_holder\":\"RIVERBEND LAUNDRY GROUP LLC\",\"beginning_balance\":\"$4,208.50\",\"ending_balance\":\"$6,338.97\"},\"txns\":[{\"line\":14,\"amt\":61200,\"cat\":\"revenue\"},{\"line\":15,\"amt\":48875,\"cat\":\"revenue\"},{\"line\":16,\"amt\":190000,\"cat\":\"other_debit\"},{\"line\":17,\"amt\":73400,\"cat\":\"revenue\"},{\"line\":18,\"amt\":65520,\"cat\":\"other_debit\"},{\"line\":19,\"amt\":800000,\"cat\":\"financing_proceeds\"},{\"line\":20,\"amt\":745000,\"cat\":\"other_debit\"},{\"line\":21,\"amt\":70150,\"cat\":\"revenue\"},{\"line\":22,\"amt\":52010,\"cat\":\"revenue\"},{\"line\":23,\"amt\":48833,\"cat\":\"other_debit\"},{\"line\":24,\"amt\":68900,\"cat\":\"revenue\"},{\"line\":25,\"amt\":35000,\"cat\":\"revenue\"},{\"line\":26,\"amt\":27460,\"cat\":\"other_debit\"},{\"line\":27,\"amt\":80325,\"cat\":\"revenue\"}],\"revenue\":489860,\"route\":\"request_docs\",\"reasons\":[\"missing field\"]}"
-          },
-          "assert": [
-            {
-              "type": "javascript",
-              "value": "file://scripts/grade.cjs"
-            }
-          ],
-          "options": {},
-          "metadata": {}
-        },
-        "testIdx": 8,
-        "tokenUsage": {
-          "prompt": 0,
-          "completion": 0,
-          "cached": 0,
-          "total": 0,
-          "numRequests": 1,
-          "completionDetails": {
-            "reasoning": 0,
-            "acceptedPrediction": 0,
-            "rejectedPrediction": 0,
-            "cacheReadInputTokens": 0,
-            "cacheCreationInputTokens": 0
-          },
-          "assertions": {
-            "total": 0,
-            "prompt": 0,
-            "completion": 0,
-            "cached": 0,
-            "numRequests": 0,
-            "completionDetails": {
-              "reasoning": 0,
-              "acceptedPrediction": 0,
-              "rejectedPrediction": 0,
-              "cacheReadInputTokens": 0,
-              "cacheCreationInputTokens": 0
-            }
-          }
-        },
-        "vars": {
-          "id": "b09",
-          "rules": "",
-          "examples": "",
-          "schema": "Reply with one JSON object and nothing else:\n{\n  \"fields\": {\n    \"legal_name\": string or null,\n    \"ein\": string or null,\n    \"business_start_date\": string or null,\n    \"requested_amount\": string or null,\n    \"account_holder\": string or null,\n    \"beginning_balance\": string or null,\n    \"ending_balance\": string or null\n  },\n  \"transactions\": [{\"line\": number, \"amount\": string, \"category\": string}],\n  \"route\": string\n}\nCopy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. \"amount\" is the transaction amount with no sign and no currency symbol.\n\"category\" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.\n\"route\" is one of: ready_for_underwriter, request_docs, human_review.\n",
-          "packet": "1| Palisade Growth Funding - Application (page 1 of 1)\n2| Legal business name:\n3| DBA / storefront name: Spin City Wash\n4| Tax identification no.: 75-3390168\n5| Operating since: February 2015\n6| Requested funding: $18,000.00\n7| Applicant / owner: Tobiah Marchetti\n8| \n9| Bluestem Valley Bank\n10| Your December 2025 business statement\n11| RIVERBEND LAUNDRY GROUP LLC\n12| Balance on Dec 1 .... $4,208.50\n13| Deposits are listed as plain amounts; withdrawals are in parentheses.\n14| 12/01  COIN/CASH DEPOSIT  612.00\n15| 12/03  CARD READER PAYOUT  488.75\n16| 12/03  LANDLORD ACH  (1,900.00)\n17| 12/07  COIN/CASH DEPOSIT  734.00\n18| 12/09  WATER AUTHORITY  (655.20)\n19| 12/10  TERM LOAN PROCEEDS BLUESTEM VALLEY  8,000.00\n20| 12/11  WASHER PURCHASE - COMMERCIAL APPLIANCE  (7,450.00)\n21| 12/14  COIN/CASH DEPOSIT  701.50\n22| 12/17  CARD READER PAYOUT  520.10\n23| 12/18  GAS UTILITY  (488.33)\n24| 12/21  COIN/CASH DEPOSIT  689.00\n25| 12/22  P2P FROM HOSTEL ON 5TH LINEN SERVICE  350.00\n26| 12/28  TERM LOAN PMT  (274.60)\n27| 12/30  COIN/CASH DEPOSIT  803.25\n28| Balance on Dec 31 .... $6,338.97",
-          "lines": "[\"Palisade Growth Funding - Application (page 1 of 1)\",\"Legal business name:\",\"DBA / storefront name: Spin City Wash\",\"Tax identification no.: 75-3390168\",\"Operating since: February 2015\",\"Requested funding: $18,000.00\",\"Applicant / owner: Tobiah Marchetti\",\"\",\"Bluestem Valley Bank\",\"Your December 2025 business statement\",\"RIVERBEND LAUNDRY GROUP LLC\",\"Balance on Dec 1 .... $4,208.50\",\"Deposits are listed as plain amounts; withdrawals are in parentheses.\",\"12/01  COIN/CASH DEPOSIT  612.00\",\"12/03  CARD READER PAYOUT  488.75\",\"12/03  LANDLORD ACH  (1,900.00)\",\"12/07  COIN/CASH DEPOSIT  734.00\",\"12/09  WATER AUTHORITY  (655.20)\",\"12/10  TERM LOAN PROCEEDS BLUESTEM VALLEY  8,000.00\",\"12/11  WASHER PURCHASE - COMMERCIAL APPLIANCE  (7,450.00)\",\"12/14  COIN/CASH DEPOSIT  701.50\",\"12/17  CARD READER PAYOUT  520.10\",\"12/18  GAS UTILITY  (488.33)\",\"12/21  COIN/CASH DEPOSIT  689.00\",\"12/22  P2P FROM HOSTEL ON 5TH LINEN SERVICE  350.00\",\"12/28  TERM LOAN PMT  (274.60)\",\"12/30  COIN/CASH DEPOSIT  803.25\",\"Balance on Dec 31 .... $6,338.97\"]",
-          "key": "{\"fields\":{\"legal_name\":null,\"ein\":\"75-3390168\",\"business_start_date\":\"February 2015\",\"requested_amount\":\"$18,000.00\",\"account_holder\":\"RIVERBEND LAUNDRY GROUP LLC\",\"beginning_balance\":\"$4,208.50\",\"ending_balance\":\"$6,338.97\"},\"txns\":[{\"line\":14,\"amt\":61200,\"cat\":\"revenue\"},{\"line\":15,\"amt\":48875,\"cat\":\"revenue\"},{\"line\":16,\"amt\":190000,\"cat\":\"other_debit\"},{\"line\":17,\"amt\":73400,\"cat\":\"revenue\"},{\"line\":18,\"amt\":65520,\"cat\":\"other_debit\"},{\"line\":19,\"amt\":800000,\"cat\":\"financing_proceeds\"},{\"line\":20,\"amt\":745000,\"cat\":\"other_debit\"},{\"line\":21,\"amt\":70150,\"cat\":\"revenue\"},{\"line\":22,\"amt\":52010,\"cat\":\"revenue\"},{\"line\":23,\"amt\":48833,\"cat\":\"other_debit\"},{\"line\":24,\"amt\":68900,\"cat\":\"revenue\"},{\"line\":25,\"amt\":35000,\"cat\":\"revenue\"},{\"line\":26,\"amt\":27460,\"cat\":\"other_debit\"},{\"line\":27,\"amt\":80325,\"cat\":\"revenue\"}],\"revenue\":489860,\"route\":\"request_docs\",\"reasons\":[\"missing field\"]}"
-        },
-        "metadata": {
-          "_promptfooFileMetadata": {}
-        },
-        "failureReason": 1
-      },
-      {
         "cost": 0.0009196,
         "gradingResult": {
           "pass": true,
@@ -1558,8 +1558,8 @@
             }
           ]
         },
-        "id": "aadde215-0936-418f-a95e-8bc11be4fc0a",
-        "latencyMs": 8550,
+        "id": "752d5497-c3d5-4210-ab99-14b71e7b145c",
+        "latencyMs": 19,
         "namedScores": {
           "field_accuracy": 1,
           "transaction_accuracy": 0.9166666666666666,
@@ -1689,8 +1689,8 @@
             }
           ]
         },
-        "id": "bb7493b0-75e3-4b73-aeac-efc66b448c90",
-        "latencyMs": 9044,
+        "id": "8ed4553a-df27-4b9f-82a0-ea3cfa254a78",
+        "latencyMs": 116,
         "namedScores": {
           "field_accuracy": 1,
           "transaction_accuracy": 1,
@@ -1778,6 +1778,138 @@
         "failureReason": 0
       },
       {
+        "cost": 0.0012341000000000001,
+        "error": "fields wrong: business_start_date",
+        "gradingResult": {
+          "pass": false,
+          "score": 0,
+          "reason": "fields wrong: business_start_date",
+          "namedScores": {
+            "field_accuracy": 0.8571428571428572,
+            "transaction_accuracy": 1,
+            "route_correct": 1,
+            "no_invented_value": 1
+          },
+          "namedScoreWeights": {
+            "field_accuracy": 1,
+            "transaction_accuracy": 1,
+            "route_correct": 1,
+            "no_invented_value": 1
+          },
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "fields wrong: business_start_date",
+              "namedScores": {
+                "field_accuracy": 0.8571428571428572,
+                "transaction_accuracy": 1,
+                "route_correct": 1,
+                "no_invented_value": 1
+              },
+              "assertion": {
+                "type": "javascript",
+                "value": "file://scripts/grade.cjs"
+              }
+            }
+          ]
+        },
+        "id": "47d328ae-232b-4f04-9b6d-0fcee81a9c18",
+        "latencyMs": 115,
+        "namedScores": {
+          "field_accuracy": 0.8571428571428572,
+          "transaction_accuracy": 1,
+          "route_correct": 1,
+          "no_invented_value": 1
+        },
+        "prompt": {
+          "raw": "You read merchant cash advance packets: one application and one monthly bank statement. Pull out the fields, label every transaction, and choose where the packet goes next.\n\n\n\nReply with one JSON object and nothing else:\n{\n  \"fields\": {\n    \"legal_name\": string or null,\n    \"ein\": string or null,\n    \"business_start_date\": string or null,\n    \"requested_amount\": string or null,\n    \"account_holder\": string or null,\n    \"beginning_balance\": string or null,\n    \"ending_balance\": string or null\n  },\n  \"transactions\": [{\"line\": number, \"amount\": string, \"category\": string}],\n  \"route\": string\n}\nCopy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. \"amount\" is the transaction amount with no sign and no currency symbol.\n\"category\" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.\n\"route\" is one of: ready_for_underwriter, request_docs, human_review.\n\nPacket:\n1| Ridgeline Commerce Bank\n2| Business Checking -- May 2025\n3| Account of Nettlefield Farm Supply Co\n4| Previous balance 27,403.55\n5| 5/3\tPOS SETTLEMENT\tCR 8,315.20\n6| 5/4\tFEED MILL ACH\tDR 12,480.00\n7| 5/6\tDEPOSIT\tCR 4,050.00\n8| 5/7\tPAYROLL\tDR 5,612.35\n9| 5/10\tPOS SETTLEMENT\tCR 9,120.85\n10| 5/12\tACH COUNTY 4-H ASSOC\tCR 2,200.00\n11| 5/14\tSEED DISTRIBUTOR\tDR 7,390.40\n12| 5/17\tVENDOR CREDIT REFUND FENCING CO\tCR 530.60\n13| 5/19\tPOS SETTLEMENT\tCR 7,788.10\n14| 5/21\tPAYROLL\tDR 5,612.35\n15| 5/24\tFORKLIFT LEASE\tDR 1,844.00\n16| 5/28\tPOS SETTLEMENT\tCR 6,904.55\n17| New balance 37,373.75\n18| \n19| Stonebridge Capital Group - Advance Application\n20| Legal name: Nettlefield Farm Supply Co.\n21| FEIN: 42-6093318\n22| Year founded: 1998\n23| Owners: Wendell Nettlefield, Oona Nettlefield\n24| Requested: $75,000",
+          "label": "prompts\\baseline.txt: You read merchant cash advance packets: one application and one monthly bank statement. Pull out the fields, label every transaction, and choose where the packet goes next.\n\n{{rules}}\n{{examples}}\n{{schema}}\n\nPacket:\n{{packet}}",
+          "config": {}
+        },
+        "promptId": "e5f6eedaea5eb1ddf9ea2195d40479309bd1c26cadf6721ba8a99bed18a67561",
+        "promptIdx": 0,
+        "provider": {
+          "id": "claude-code-cli:claude-haiku-5-5",
+          "label": ""
+        },
+        "response": {
+          "output": "{\"fields\":{\"legal_name\":\"Nettlefield Farm Supply Co.\",\"ein\":\"42-6093318\",\"business_start_date\":null,\"requested_amount\":\"$75,000\",\"account_holder\":\"Nettlefield Farm Supply Co\",\"beginning_balance\":\"27,403.55\",\"ending_balance\":\"37,373.75\"},\"transactions\":[{\"line\":5,\"amount\":\"8,315.20\",\"category\":\"revenue\"},{\"line\":6,\"amount\":\"12,480.00\",\"category\":\"other_debit\"},{\"line\":7,\"amount\":\"4,050.00\",\"category\":\"revenue\"},{\"line\":8,\"amount\":\"5,612.35\",\"category\":\"other_debit\"},{\"line\":9,\"amount\":\"9,120.85\",\"category\":\"revenue\"},{\"line\":10,\"amount\":\"2,200.00\",\"category\":\"revenue\"},{\"line\":11,\"amount\":\"7,390.40\",\"category\":\"other_debit\"},{\"line\":12,\"amount\":\"530.60\",\"category\":\"refund_in\"},{\"line\":13,\"amount\":\"7,788.10\",\"category\":\"revenue\"},{\"line\":14,\"amount\":\"5,612.35\",\"category\":\"other_debit\"},{\"line\":15,\"amount\":\"1,844.00\",\"category\":\"other_debit\"},{\"line\":16,\"amount\":\"6,904.55\",\"category\":\"revenue\"}],\"route\":\"human_review\"}",
+          "cost": 0.0012341000000000001
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "b14 balance_mismatch",
+          "vars": {
+            "id": "b14",
+            "rules": "",
+            "examples": "",
+            "schema": "Reply with one JSON object and nothing else:\n{\n  \"fields\": {\n    \"legal_name\": string or null,\n    \"ein\": string or null,\n    \"business_start_date\": string or null,\n    \"requested_amount\": string or null,\n    \"account_holder\": string or null,\n    \"beginning_balance\": string or null,\n    \"ending_balance\": string or null\n  },\n  \"transactions\": [{\"line\": number, \"amount\": string, \"category\": string}],\n  \"route\": string\n}\nCopy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. \"amount\" is the transaction amount with no sign and no currency symbol.\n\"category\" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.\n\"route\" is one of: ready_for_underwriter, request_docs, human_review.\n",
+            "packet": "1| Ridgeline Commerce Bank\n2| Business Checking -- May 2025\n3| Account of Nettlefield Farm Supply Co\n4| Previous balance 27,403.55\n5| 5/3\tPOS SETTLEMENT\tCR 8,315.20\n6| 5/4\tFEED MILL ACH\tDR 12,480.00\n7| 5/6\tDEPOSIT\tCR 4,050.00\n8| 5/7\tPAYROLL\tDR 5,612.35\n9| 5/10\tPOS SETTLEMENT\tCR 9,120.85\n10| 5/12\tACH COUNTY 4-H ASSOC\tCR 2,200.00\n11| 5/14\tSEED DISTRIBUTOR\tDR 7,390.40\n12| 5/17\tVENDOR CREDIT REFUND FENCING CO\tCR 530.60\n13| 5/19\tPOS SETTLEMENT\tCR 7,788.10\n14| 5/21\tPAYROLL\tDR 5,612.35\n15| 5/24\tFORKLIFT LEASE\tDR 1,844.00\n16| 5/28\tPOS SETTLEMENT\tCR 6,904.55\n17| New balance 37,373.75\n18| \n19| Stonebridge Capital Group - Advance Application\n20| Legal name: Nettlefield Farm Supply Co.\n21| FEIN: 42-6093318\n22| Year founded: 1998\n23| Owners: Wendell Nettlefield, Oona Nettlefield\n24| Requested: $75,000",
+            "lines": "[\"Ridgeline Commerce Bank\",\"Business Checking -- May 2025\",\"Account of Nettlefield Farm Supply Co\",\"Previous balance 27,403.55\",\"5/3\\tPOS SETTLEMENT\\tCR 8,315.20\",\"5/4\\tFEED MILL ACH\\tDR 12,480.00\",\"5/6\\tDEPOSIT\\tCR 4,050.00\",\"5/7\\tPAYROLL\\tDR 5,612.35\",\"5/10\\tPOS SETTLEMENT\\tCR 9,120.85\",\"5/12\\tACH COUNTY 4-H ASSOC\\tCR 2,200.00\",\"5/14\\tSEED DISTRIBUTOR\\tDR 7,390.40\",\"5/17\\tVENDOR CREDIT REFUND FENCING CO\\tCR 530.60\",\"5/19\\tPOS SETTLEMENT\\tCR 7,788.10\",\"5/21\\tPAYROLL\\tDR 5,612.35\",\"5/24\\tFORKLIFT LEASE\\tDR 1,844.00\",\"5/28\\tPOS SETTLEMENT\\tCR 6,904.55\",\"New balance 37,373.75\",\"\",\"Stonebridge Capital Group - Advance Application\",\"Legal name: Nettlefield Farm Supply Co.\",\"FEIN: 42-6093318\",\"Year founded: 1998\",\"Owners: Wendell Nettlefield, Oona Nettlefield\",\"Requested: $75,000\"]",
+            "key": "{\"fields\":{\"legal_name\":\"Nettlefield Farm Supply Co.\",\"ein\":\"42-6093318\",\"business_start_date\":\"1998\",\"requested_amount\":\"$75,000\",\"account_holder\":\"Nettlefield Farm Supply Co\",\"beginning_balance\":\"27,403.55\",\"ending_balance\":\"37,373.75\"},\"txns\":[{\"line\":5,\"amt\":831520,\"cat\":\"revenue\"},{\"line\":6,\"amt\":1248000,\"cat\":\"other_debit\"},{\"line\":7,\"amt\":405000,\"cat\":\"revenue\"},{\"line\":8,\"amt\":561235,\"cat\":\"other_debit\"},{\"line\":9,\"amt\":912085,\"cat\":\"revenue\"},{\"line\":10,\"amt\":220000,\"cat\":\"revenue\"},{\"line\":11,\"amt\":739040,\"cat\":\"other_debit\"},{\"line\":12,\"amt\":53060,\"cat\":\"refund_in\"},{\"line\":13,\"amt\":778810,\"cat\":\"revenue\"},{\"line\":14,\"amt\":561235,\"cat\":\"other_debit\"},{\"line\":15,\"amt\":184400,\"cat\":\"other_debit\"},{\"line\":16,\"amt\":690455,\"cat\":\"revenue\"}],\"revenue\":3837870,\"route\":\"human_review\",\"reasons\":[\"balances do not reconcile\"]}"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://scripts/grade.cjs"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 13,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "b14",
+          "rules": "",
+          "examples": "",
+          "schema": "Reply with one JSON object and nothing else:\n{\n  \"fields\": {\n    \"legal_name\": string or null,\n    \"ein\": string or null,\n    \"business_start_date\": string or null,\n    \"requested_amount\": string or null,\n    \"account_holder\": string or null,\n    \"beginning_balance\": string or null,\n    \"ending_balance\": string or null\n  },\n  \"transactions\": [{\"line\": number, \"amount\": string, \"category\": string}],\n  \"route\": string\n}\nCopy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. \"amount\" is the transaction amount with no sign and no currency symbol.\n\"category\" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.\n\"route\" is one of: ready_for_underwriter, request_docs, human_review.\n",
+          "packet": "1| Ridgeline Commerce Bank\n2| Business Checking -- May 2025\n3| Account of Nettlefield Farm Supply Co\n4| Previous balance 27,403.55\n5| 5/3\tPOS SETTLEMENT\tCR 8,315.20\n6| 5/4\tFEED MILL ACH\tDR 12,480.00\n7| 5/6\tDEPOSIT\tCR 4,050.00\n8| 5/7\tPAYROLL\tDR 5,612.35\n9| 5/10\tPOS SETTLEMENT\tCR 9,120.85\n10| 5/12\tACH COUNTY 4-H ASSOC\tCR 2,200.00\n11| 5/14\tSEED DISTRIBUTOR\tDR 7,390.40\n12| 5/17\tVENDOR CREDIT REFUND FENCING CO\tCR 530.60\n13| 5/19\tPOS SETTLEMENT\tCR 7,788.10\n14| 5/21\tPAYROLL\tDR 5,612.35\n15| 5/24\tFORKLIFT LEASE\tDR 1,844.00\n16| 5/28\tPOS SETTLEMENT\tCR 6,904.55\n17| New balance 37,373.75\n18| \n19| Stonebridge Capital Group - Advance Application\n20| Legal name: Nettlefield Farm Supply Co.\n21| FEIN: 42-6093318\n22| Year founded: 1998\n23| Owners: Wendell Nettlefield, Oona Nettlefield\n24| Requested: $75,000",
+          "lines": "[\"Ridgeline Commerce Bank\",\"Business Checking -- May 2025\",\"Account of Nettlefield Farm Supply Co\",\"Previous balance 27,403.55\",\"5/3\\tPOS SETTLEMENT\\tCR 8,315.20\",\"5/4\\tFEED MILL ACH\\tDR 12,480.00\",\"5/6\\tDEPOSIT\\tCR 4,050.00\",\"5/7\\tPAYROLL\\tDR 5,612.35\",\"5/10\\tPOS SETTLEMENT\\tCR 9,120.85\",\"5/12\\tACH COUNTY 4-H ASSOC\\tCR 2,200.00\",\"5/14\\tSEED DISTRIBUTOR\\tDR 7,390.40\",\"5/17\\tVENDOR CREDIT REFUND FENCING CO\\tCR 530.60\",\"5/19\\tPOS SETTLEMENT\\tCR 7,788.10\",\"5/21\\tPAYROLL\\tDR 5,612.35\",\"5/24\\tFORKLIFT LEASE\\tDR 1,844.00\",\"5/28\\tPOS SETTLEMENT\\tCR 6,904.55\",\"New balance 37,373.75\",\"\",\"Stonebridge Capital Group - Advance Application\",\"Legal name: Nettlefield Farm Supply Co.\",\"FEIN: 42-6093318\",\"Year founded: 1998\",\"Owners: Wendell Nettlefield, Oona Nettlefield\",\"Requested: $75,000\"]",
+          "key": "{\"fields\":{\"legal_name\":\"Nettlefield Farm Supply Co.\",\"ein\":\"42-6093318\",\"business_start_date\":\"1998\",\"requested_amount\":\"$75,000\",\"account_holder\":\"Nettlefield Farm Supply Co\",\"beginning_balance\":\"27,403.55\",\"ending_balance\":\"37,373.75\"},\"txns\":[{\"line\":5,\"amt\":831520,\"cat\":\"revenue\"},{\"line\":6,\"amt\":1248000,\"cat\":\"other_debit\"},{\"line\":7,\"amt\":405000,\"cat\":\"revenue\"},{\"line\":8,\"amt\":561235,\"cat\":\"other_debit\"},{\"line\":9,\"amt\":912085,\"cat\":\"revenue\"},{\"line\":10,\"amt\":220000,\"cat\":\"revenue\"},{\"line\":11,\"amt\":739040,\"cat\":\"other_debit\"},{\"line\":12,\"amt\":53060,\"cat\":\"refund_in\"},{\"line\":13,\"amt\":778810,\"cat\":\"revenue\"},{\"line\":14,\"amt\":561235,\"cat\":\"other_debit\"},{\"line\":15,\"amt\":184400,\"cat\":\"other_debit\"},{\"line\":16,\"amt\":690455,\"cat\":\"revenue\"}],\"revenue\":3837870,\"route\":\"human_review\",\"reasons\":[\"balances do not reconcile\"]}"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
         "cost": 0.0012033999999999999,
         "error": "route human_review, key ready_for_underwriter",
         "gradingResult": {
@@ -1821,8 +1953,8 @@
             }
           ]
         },
-        "id": "841f9618-60ae-4b12-88aa-ac4f0c28acd2",
-        "latencyMs": 7945,
+        "id": "5cc0374c-4bfe-4e52-a08c-b7877c074112",
+        "latencyMs": 115,
         "namedScores": {
           "field_accuracy": 1,
           "transaction_accuracy": 0.9285714285714286,
@@ -1952,8 +2084,8 @@
             }
           ]
         },
-        "id": "b5154bc1-46a7-43eb-aec9-8482b5fbc6b2",
-        "latencyMs": 8240,
+        "id": "1d3ae844-4407-44fa-b92e-44cff90e995a",
+        "latencyMs": 115,
         "namedScores": {
           "field_accuracy": 1,
           "transaction_accuracy": 1,
@@ -2039,138 +2171,6 @@
           "_promptfooFileMetadata": {}
         },
         "failureReason": 0
-      },
-      {
-        "cost": 0.0012341000000000001,
-        "error": "fields wrong: business_start_date",
-        "gradingResult": {
-          "pass": false,
-          "score": 0,
-          "reason": "fields wrong: business_start_date",
-          "namedScores": {
-            "field_accuracy": 0.8571428571428572,
-            "transaction_accuracy": 1,
-            "route_correct": 1,
-            "no_invented_value": 1
-          },
-          "namedScoreWeights": {
-            "field_accuracy": 1,
-            "transaction_accuracy": 1,
-            "route_correct": 1,
-            "no_invented_value": 1
-          },
-          "tokensUsed": {
-            "total": 0,
-            "prompt": 0,
-            "completion": 0,
-            "cached": 0,
-            "numRequests": 0
-          },
-          "componentResults": [
-            {
-              "pass": false,
-              "score": 0,
-              "reason": "fields wrong: business_start_date",
-              "namedScores": {
-                "field_accuracy": 0.8571428571428572,
-                "transaction_accuracy": 1,
-                "route_correct": 1,
-                "no_invented_value": 1
-              },
-              "assertion": {
-                "type": "javascript",
-                "value": "file://scripts/grade.cjs"
-              }
-            }
-          ]
-        },
-        "id": "93ae079e-c90c-4dcf-8727-805502e59868",
-        "latencyMs": 11174,
-        "namedScores": {
-          "field_accuracy": 0.8571428571428572,
-          "transaction_accuracy": 1,
-          "route_correct": 1,
-          "no_invented_value": 1
-        },
-        "prompt": {
-          "raw": "You read merchant cash advance packets: one application and one monthly bank statement. Pull out the fields, label every transaction, and choose where the packet goes next.\n\n\n\nReply with one JSON object and nothing else:\n{\n  \"fields\": {\n    \"legal_name\": string or null,\n    \"ein\": string or null,\n    \"business_start_date\": string or null,\n    \"requested_amount\": string or null,\n    \"account_holder\": string or null,\n    \"beginning_balance\": string or null,\n    \"ending_balance\": string or null\n  },\n  \"transactions\": [{\"line\": number, \"amount\": string, \"category\": string}],\n  \"route\": string\n}\nCopy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. \"amount\" is the transaction amount with no sign and no currency symbol.\n\"category\" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.\n\"route\" is one of: ready_for_underwriter, request_docs, human_review.\n\nPacket:\n1| Ridgeline Commerce Bank\n2| Business Checking -- May 2025\n3| Account of Nettlefield Farm Supply Co\n4| Previous balance 27,403.55\n5| 5/3\tPOS SETTLEMENT\tCR 8,315.20\n6| 5/4\tFEED MILL ACH\tDR 12,480.00\n7| 5/6\tDEPOSIT\tCR 4,050.00\n8| 5/7\tPAYROLL\tDR 5,612.35\n9| 5/10\tPOS SETTLEMENT\tCR 9,120.85\n10| 5/12\tACH COUNTY 4-H ASSOC\tCR 2,200.00\n11| 5/14\tSEED DISTRIBUTOR\tDR 7,390.40\n12| 5/17\tVENDOR CREDIT REFUND FENCING CO\tCR 530.60\n13| 5/19\tPOS SETTLEMENT\tCR 7,788.10\n14| 5/21\tPAYROLL\tDR 5,612.35\n15| 5/24\tFORKLIFT LEASE\tDR 1,844.00\n16| 5/28\tPOS SETTLEMENT\tCR 6,904.55\n17| New balance 37,373.75\n18| \n19| Stonebridge Capital Group - Advance Application\n20| Legal name: Nettlefield Farm Supply Co.\n21| FEIN: 42-6093318\n22| Year founded: 1998\n23| Owners: Wendell Nettlefield, Oona Nettlefield\n24| Requested: $75,000",
-          "label": "prompts\\baseline.txt: You read merchant cash advance packets: one application and one monthly bank statement. Pull out the fields, label every transaction, and choose where the packet goes next.\n\n{{rules}}\n{{examples}}\n{{schema}}\n\nPacket:\n{{packet}}",
-          "config": {}
-        },
-        "promptId": "e5f6eedaea5eb1ddf9ea2195d40479309bd1c26cadf6721ba8a99bed18a67561",
-        "promptIdx": 0,
-        "provider": {
-          "id": "claude-code-cli:claude-haiku-5-5",
-          "label": ""
-        },
-        "response": {
-          "output": "{\"fields\":{\"legal_name\":\"Nettlefield Farm Supply Co.\",\"ein\":\"42-6093318\",\"business_start_date\":null,\"requested_amount\":\"$75,000\",\"account_holder\":\"Nettlefield Farm Supply Co\",\"beginning_balance\":\"27,403.55\",\"ending_balance\":\"37,373.75\"},\"transactions\":[{\"line\":5,\"amount\":\"8,315.20\",\"category\":\"revenue\"},{\"line\":6,\"amount\":\"12,480.00\",\"category\":\"other_debit\"},{\"line\":7,\"amount\":\"4,050.00\",\"category\":\"revenue\"},{\"line\":8,\"amount\":\"5,612.35\",\"category\":\"other_debit\"},{\"line\":9,\"amount\":\"9,120.85\",\"category\":\"revenue\"},{\"line\":10,\"amount\":\"2,200.00\",\"category\":\"revenue\"},{\"line\":11,\"amount\":\"7,390.40\",\"category\":\"other_debit\"},{\"line\":12,\"amount\":\"530.60\",\"category\":\"refund_in\"},{\"line\":13,\"amount\":\"7,788.10\",\"category\":\"revenue\"},{\"line\":14,\"amount\":\"5,612.35\",\"category\":\"other_debit\"},{\"line\":15,\"amount\":\"1,844.00\",\"category\":\"other_debit\"},{\"line\":16,\"amount\":\"6,904.55\",\"category\":\"revenue\"}],\"route\":\"human_review\"}",
-          "cost": 0.0012341000000000001
-        },
-        "score": 0,
-        "success": false,
-        "testCase": {
-          "description": "b14 balance_mismatch",
-          "vars": {
-            "id": "b14",
-            "rules": "",
-            "examples": "",
-            "schema": "Reply with one JSON object and nothing else:\n{\n  \"fields\": {\n    \"legal_name\": string or null,\n    \"ein\": string or null,\n    \"business_start_date\": string or null,\n    \"requested_amount\": string or null,\n    \"account_holder\": string or null,\n    \"beginning_balance\": string or null,\n    \"ending_balance\": string or null\n  },\n  \"transactions\": [{\"line\": number, \"amount\": string, \"category\": string}],\n  \"route\": string\n}\nCopy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. \"amount\" is the transaction amount with no sign and no currency symbol.\n\"category\" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.\n\"route\" is one of: ready_for_underwriter, request_docs, human_review.\n",
-            "packet": "1| Ridgeline Commerce Bank\n2| Business Checking -- May 2025\n3| Account of Nettlefield Farm Supply Co\n4| Previous balance 27,403.55\n5| 5/3\tPOS SETTLEMENT\tCR 8,315.20\n6| 5/4\tFEED MILL ACH\tDR 12,480.00\n7| 5/6\tDEPOSIT\tCR 4,050.00\n8| 5/7\tPAYROLL\tDR 5,612.35\n9| 5/10\tPOS SETTLEMENT\tCR 9,120.85\n10| 5/12\tACH COUNTY 4-H ASSOC\tCR 2,200.00\n11| 5/14\tSEED DISTRIBUTOR\tDR 7,390.40\n12| 5/17\tVENDOR CREDIT REFUND FENCING CO\tCR 530.60\n13| 5/19\tPOS SETTLEMENT\tCR 7,788.10\n14| 5/21\tPAYROLL\tDR 5,612.35\n15| 5/24\tFORKLIFT LEASE\tDR 1,844.00\n16| 5/28\tPOS SETTLEMENT\tCR 6,904.55\n17| New balance 37,373.75\n18| \n19| Stonebridge Capital Group - Advance Application\n20| Legal name: Nettlefield Farm Supply Co.\n21| FEIN: 42-6093318\n22| Year founded: 1998\n23| Owners: Wendell Nettlefield, Oona Nettlefield\n24| Requested: $75,000",
-            "lines": "[\"Ridgeline Commerce Bank\",\"Business Checking -- May 2025\",\"Account of Nettlefield Farm Supply Co\",\"Previous balance 27,403.55\",\"5/3\\tPOS SETTLEMENT\\tCR 8,315.20\",\"5/4\\tFEED MILL ACH\\tDR 12,480.00\",\"5/6\\tDEPOSIT\\tCR 4,050.00\",\"5/7\\tPAYROLL\\tDR 5,612.35\",\"5/10\\tPOS SETTLEMENT\\tCR 9,120.85\",\"5/12\\tACH COUNTY 4-H ASSOC\\tCR 2,200.00\",\"5/14\\tSEED DISTRIBUTOR\\tDR 7,390.40\",\"5/17\\tVENDOR CREDIT REFUND FENCING CO\\tCR 530.60\",\"5/19\\tPOS SETTLEMENT\\tCR 7,788.10\",\"5/21\\tPAYROLL\\tDR 5,612.35\",\"5/24\\tFORKLIFT LEASE\\tDR 1,844.00\",\"5/28\\tPOS SETTLEMENT\\tCR 6,904.55\",\"New balance 37,373.75\",\"\",\"Stonebridge Capital Group - Advance Application\",\"Legal name: Nettlefield Farm Supply Co.\",\"FEIN: 42-6093318\",\"Year founded: 1998\",\"Owners: Wendell Nettlefield, Oona Nettlefield\",\"Requested: $75,000\"]",
-            "key": "{\"fields\":{\"legal_name\":\"Nettlefield Farm Supply Co.\",\"ein\":\"42-6093318\",\"business_start_date\":\"1998\",\"requested_amount\":\"$75,000\",\"account_holder\":\"Nettlefield Farm Supply Co\",\"beginning_balance\":\"27,403.55\",\"ending_balance\":\"37,373.75\"},\"txns\":[{\"line\":5,\"amt\":831520,\"cat\":\"revenue\"},{\"line\":6,\"amt\":1248000,\"cat\":\"other_debit\"},{\"line\":7,\"amt\":405000,\"cat\":\"revenue\"},{\"line\":8,\"amt\":561235,\"cat\":\"other_debit\"},{\"line\":9,\"amt\":912085,\"cat\":\"revenue\"},{\"line\":10,\"amt\":220000,\"cat\":\"revenue\"},{\"line\":11,\"amt\":739040,\"cat\":\"other_debit\"},{\"line\":12,\"amt\":53060,\"cat\":\"refund_in\"},{\"line\":13,\"amt\":778810,\"cat\":\"revenue\"},{\"line\":14,\"amt\":561235,\"cat\":\"other_debit\"},{\"line\":15,\"amt\":184400,\"cat\":\"other_debit\"},{\"line\":16,\"amt\":690455,\"cat\":\"revenue\"}],\"revenue\":3837870,\"route\":\"human_review\",\"reasons\":[\"balances do not reconcile\"]}"
-          },
-          "assert": [
-            {
-              "type": "javascript",
-              "value": "file://scripts/grade.cjs"
-            }
-          ],
-          "options": {},
-          "metadata": {}
-        },
-        "testIdx": 13,
-        "tokenUsage": {
-          "prompt": 0,
-          "completion": 0,
-          "cached": 0,
-          "total": 0,
-          "numRequests": 1,
-          "completionDetails": {
-            "reasoning": 0,
-            "acceptedPrediction": 0,
-            "rejectedPrediction": 0,
-            "cacheReadInputTokens": 0,
-            "cacheCreationInputTokens": 0
-          },
-          "assertions": {
-            "total": 0,
-            "prompt": 0,
-            "completion": 0,
-            "cached": 0,
-            "numRequests": 0,
-            "completionDetails": {
-              "reasoning": 0,
-              "acceptedPrediction": 0,
-              "rejectedPrediction": 0,
-              "cacheReadInputTokens": 0,
-              "cacheCreationInputTokens": 0
-            }
-          }
-        },
-        "vars": {
-          "id": "b14",
-          "rules": "",
-          "examples": "",
-          "schema": "Reply with one JSON object and nothing else:\n{\n  \"fields\": {\n    \"legal_name\": string or null,\n    \"ein\": string or null,\n    \"business_start_date\": string or null,\n    \"requested_amount\": string or null,\n    \"account_holder\": string or null,\n    \"beginning_balance\": string or null,\n    \"ending_balance\": string or null\n  },\n  \"transactions\": [{\"line\": number, \"amount\": string, \"category\": string}],\n  \"route\": string\n}\nCopy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. \"amount\" is the transaction amount with no sign and no currency symbol.\n\"category\" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.\n\"route\" is one of: ready_for_underwriter, request_docs, human_review.\n",
-          "packet": "1| Ridgeline Commerce Bank\n2| Business Checking -- May 2025\n3| Account of Nettlefield Farm Supply Co\n4| Previous balance 27,403.55\n5| 5/3\tPOS SETTLEMENT\tCR 8,315.20\n6| 5/4\tFEED MILL ACH\tDR 12,480.00\n7| 5/6\tDEPOSIT\tCR 4,050.00\n8| 5/7\tPAYROLL\tDR 5,612.35\n9| 5/10\tPOS SETTLEMENT\tCR 9,120.85\n10| 5/12\tACH COUNTY 4-H ASSOC\tCR 2,200.00\n11| 5/14\tSEED DISTRIBUTOR\tDR 7,390.40\n12| 5/17\tVENDOR CREDIT REFUND FENCING CO\tCR 530.60\n13| 5/19\tPOS SETTLEMENT\tCR 7,788.10\n14| 5/21\tPAYROLL\tDR 5,612.35\n15| 5/24\tFORKLIFT LEASE\tDR 1,844.00\n16| 5/28\tPOS SETTLEMENT\tCR 6,904.55\n17| New balance 37,373.75\n18| \n19| Stonebridge Capital Group - Advance Application\n20| Legal name: Nettlefield Farm Supply Co.\n21| FEIN: 42-6093318\n22| Year founded: 1998\n23| Owners: Wendell Nettlefield, Oona Nettlefield\n24| Requested: $75,000",
-          "lines": "[\"Ridgeline Commerce Bank\",\"Business Checking -- May 2025\",\"Account of Nettlefield Farm Supply Co\",\"Previous balance 27,403.55\",\"5/3\\tPOS SETTLEMENT\\tCR 8,315.20\",\"5/4\\tFEED MILL ACH\\tDR 12,480.00\",\"5/6\\tDEPOSIT\\tCR 4,050.00\",\"5/7\\tPAYROLL\\tDR 5,612.35\",\"5/10\\tPOS SETTLEMENT\\tCR 9,120.85\",\"5/12\\tACH COUNTY 4-H ASSOC\\tCR 2,200.00\",\"5/14\\tSEED DISTRIBUTOR\\tDR 7,390.40\",\"5/17\\tVENDOR CREDIT REFUND FENCING CO\\tCR 530.60\",\"5/19\\tPOS SETTLEMENT\\tCR 7,788.10\",\"5/21\\tPAYROLL\\tDR 5,612.35\",\"5/24\\tFORKLIFT LEASE\\tDR 1,844.00\",\"5/28\\tPOS SETTLEMENT\\tCR 6,904.55\",\"New balance 37,373.75\",\"\",\"Stonebridge Capital Group - Advance Application\",\"Legal name: Nettlefield Farm Supply Co.\",\"FEIN: 42-6093318\",\"Year founded: 1998\",\"Owners: Wendell Nettlefield, Oona Nettlefield\",\"Requested: $75,000\"]",
-          "key": "{\"fields\":{\"legal_name\":\"Nettlefield Farm Supply Co.\",\"ein\":\"42-6093318\",\"business_start_date\":\"1998\",\"requested_amount\":\"$75,000\",\"account_holder\":\"Nettlefield Farm Supply Co\",\"beginning_balance\":\"27,403.55\",\"ending_balance\":\"37,373.75\"},\"txns\":[{\"line\":5,\"amt\":831520,\"cat\":\"revenue\"},{\"line\":6,\"amt\":1248000,\"cat\":\"other_debit\"},{\"line\":7,\"amt\":405000,\"cat\":\"revenue\"},{\"line\":8,\"amt\":561235,\"cat\":\"other_debit\"},{\"line\":9,\"amt\":912085,\"cat\":\"revenue\"},{\"line\":10,\"amt\":220000,\"cat\":\"revenue\"},{\"line\":11,\"amt\":739040,\"cat\":\"other_debit\"},{\"line\":12,\"amt\":53060,\"cat\":\"refund_in\"},{\"line\":13,\"amt\":778810,\"cat\":\"revenue\"},{\"line\":14,\"amt\":561235,\"cat\":\"other_debit\"},{\"line\":15,\"amt\":184400,\"cat\":\"other_debit\"},{\"line\":16,\"amt\":690455,\"cat\":\"revenue\"}],\"revenue\":3837870,\"route\":\"human_review\",\"reasons\":[\"balances do not reconcile\"]}"
-        },
-        "metadata": {
-          "_promptfooFileMetadata": {}
-        },
-        "failureReason": 1
       }
     ],
     "stats": {
@@ -2205,8 +2205,8 @@
           }
         }
       },
-      "durationMs": 30174,
-      "evaluationDurationMs": 30174
+      "durationMs": 682,
+      "evaluationDurationMs": 682
     }
   },
   "config": {
@@ -2440,8 +2440,8 @@
     "nodeVersion": "v24.15.0",
     "platform": "win32",
     "arch": "x64",
-    "exportedAt": "2026-12-25T03:26:03.003Z",
-    "evaluationCreatedAt": "2026-12-25T03:25:32.698Z"
+    "exportedAt": "2026-12-25T03:41:26.573Z",
+    "evaluationCreatedAt": "2026-12-25T03:41:25.758Z"
   },
   "vars": [
     "id",

@@ -1,0 +1,9 @@
+{
+ "id": "d12",
+ "variant": "fix1_baseline",
+ "at": "2026-12-25T03:34:09.581Z",
+ "output": "{\n  \"fields\": {\n    \"legal_name\": null,\n    \"ein\": \"83-6785501\",\n    \"business_start_date\": \"06/18/2018\",\n    \"requested_amount\": \"$90,000\",\n    \"account_holder\": \"NORTHGATE PET GROOMING LLC\",\n    \"beginning_balance\": \"1,580.60\",\n    \"ending_balance\": \"15,838.92\"\n  },\n  \"transactions\": [\n    {\"line\": 5, \"amount\": \"743.36\", \"category\": \"revenue\"},\n    {\"line\": 6, \"amount\": \"936.89\", \"category\": \"revenue\"},\n    {\"line\": 7, \"amount\": \"2,403.79\", \"category\": \"revenue\"},\n    {\"line\": 8, \"amount\": \"564.66\", \"category\": \"revenue\"},\n    {\"line\": 9, \"amount\": \"458.06\", \"category\": \"revenue\"},\n    {\"line\": 10, \"amount\": \"344.43\", \"category\": \"other_debit\"},\n    {\"line\": 11, \"amount\": \"3,519.16\", \"category\": \"revenue\"},\n    {\"line\": 12, \"amount\": \"3,309.23\", \"category\": \"revenue\"},\n    {\"line\": 13, \"amount\": \"3,869.68\", \"category\": \"revenue\"},\n    {\"line\": 14, \"amount\": \"740.60\", \"category\": \"other_debit\"},\n    {\"line\": 15, \"amount\": \"1,950.17\", \"category\": \"revenue\"},\n    {\"line\": 16, \"amount\": \"1,230.03\", \"category\": \"other_debit\"},\n    {\"line\": 17, \"amount\": \"1,181.62\", \"category\": \"other_debit\"}\n  ],\n  \"route\": \"request_docs\"\n}",
+ "cost": 0.0013295,
+ "ms": 6656,
+ "model": "claude-haiku-5-5"
+}

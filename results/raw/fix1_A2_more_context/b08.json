@@ -1,0 +1,9 @@
+{
+ "id": "b08",
+ "variant": "fix1_A2_more_context",
+ "at": "2026-12-25T03:34:56.847Z",
+ "output": "{\"fields\":{\"legal_name\":\"Juniper & Vale Catering\",\"ein\":\"20-8846193\",\"business_start_date\":\"9/15/2018\",\"requested_amount\":\"USD 25,000\",\"account_holder\":\"JUNIPER & VALE CATERING CO.\",\"beginning_balance\":\"9,575.21\",\"ending_balance\":\"17,417.25\"},\"transactions\":[{\"line\":6,\"amount\":\"2,500.00\",\"category\":\"revenue\"},{\"line\":7,\"amount\":\"4,318.90\",\"category\":\"revenue\"},{\"line\":8,\"amount\":\"2,876.34\",\"category\":\"other_debit\"},{\"line\":9,\"amount\":\"1,800.00\",\"category\":\"own_funds_in\"},{\"line\":10,\"amount\":\"1,125.00\",\"category\":\"other_debit\"},{\"line\":11,\"amount\":\"6,240.00\",\"category\":\"revenue\"},{\"line\":12,\"amount\":\"3,955.10\",\"category\":\"other_debit\"},{\"line\":13,\"amount\":\"512.77\",\"category\":\"other_debit\"},{\"line\":14,\"amount\":\"3,987.45\",\"category\":\"revenue\"},{\"line\":15,\"amount\":\"96.00\",\"category\":\"refund_in\"},{\"line\":16,\"amount\":\"96.00\",\"category\":\"other_debit\"},{\"line\":17,\"amount\":\"3,955.10\",\"category\":\"other_debit\"},{\"line\":18,\"amount\":\"1,420.00\",\"category\":\"revenue\"}],\"route\":\"ready_for_underwriter\"}",
+ "cost": 0.0015588000000000002,
+ "ms": 6339,
+ "model": "claude-haiku-5-5"
+}

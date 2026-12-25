@@ -1,0 +1,9 @@
+{
+ "id": "d20",
+ "variant": "fix1_A7_model_swap",
+ "at": "2026-12-25T03:42:40.699Z",
+ "output": "{\n  \"fields\": {\n    \"legal_name\": \"Northgate Pet Grooming LLC\",\n    \"ein\": \"65-5115071\",\n    \"business_start_date\": \"05/15/2016\",\n    \"requested_amount\": \"$60,000\",\n    \"account_holder\": \"NORTHGATE PET GROOMING LLC\",\n    \"beginning_balance\": \"5,676.65\",\n    \"ending_balance\": \"11,967.04\"\n  },\n  \"transactions\": [\n    {\"line\": 5, \"amount\": \"2257.49\", \"category\": \"revenue\"},\n    {\"line\": 6, \"amount\": \"84.93\", \"category\": \"refund_in\"},\n    {\"line\": 7, \"amount\": \"1321.90\", \"category\": \"revenue\"},\n    {\"line\": 8, \"amount\": \"1136.91\", \"category\": \"other_debit\"},\n    {\"line\": 9, \"amount\": \"1893.21\", \"category\": \"revenue\"},\n    {\"line\": 10, \"amount\": \"1160.32\", \"category\": \"other_debit\"},\n    {\"line\": 11, \"amount\": \"2775.05\", \"category\": \"revenue\"},\n    {\"line\": 12, \"amount\": \"1548.66\", \"category\": \"own_funds_in\"},\n    {\"line\": 13, \"amount\": \"2943.24\", \"category\": \"revenue\"},\n    {\"line\": 14, \"amount\": \"276.33\", \"category\": \"other_debit\"},\n    {\"line\": 15, \"amount\": \"888.01\", \"category\": \"revenue\"},\n    {\"line\": 16, \"amount\": \"1751.22\", \"category\": \"other_debit\"}\n  ],\n  \"route\": \"ready_for_underwriter\"\n}",
+ "cost": 0,
+ "ms": 38909,
+ "model": "qwen3:14b-omb-40k"
+}

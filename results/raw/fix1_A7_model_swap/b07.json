@@ -1,0 +1,9 @@
+{
+ "id": "b07",
+ "variant": "fix1_A7_model_swap",
+ "at": "2026-12-25T03:44:03.024Z",
+ "output": "{\n  \"fields\": {\n    \"legal_name\": \"Brightwater Cleaning Services LLC\",\n    \"ein\": \"58-1736604\",\n    \"business_start_date\": \"11/2020\",\n    \"requested_amount\": \"$22,000\",\n    \"account_holder\": \"Banks Property Holdings LLC\",\n    \"beginning_balance\": \"$11,900.00\",\n    \"ending_balance\": \"$14,523.42\"\n  },\n  \"transactions\": [\n    {\"line\": 12, \"amount\": \"3600.00\", \"category\": \"revenue\"},\n    {\"line\": 13, \"amount\": \"1500.00\", \"category\": \"other_debit\"},\n    {\"line\": 14, \"amount\": \"2150.00\", \"category\": \"revenue\"},\n    {\"line\": 15, \"amount\": \"4280.75\", \"category\": \"other_debit\"},\n    {\"line\": 16, \"amount\": \"1975.50\", \"category\": \"revenue\"},\n    {\"line\": 17, \"amount\": \"318.40\", \"category\": \"other_debit\"},\n    {\"line\": 18, \"amount\": \"2800.00\", \"category\": \"revenue\"},\n    {\"line\": 19, \"amount\": \"4280.75\", \"category\": \"other_debit\"},\n    {\"line\": 20, \"amount\": \"2210.00\", \"category\": \"revenue\"},\n    {\"line\": 21, \"amount\": \"640.00\", \"category\": \"other_debit\"},\n    {\"line\": 22, \"amount\": \"1000.00\", \"category\": \"own_funds_in\"},\n    {\"line\": 23, \"amount\": \"92.18\", \"category\": \"other_debit\"}\n  ],\n  \"route\": \"human_review\"\n}",
+ "cost": 0,
+ "ms": 36611,
+ "model": "qwen3:14b-omb-40k"
+}

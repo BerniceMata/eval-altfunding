@@ -1,0 +1,9 @@
+{
+ "id": "b02",
+ "variant": "fix1_A2_more_context",
+ "at": "2026-12-25T03:34:50.842Z",
+ "output": "{\"fields\":{\"legal_name\":\"Quillon Pet Grooming, Inc.\",\"ein\":null,\"business_start_date\":\"June 2019\",\"requested_amount\":\"15,000\",\"account_holder\":\"Quillon Pet Grooming Inc\",\"beginning_balance\":\"2,904.13\",\"ending_balance\":\"2,488.52\"},\"transactions\":[{\"line\":7,\"amount\":\"842.50\",\"category\":\"revenue\"},{\"line\":8,\"amount\":\"1,450.00\",\"category\":\"other_debit\"},{\"line\":9,\"amount\":\"1,104.75\",\"category\":\"revenue\"},{\"line\":10,\"amount\":\"315.00\",\"category\":\"revenue\"},{\"line\":11,\"amount\":\"612.89\",\"category\":\"other_debit\"},{\"line\":12,\"amount\":\"2,210.00\",\"category\":\"other_debit\"},{\"line\":13,\"amount\":\"400.00\",\"category\":\"own_funds_in\"},{\"line\":14,\"amount\":\"968.20\",\"category\":\"revenue\"},{\"line\":15,\"amount\":\"34.00\",\"category\":\"nsf_fee\"},{\"line\":16,\"amount\":\"34.00\",\"category\":\"refund_in\"},{\"line\":17,\"amount\":\"1,233.40\",\"category\":\"revenue\"},{\"line\":18,\"amount\":\"187.22\",\"category\":\"other_debit\"},{\"line\":19,\"amount\":\"2,210.00\",\"category\":\"other_debit\"},{\"line\":20,\"amount\":\"1,390.65\",\"category\":\"revenue\"}],\"route\":\"request_docs\"}",
+ "cost": 0.0015133,
+ "ms": 6548,
+ "model": "claude-haiku-5-5"
+}

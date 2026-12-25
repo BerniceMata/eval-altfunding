@@ -1,0 +1,9 @@
+{
+ "id": "d01",
+ "variant": "A7_model_swap",
+ "at": "2026-12-25T03:35:53.562Z",
+ "output": "{\n  \"fields\": {\n    \"legal_name\": \"Tidewater Tile & Stone LLC\",\n    \"ein\": \"39-2097623\",\n    \"business_start_date\": \"07/18/2018\",\n    \"requested_amount\": \"$75,000\",\n    \"account_holder\": \"TIDEWATER TILE & STONE LLC\",\n    \"beginning_balance\": \"8,566.22\",\n    \"ending_balance\": \"17,227.92\"\n  },\n  \"transactions\": [\n    {\"line\": 12, \"amount\": \"939\", \"category\": \"revenue\"},\n    {\"line\": 13, \"amount\": \"633.86\", \"category\": \"other_debit\"},\n    {\"line\": 14, \"amount\": \"2,059.67\", \"category\": \"revenue\"},\n    {\"line\": 15, \"amount\": \"3,871.33\", \"category\": \"revenue\"},\n    {\"line\": 16, \"amount\": \"1,830.46\", \"category\": \"revenue\"},\n    {\"line\": 17, \"amount\": \"1,491.50\", \"category\": \"revenue\"},\n    {\"line\": 18, \"amount\": \"2,065.30\", \"category\": \"other_debit\"},\n    {\"line\": 19, \"amount\": \"1,138.17\", \"category\": \"other_debit\"},\n    {\"line\": 20, \"amount\": \"2,831.81\", \"category\": \"revenue\"},\n    {\"line\": 21, \"amount\": \"1,460.86\", \"category\": \"revenue\"},\n    {\"line\": 22, \"amount\": \"1,853.91\", \"category\": \"other_debit\"}\n  ],\n  \"route\": \"ready_for_underwriter\"\n}",
+ "cost": 0,
+ "ms": 10698,
+ "model": "qwen3:14b-omb-40k"
+}

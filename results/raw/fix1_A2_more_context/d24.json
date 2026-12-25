@@ -1,0 +1,9 @@
+{
+ "id": "d24",
+ "variant": "fix1_A2_more_context",
+ "at": "2026-12-25T03:34:20.829Z",
+ "output": "{\"fields\":{\"legal_name\":\"Lakeside Print Works LLC\",\"ein\":null,\"business_start_date\":\"01/15/2012\",\"requested_amount\":\"$80,000\",\"account_holder\":\"LAKESIDE PRINT WORKS LLC\",\"beginning_balance\":\"1,758.85\",\"ending_balance\":\"13,756.02\"},\"transactions\":[{\"line\":5,\"amount\":\"3,521.69\",\"category\":\"revenue\"},{\"line\":6,\"amount\":\"1,827.22\",\"category\":\"revenue\"},{\"line\":7,\"amount\":\"506.80\",\"category\":\"other_debit\"},{\"line\":8,\"amount\":\"3,255.44\",\"category\":\"revenue\"},{\"line\":9,\"amount\":\"2,844.88\",\"category\":\"financing_proceeds\"},{\"line\":10,\"amount\":\"1,820.08\",\"category\":\"other_debit\"},{\"line\":11,\"amount\":\"1,881.82\",\"category\":\"revenue\"},{\"line\":12,\"amount\":\"1,345.39\",\"category\":\"other_debit\"},{\"line\":13,\"amount\":\"1,903.95\",\"category\":\"revenue\"},{\"line\":14,\"amount\":\"314.47\",\"category\":\"other_debit\"},{\"line\":15,\"amount\":\"2,450.25\",\"category\":\"revenue\"},{\"line\":16,\"amount\":\"2,035.39\",\"category\":\"other_debit\"},{\"line\":17,\"amount\":\"838.99\",\"category\":\"other_debit\"},{\"line\":18,\"amount\":\"1,623.14\",\"category\":\"revenue\"}],\"route\":\"human_review\"}",
+ "cost": 0.0013142,
+ "ms": 5065,
+ "model": "claude-haiku-5-5"
+}

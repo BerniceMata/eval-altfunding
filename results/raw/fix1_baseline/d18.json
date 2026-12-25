@@ -1,0 +1,9 @@
+{
+ "id": "d18",
+ "variant": "fix1_baseline",
+ "at": "2026-12-25T03:34:15.962Z",
+ "output": "{\n  \"fields\": {\n    \"legal_name\": \"Pecan Street Diner Inc\",\n    \"ein\": \"41-2368470\",\n    \"business_start_date\": \"06/12/2016\",\n    \"requested_amount\": \"$40,000\",\n    \"account_holder\": \"Pecan Street Diner Inc\",\n    \"beginning_balance\": \"2,402.58\",\n    \"ending_balance\": \"11,769.04\"\n  },\n  \"transactions\": [\n    {\"line\": 13, \"amount\": \"35.00\", \"category\": \"nsf_fee\"},\n    {\"line\": 14, \"amount\": \"35.00\", \"category\": \"nsf_fee\"},\n    {\"line\": 15, \"amount\": \"35.00\", \"category\": \"nsf_fee\"},\n    {\"line\": 16, \"amount\": \"161.39\", \"category\": \"other_debit\"},\n    {\"line\": 17, \"amount\": \"3,623.19\", \"category\": \"revenue\"},\n    {\"line\": 18, \"amount\": \"35.00\", \"category\": \"nsf_fee\"},\n    {\"line\": 19, \"amount\": \"1,902.37\", \"category\": \"other_debit\"},\n    {\"line\": 20, \"amount\": \"1,198.92\", \"category\": \"revenue\"},\n    {\"line\": 21, \"amount\": \"2,815.35\", \"category\": \"revenue\"},\n    {\"line\": 22, \"amount\": \"2,055.08\", \"category\": \"revenue\"},\n    {\"line\": 23, \"amount\": \"1,076.39\", \"category\": \"other_debit\"},\n    {\"line\": 24, \"amount\": \"2,801.76\", \"category\": \"revenue\"},\n    {\"line\": 25, \"amount\": \"491.14\", \"category\": \"revenue\"},\n    {\"line\": 26, \"amount\": \"338.83\", \"category\": \"other_debit\"}\n  ],\n  \"route\": \"human_review\"\n}",
+ "cost": 0.0013007000000000001,
+ "ms": 6170,
+ "model": "claude-haiku-5-5"
+}

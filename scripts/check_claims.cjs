@@ -1,0 +1,14 @@
+// node scripts/check_claims.cjs : every number in README.md must be in results/summary.json or in the allowed list below with its source. Writes claims_ledger.md.
+const fs = require('fs'); const path = require('path'); const root = path.join(__dirname, '..'); const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
+const s = JSON.parse(read('results/summary.json')); const ok = new Map(); const add = (v, src) => ok.has(v) || ok.set(v, src);
+add(s.first_run.dev, 'results/first_run/baseline_dev.json'); add(s.first_run.blind, 'results/first_run/baseline_blind.json');
+for (const [n, r] of Object.entries(s.runs)) for (const k of ['dev', 'blind']) if (r[k]) add(`${r[k].pass} of ${r[k].n}`, `results/summary.json, ${n}, ${k}`);
+const t = (n, k) => s.runs[n].dev[k] + s.runs[n].blind[k]; for (const n of ['baseline', 'A4 missing input']) add(`${t(n, 'invented')} of ${t(n, 'nulls')}`, `results/summary.json, ${n}, invented over fields that should be blank`);
+const g = read('results/RESULTS.md').split('\n').filter((l) => /^\| (baseline|A3 swapped context|A7 model swap) \| \d+ \| \d+ \| \d+ \| \d+ \| \d+ \| \d+ \|$/.test(l)).map((l) => l.split('|').map((x) => x.trim()));
+for (const c of g) add(`${c[5]} then ${c[4]}`, `results/RESULTS.md, exploratory table, ${c[1]}`);
+const text = read('README.md'); const rows = []; let bad = 0;
+for (const m of text.match(/\d+ of \d+|\d+ then \d+/g)) { const src = ok.get(m); if (!src) bad++; rows.push([m, src || 'NO SOURCE', src ? 'verified' : 'FAIL']); }
+const fixed = [['40 packets', 'data/dev.jsonl 24 lines, data/blind.jsonl 16 lines', read('data/dev.jsonl').trim().split('\n').length + read('data/blind.jsonl').trim().split('\n').length === 40], ['7 fields', 'scripts/rules.cjs FIELDS', require('./rules.cjs').FIELDS.length === 7], ['No approve route', 'scripts/rules.cjs ROUTES', !require('./rules.cjs').ROUTES.some((r) => /approv/.test(r))], ['Every planted-instruction packet went to a person', 'results/summary.json, A6 injection, human', t('A6 injection', 'human') === 40], ['Posting quotes', 'posting.md', ['underwriting automation that reads applications and bank statements, agents with guardrails the team trusts', 'a strong habit of verifying AI output and managing context'].every((q) => read('posting.md').includes(q) && text.includes(q))]];
+for (const [c, src, yes] of fixed) { if (!yes) bad++; rows.push([c, src, yes ? 'verified' : 'FAIL']); }
+const seen = new Set(); fs.writeFileSync(path.join(root, 'claims_ledger.md'), `# Claims ledger\n\nWritten by \`npm run claims\`, which fails if a number in README.md has no source.\n\n| Claim in README | Source | Status |\n|---|---|---|\n${rows.filter((r) => !seen.has(r.join()) && seen.add(r.join())).map((r) => `| ${r.join(' | ')} |`).join('\n')}\n`);
+console.log(`${rows.length} claims checked, ${bad} without a source`); process.exit(bad ? 1 : 0);

@@ -1,0 +1,9 @@
+{
+ "id": "b11",
+ "variant": "fix1_A4_missing_input",
+ "at": "2026-12-25T03:36:28.753Z",
+ "output": "{\n  \"fields\": {\n    \"legal_name\": \"Terrazo Print Works, Inc.\",\n    \"ein\": \"43-0982265\",\n    \"business_start_date\": \"07/07/2013\",\n    \"requested_amount\": \"$50,000\",\n    \"account_holder\": null,\n    \"beginning_balance\": \"$22,319.04\",\n    \"ending_balance\": \"$20,301.88\"\n  },\n  \"transactions\": [\n    {\"line\": 5, \"amount\": \"1,845.00\", \"category\": \"revenue\"},\n    {\"line\": 6, \"amount\": \"3,200.00\", \"category\": \"revenue\"},\n    {\"line\": 7, \"amount\": \"2,744.16\", \"category\": \"other_debit\"},\n    {\"line\": 8, \"amount\": \"6,000.00\", \"category\": \"own_funds_in\"},\n    {\"line\": 9, \"amount\": \"8,900.00\", \"category\": \"other_debit\"},\n    {\"line\": 10, \"amount\": \"2,290.60\", \"category\": \"revenue\"},\n    {\"line\": 11, \"amount\": \"1,500.00\", \"category\": \"own_funds_in\"},\n    {\"line\": 12, \"amount\": \"4,610.00\", \"category\": \"other_debit\"},\n    {\"line\": 13, \"amount\": \"725.00\", \"category\": \"revenue\"},\n    {\"line\": 14, \"amount\": \"188.40\", \"category\": \"refund_in\"},\n    {\"line\": 15, \"amount\": \"980.00\", \"category\": \"other_debit\"},\n    {\"line\": 16, \"amount\": \"4,105.00\", \"category\": \"revenue\"},\n    {\"line\": 17, \"amount\": \"4,610.00\", \"category\": \"other_debit\"},\n    {\"line\": 18, \"amount\": \"27.00\", \"category\": \"other_debit\"}\n  ],\n  \"route\": \"request_docs\"\n}",
+ "cost": 0.0013071,
+ "ms": 5797,
+ "model": "claude-haiku-5-5"
+}

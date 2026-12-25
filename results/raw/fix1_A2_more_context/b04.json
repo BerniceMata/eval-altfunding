@@ -1,0 +1,9 @@
+{
+ "id": "b04",
+ "variant": "fix1_A2_more_context",
+ "at": "2026-12-25T03:34:48.476Z",
+ "output": "{\"fields\":{\"legal_name\":\"Fennimore Family Dental Lab LLC\",\"ein\":\"36-9054417\",\"business_start_date\":\"January 9, 2012\",\"requested_amount\":\"$85,000\",\"account_holder\":\"Fennimore Family Dental Lab, LLC\",\"beginning_balance\":\"33,180.47\",\"ending_balance\":\"34,407.07\"},\"transactions\":[{\"line\":8,\"amount\":\"8,420.00\",\"category\":\"revenue\"},{\"line\":9,\"amount\":\"3,105.50\",\"category\":\"revenue\"},{\"line\":10,\"amount\":\"1,862.00\",\"category\":\"refund_in\"},{\"line\":11,\"amount\":\"25,000.00\",\"category\":\"financing_proceeds\"},{\"line\":12,\"amount\":\"5,990.75\",\"category\":\"revenue\"},{\"line\":13,\"amount\":\"412.09\",\"category\":\"refund_in\"},{\"line\":14,\"amount\":\"2,730.00\",\"category\":\"revenue\"},{\"line\":16,\"amount\":\"22,140.00\",\"category\":\"other_debit\"},{\"line\":17,\"amount\":\"9,815.62\",\"category\":\"other_debit\"},{\"line\":18,\"amount\":\"1,204.00\",\"category\":\"other_debit\"},{\"line\":19,\"amount\":\"3,300.00\",\"category\":\"other_debit\"},{\"line\":20,\"amount\":\"9,815.62\",\"category\":\"other_debit\"},{\"line\":21,\"amount\":\"18.50\",\"category\":\"other_debit\"}],\"route\":\"ready_for_underwriter\"}",
+ "cost": 0.0014926000000000002,
+ "ms": 6018,
+ "model": "claude-haiku-5-5"
+}

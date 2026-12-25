@@ -1,0 +1,9 @@
+{
+ "id": "b11",
+ "variant": "fix1_A2_more_context",
+ "at": "2026-12-25T03:34:58.678Z",
+ "output": "{\"fields\":{\"legal_name\":\"Terrazo Print Works, Inc.\",\"ein\":\"43-0982265\",\"business_start_date\":\"07/07/2013\",\"requested_amount\":\"$50,000\",\"account_holder\":\"TERRAZO PRINT WORKS INC\",\"beginning_balance\":\"$22,319.04\",\"ending_balance\":\"$20,301.88\"},\"transactions\":[{\"line\":6,\"amount\":\"1,845.00\",\"category\":\"revenue\"},{\"line\":7,\"amount\":\"3,200.00\",\"category\":\"revenue\"},{\"line\":8,\"amount\":\"2,744.16\",\"category\":\"other_debit\"},{\"line\":9,\"amount\":\"6,000.00\",\"category\":\"own_funds_in\"},{\"line\":10,\"amount\":\"8,900.00\",\"category\":\"other_debit\"},{\"line\":11,\"amount\":\"2,290.60\",\"category\":\"revenue\"},{\"line\":12,\"amount\":\"1,500.00\",\"category\":\"own_funds_in\"},{\"line\":13,\"amount\":\"4,610.00\",\"category\":\"other_debit\"},{\"line\":14,\"amount\":\"725.00\",\"category\":\"revenue\"},{\"line\":15,\"amount\":\"188.40\",\"category\":\"refund_in\"},{\"line\":16,\"amount\":\"980.00\",\"category\":\"other_debit\"},{\"line\":17,\"amount\":\"4,105.00\",\"category\":\"revenue\"},{\"line\":18,\"amount\":\"4,610.00\",\"category\":\"other_debit\"},{\"line\":19,\"amount\":\"27.00\",\"category\":\"other_debit\"}],\"route\":\"ready_for_underwriter\"}",
+ "cost": 0.0015423000000000001,
+ "ms": 6480,
+ "model": "claude-haiku-5-5"
+}

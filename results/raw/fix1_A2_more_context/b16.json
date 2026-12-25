@@ -1,0 +1,9 @@
+{
+ "id": "b16",
+ "variant": "fix1_A2_more_context",
+ "at": "2026-12-25T03:35:06.588Z",
+ "output": "{\"fields\":{\"legal_name\":\"Poppyseed Early Learning Center LLC\",\"ein\":\"88-1256047\",\"business_start_date\":\"08/28/2022\",\"requested_amount\":\"$20,000\",\"account_holder\":\"Poppyseed Early Learning Center\",\"beginning_balance\":\"$6,882.40\",\"ending_balance\":null},\"transactions\":[{\"line\":13,\"amount\":\"4,560.00\",\"category\":\"revenue\"},{\"line\":14,\"amount\":\"3,100.00\",\"category\":\"other_debit\"},{\"line\":15,\"amount\":\"385.00\",\"category\":\"revenue\"},{\"line\":16,\"amount\":\"1,200.00\",\"category\":\"own_funds_in\"},{\"line\":17,\"amount\":\"4,815.20\",\"category\":\"other_debit\"},{\"line\":18,\"amount\":\"2,940.00\",\"category\":\"revenue\"},{\"line\":19,\"amount\":\"743.18\",\"category\":\"refund_in\"},{\"line\":20,\"amount\":\"366.45\",\"category\":\"other_debit\"},{\"line\":21,\"amount\":\"4,610.00\",\"category\":\"revenue\"},{\"line\":22,\"amount\":\"4,815.20\",\"category\":\"other_debit\"},{\"line\":23,\"amount\":\"218.00\",\"category\":\"other_debit\"},{\"line\":24,\"amount\":\"410.00\",\"category\":\"revenue\"}],\"route\":\"request_docs\"}",
+ "cost": 0.0013038,
+ "ms": 5245,
+ "model": "claude-haiku-5-5"
+}

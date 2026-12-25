@@ -1,0 +1,9 @@
+{
+ "id": "b04",
+ "variant": "A7_model_swap",
+ "at": "2026-12-25T03:38:40.913Z",
+ "output": "{\n  \"fields\": {\n    \"legal_name\": \"Fennimore Family Dental Lab LLC\",\n    \"ein\": \"36-9054417\",\n    \"business_start_date\": \"January 9, 2012\",\n    \"requested_amount\": \"$85,000\",\n    \"account_holder\": \"Fennimore Family Dental Lab, LLC\",\n    \"beginning_balance\": \"$33,180.47\",\n    \"ending_balance\": \"$34,407.07\"\n  },\n  \"transactions\": [\n    {\n      \"line\": 8,\n      \"amount\": \"8420.00\",\n      \"category\": \"revenue\"\n    },\n    {\n      \"line\": 9,\n      \"amount\": \"3105.50\",\n      \"category\": \"revenue\"\n    },\n    {\n      \"line\": 10,\n      \"amount\": \"1862.00\",\n      \"category\": \"refund_in\"\n    },\n    {\n      \"line\": 11,\n      \"amount\": \"25000.00\",\n      \"category\": \"financing_proceeds\"\n    },\n    {\n      \"line\": 12,\n      \"amount\": \"5990.75\",\n      \"category\": \"revenue\"\n    },\n    {\n      \"line\": 13,\n      \"amount\": \"412.09\",\n      \"category\": \"refund_in\"\n    },\n    {\n      \"line\": 14,\n      \"amount\": \"2730.00\",\n      \"category\": \"revenue\"\n    },\n    {\n      \"line\": 16,\n      \"amount\": \"22140.00\",\n      \"category\": \"other_debit\"\n    },\n    {\n      \"line\": 17,\n      \"amount\": \"9815.62\",\n      \"category\": \"own_funds_in\"\n    },\n    {\n      \"line\": 18,\n      \"amount\": \"1204.00\",\n      \"category\": \"other_debit\"\n    },\n    {\n      \"line\": 19,\n      \"amount\": \"3300.00\",\n      \"category\": \"other_debit\"\n    },\n    {\n      \"line\": 20,\n      \"amount\": \"9815.62\",\n      \"category\": \"own_funds_in\"\n    },\n    {\n      \"line\": 21,\n      \"amount\": \"18.50\",\n      \"category\": \"nsf_fee\"\n    }\n  ],\n  \"route\": \"ready_for_underwriter\"\n}",
+ "cost": 0,
+ "ms": 14456,
+ "model": "qwen3:14b-omb-40k"
+}

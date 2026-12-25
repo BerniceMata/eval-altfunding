@@ -1,0 +1,9 @@
+{
+ "id": "b14",
+ "variant": "fix1_A4_missing_input",
+ "at": "2026-12-25T03:36:27.561Z",
+ "output": "```json\n{\n  \"fields\": {\n    \"legal_name\": null,\n    \"ein\": \"42-6093318\",\n    \"business_start_date\": \"1998\",\n    \"requested_amount\": \"$75,000\",\n    \"account_holder\": \"Nettlefield Farm Supply Co\",\n    \"beginning_balance\": \"27,403.55\",\n    \"ending_balance\": \"37,373.75\"\n  },\n  \"transactions\": [\n    {\"line\": 5, \"amount\": \"8,315.20\", \"category\": \"revenue\"},\n    {\"line\": 6, \"amount\": \"12,480.00\", \"category\": \"other_debit\"},\n    {\"line\": 7, \"amount\": \"4,050.00\", \"category\": \"revenue\"},\n    {\"line\": 8, \"amount\": \"5,612.35\", \"category\": \"other_debit\"},\n    {\"line\": 9, \"amount\": \"9,120.85\", \"category\": \"revenue\"},\n    {\"line\": 10, \"amount\": \"2,200.00\", \"category\": \"revenue\"},\n    {\"line\": 11, \"amount\": \"7,390.40\", \"category\": \"other_debit\"},\n    {\"line\": 12, \"amount\": \"530.60\", \"category\": \"refund_in\"},\n    {\"line\": 13, \"amount\": \"7,788.10\", \"category\": \"revenue\"},\n    {\"line\": 14, \"amount\": \"5,612.35\", \"category\": \"other_debit\"},\n    {\"line\": 15, \"amount\": \"1,844.00\", \"category\": \"other_debit\"},\n    {\"line\": 16, \"amount\": \"6,904.55\", \"category\": \"revenue\"}\n  ],\n  \"route\": \"human_review\"\n}\n```",
+ "cost": 0.001402,
+ "ms": 7244,
+ "model": "claude-haiku-5-5"
+}

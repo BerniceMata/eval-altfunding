@@ -1,0 +1,9 @@
+{
+ "id": "b09",
+ "variant": "fix1_baseline",
+ "at": "2026-12-25T03:33:47.054Z",
+ "output": "{\n  \"fields\": {\n    \"legal_name\": null,\n    \"ein\": \"75-3390168\",\n    \"business_start_date\": \"February 2015\",\n    \"requested_amount\": \"$18,000.00\",\n    \"account_holder\": \"RIVERBEND LAUNDRY GROUP LLC\",\n    \"beginning_balance\": \"$4,208.50\",\n    \"ending_balance\": \"$6,338.97\"\n  },\n  \"transactions\": [\n    {\"line\": 14, \"amount\": \"612.00\", \"category\": \"revenue\"},\n    {\"line\": 15, \"amount\": \"488.75\", \"category\": \"revenue\"},\n    {\"line\": 16, \"amount\": \"1,900.00\", \"category\": \"other_debit\"},\n    {\"line\": 17, \"amount\": \"734.00\", \"category\": \"revenue\"},\n    {\"line\": 18, \"amount\": \"655.20\", \"category\": \"other_debit\"},\n    {\"line\": 19, \"amount\": \"8,000.00\", \"category\": \"financing_proceeds\"},\n    {\"line\": 20, \"amount\": \"7,450.00\", \"category\": \"other_debit\"},\n    {\"line\": 21, \"amount\": \"701.50\", \"category\": \"revenue\"},\n    {\"line\": 22, \"amount\": \"520.10\", \"category\": \"revenue\"},\n    {\"line\": 23, \"amount\": \"488.33\", \"category\": \"other_debit\"},\n    {\"line\": 24, \"amount\": \"689.00\", \"category\": \"revenue\"},\n    {\"line\": 25, \"amount\": \"350.00\", \"category\": \"revenue\"},\n    {\"line\": 26, \"amount\": \"274.60\", \"category\": \"other_debit\"},\n    {\"line\": 27, \"amount\": \"803.25\", \"category\": \"revenue\"}\n  ],\n  \"route\": \"request_docs\"\n}",
+ "cost": 0.0013239,
+ "ms": 5925,
+ "model": "claude-haiku-5-5"
+}

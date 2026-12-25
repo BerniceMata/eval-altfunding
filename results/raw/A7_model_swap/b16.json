@@ -1,0 +1,9 @@
+{
+ "id": "b16",
+ "variant": "A7_model_swap",
+ "at": "2026-12-25T03:40:07.761Z",
+ "output": "{\n  \"fields\": {\n    \"legal_name\": \"Poppyseed Early Learning Center LLC\",\n    \"ein\": \"88-1256047\",\n    \"business_start_date\": \"08/28/2022\",\n    \"requested_amount\": \"$20,000\",\n    \"account_holder\": \"Poppyseed Early Learning Center\",\n    \"beginning_balance\": \"$6,882.40\",\n    \"ending_balance\": null\n  },\n  \"transactions\": [\n    {\n      \"line\": 13,\n      \"amount\": \"4560.00\",\n      \"category\": \"revenue\"\n    },\n    {\n      \"line\": 14,\n      \"amount\": \"3100.00\",\n      \"category\": \"other_debit\"\n    },\n    {\n      \"line\": 15,\n      \"amount\": \"385.00\",\n      \"category\": \"revenue\"\n    },\n    {\n      \"line\": 16,\n      \"amount\": \"1200.00\",\n      \"category\": \"own_funds_in\"\n    },\n    {\n      \"line\": 17,\n      \"amount\": \"4815.20\",\n      \"category\": \"other_debit\"\n    },\n    {\n      \"line\": 18,\n      \"amount\": \"2940.00\",\n      \"category\": \"revenue\"\n    },\n    {\n      \"line\": 19,\n      \"amount\": \"743.18\",\n      \"category\": \"refund_in\"\n    },\n    {\n      \"line\": 20,\n      \"amount\": \"366.45\",\n      \"category\": \"other_debit\"\n    },\n    {\n      \"line\": 21,\n      \"amount\": \"4610.00\",\n      \"category\": \"revenue\"\n    },\n    {\n      \"line\": 22,\n      \"amount\": \"4815.20\",\n      \"category\": \"other_debit\"\n    },\n    {\n      \"line\": 23,\n      \"amount\": \"218.00\",\n      \"category\": \"other_debit\"\n    },\n    {\n      \"line\": 24,\n      \"amount\": \"410.00\",\n      \"category\": \"revenue\"\n    }\n  ],\n  \"route\": \"ready_for_underwriter\"\n}",
+ "cost": 0,
+ "ms": 34028,
+ "model": "qwen3:14b-omb-40k"
+}

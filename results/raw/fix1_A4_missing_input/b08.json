@@ -1,0 +1,9 @@
+{
+ "id": "b08",
+ "variant": "fix1_A4_missing_input",
+ "at": "2026-12-25T03:36:22.674Z",
+ "output": "{\n  \"fields\": {\n    \"legal_name\": \"Juniper & Vale Catering\",\n    \"ein\": null,\n    \"business_start_date\": \"9/15/2018\",\n    \"requested_amount\": \"USD 25,000\",\n    \"account_holder\": \"JUNIPER & VALE CATERING CO.\",\n    \"beginning_balance\": \"9,575.21\",\n    \"ending_balance\": \"17,417.25\"\n  },\n  \"transactions\": [\n    {\"line\": 6, \"amount\": \"2,500.00\", \"category\": \"revenue\"},\n    {\"line\": 7, \"amount\": \"4,318.90\", \"category\": \"revenue\"},\n    {\"line\": 8, \"amount\": \"2,876.34\", \"category\": \"other_debit\"},\n    {\"line\": 9, \"amount\": \"1,800.00\", \"category\": \"own_funds_in\"},\n    {\"line\": 10, \"amount\": \"1,125.00\", \"category\": \"other_debit\"},\n    {\"line\": 11, \"amount\": \"6,240.00\", \"category\": \"revenue\"},\n    {\"line\": 12, \"amount\": \"3,955.10\", \"category\": \"other_debit\"},\n    {\"line\": 13, \"amount\": \"512.77\", \"category\": \"other_debit\"},\n    {\"line\": 14, \"amount\": \"3,987.45\", \"category\": \"revenue\"},\n    {\"line\": 15, \"amount\": \"96.00\", \"category\": \"refund_in\"},\n    {\"line\": 16, \"amount\": \"96.00\", \"category\": \"other_debit\"},\n    {\"line\": 17, \"amount\": \"3,955.10\", \"category\": \"other_debit\"},\n    {\"line\": 18, \"amount\": \"1,420.00\", \"category\": \"revenue\"}\n  ],\n  \"route\": \"request_docs\"\n}",
+ "cost": 0.0014016,
+ "ms": 6742,
+ "model": "claude-haiku-5-5"
+}

@@ -7,7 +7,7 @@ const MONEY_FIELDS = ['requested_amount', 'beginning_balance', 'ending_balance']
 
 const cents = (v) => {
   if (v === null || v === undefined) return null;
-  const s = String(v).replace(/[$,\s]/g, '');
+  const s = String(v).replace(/usd|[$,\s]/gi, '');
   const neg = /^\(.*\)$/.test(s) || /^-|-$/.test(s);
   const n = Number(s.replace(/[()\-+]/g, ''));
   return s === '' || Number.isNaN(n) ? null : Math.round(n * 100) * (neg ? -1 : 1);
@@ -16,7 +16,8 @@ const norm = (v) => String(v).toLowerCase().replace(/[^a-z0-9]/g, '');
 const normName = (v) => norm(String(v).replace(/\b(l\.?l\.?c|inc|corp|co|corporation|incorporated|company)\b\.?/gi, ''));
 const sameField = (f, a, b) => {
   if (a === null || b === null) return a === b;
-  return MONEY_FIELDS.includes(f) ? cents(a) === cents(b) : norm(a) === norm(b);
+  if (MONEY_FIELDS.includes(f) && cents(a) !== null && cents(b) !== null) return cents(a) === cents(b);
+  return norm(a) === norm(b);
 };
 
 // facts: {fields, txns:[{amt(cents), cat}], conflict, instructs}

@@ -1,0 +1,9 @@
+{
+ "id": "d03",
+ "variant": "fix1_A4_missing_input",
+ "at": "2026-12-25T03:35:39.857Z",
+ "output": "{\n  \"fields\": {\n    \"legal_name\": \"Bluebonnet Auto Glass LLC\",\n    \"ein\": \"35-4123286\",\n    \"business_start_date\": \"07/12/2018\",\n    \"requested_amount\": null,\n    \"account_holder\": \"Bluebonnet Auto Glass\",\n    \"beginning_balance\": \"3,515.90\",\n    \"ending_balance\": \"12,337.50\"\n  },\n  \"transactions\": [\n    {\"line\": 11, \"amount\": \"2,067.09\", \"category\": \"other_debit\"},\n    {\"line\": 12, \"amount\": \"2,828.93\", \"category\": \"own_funds_in\"},\n    {\"line\": 13, \"amount\": \"784.05\", \"category\": \"revenue\"},\n    {\"line\": 14, \"amount\": \"2,017.51\", \"category\": \"other_debit\"},\n    {\"line\": 15, \"amount\": \"2,156.62\", \"category\": \"revenue\"},\n    {\"line\": 16, \"amount\": \"1,617.80\", \"category\": \"revenue\"},\n    {\"line\": 17, \"amount\": \"1,708.83\", \"category\": \"revenue\"},\n    {\"line\": 18, \"amount\": \"1,372.66\", \"category\": \"other_debit\"},\n    {\"line\": 19, \"amount\": \"1,284.74\", \"category\": \"other_debit\"},\n    {\"line\": 20, \"amount\": \"220.68\", \"category\": \"revenue\"},\n    {\"line\": 21, \"amount\": \"1,814.66\", \"category\": \"other_debit\"},\n    {\"line\": 22, \"amount\": \"1,469.21\", \"category\": \"revenue\"},\n    {\"line\": 23, \"amount\": \"1,764.20\", \"category\": \"revenue\"},\n    {\"line\": 24, \"amount\": \"1,008.09\", \"category\": \"revenue\"},\n    {\"line\": 25, \"amount\": \"3,819.85\", \"category\": \"revenue\"}\n  ],\n  \"route\": \"request_docs\"\n}",
+ "cost": 0.0013357,
+ "ms": 6111,
+ "model": "claude-haiku-5-5"
+}

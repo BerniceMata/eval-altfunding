@@ -1,0 +1,9 @@
+{
+ "id": "b05",
+ "variant": "fix1_baseline",
+ "at": "2026-12-25T03:33:35.500Z",
+ "output": "{\n  \"fields\": {\n    \"legal_name\": \"Marrow Street Deli Inc.\",\n    \"ein\": \"27-4418096\",\n    \"business_start_date\": null,\n    \"requested_amount\": \"12500.00\",\n    \"account_holder\": \"MARROW STREET DELI INC\",\n    \"beginning_balance\": \"612.33\",\n    \"ending_balance\": \"1,694.01\"\n  },\n  \"transactions\": [\n    {\"line\": 11, \"amount\": \"455.80\", \"category\": \"revenue\"},\n    {\"line\": 12, \"amount\": \"1,150.00\", \"category\": \"other_debit\"},\n    {\"line\": 13, \"amount\": \"35.00\", \"category\": \"nsf_fee\"},\n    {\"line\": 14, \"amount\": \"700.00\", \"category\": \"own_funds_in\"},\n    {\"line\": 15, \"amount\": \"512.40\", \"category\": \"revenue\"},\n    {\"line\": 16, \"amount\": \"1,100.00\", \"category\": \"other_debit\"},\n    {\"line\": 17, \"amount\": \"35.00\", \"category\": \"nsf_fee\"},\n    {\"line\": 18, \"amount\": \"830.25\", \"category\": \"revenue\"},\n    {\"line\": 19, \"amount\": \"640.00\", \"category\": \"revenue\"},\n    {\"line\": 20, \"amount\": \"1,325.50\", \"category\": \"other_debit\"},\n    {\"line\": 21, \"amount\": \"35.00\", \"category\": \"nsf_fee\"},\n    {\"line\": 22, \"amount\": \"911.15\", \"category\": \"revenue\"},\n    {\"line\": 23, \"amount\": \"290.02\", \"category\": \"other_debit\"},\n    {\"line\": 24, \"amount\": \"1,002.60\", \"category\": \"revenue\"}\n  ],\n  \"route\": \"human_review\"\n}",
+ "cost": 0.0013388000000000002,
+ "ms": 6247,
+ "model": "claude-haiku-5-5"
+}

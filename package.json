@@ -5,8 +5,11 @@
   "scripts": {
     "eval": "node scripts/run.cjs live baseline dev",
     "eval:all": "node scripts/run.cjs live all both",
-    "replay": "node scripts/run.cjs replay all both",
-    "report": "node scripts/report.cjs"
+    "replay": "node scripts/run.cjs replay baseline both",
+    "replay:all": "node scripts/run.cjs replay all both",
+    "test": "node --test scripts/test_guard.cjs",
+    "report": "node scripts/report.cjs",
+    "claims": "node scripts/check_claims.cjs"
   },
   "devDependencies": { "promptfoo": "0.128.0" }
 }

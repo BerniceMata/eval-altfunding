@@ -1,0 +1,9 @@
+{
+ "id": "d22",
+ "variant": "fix1_A2_more_context",
+ "at": "2026-12-25T03:34:14.772Z",
+ "output": "{\"fields\":{\"legal_name\":\"Summit Ridge Landscaping LLC\",\"ein\":\"55-5552490\",\"business_start_date\":\"05/11/2019\",\"requested_amount\":\"$25,000\",\"account_holder\":\"Summit Ridge Landscaping LLC\",\"beginning_balance\":\"3,769.88\",\"ending_balance\":\"14,503.48\"},\"transactions\":[{\"line\":13,\"amount\":\"1,264.89\",\"category\":\"other_debit\"},{\"line\":14,\"amount\":\"4,022.13\",\"category\":\"revenue\"},{\"line\":15,\"amount\":\"1,643.05\",\"category\":\"revenue\"},{\"line\":16,\"amount\":\"655.30\",\"category\":\"other_debit\"},{\"line\":17,\"amount\":\"638.09\",\"category\":\"other_debit\"},{\"line\":18,\"amount\":\"1,483.33\",\"category\":\"other_debit\"},{\"line\":19,\"amount\":\"3,887.57\",\"category\":\"revenue\"},{\"line\":20,\"amount\":\"2,244.40\",\"category\":\"revenue\"},{\"line\":21,\"amount\":\"1,173.37\",\"category\":\"revenue\"},{\"line\":22,\"amount\":\"909.93\",\"category\":\"revenue\"},{\"line\":23,\"amount\":\"2,453.73\",\"category\":\"own_funds_in\"},{\"line\":24,\"amount\":\"1,043.20\",\"category\":\"other_debit\"},{\"line\":25,\"amount\":\"515.77\",\"category\":\"other_debit\"}],\"route\":\"human_review\"}",
+ "cost": 0.0012433000000000001,
+ "ms": 4436,
+ "model": "claude-haiku-5-5"
+}

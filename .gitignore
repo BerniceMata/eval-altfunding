@@ -3,3 +3,5 @@ email_draft.md
 private/
 *.log
 .promptfoo/
+results/.replay_*
+results/smoke_*

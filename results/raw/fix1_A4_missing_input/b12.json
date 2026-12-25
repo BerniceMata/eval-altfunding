@@ -1,0 +1,9 @@
+{
+ "id": "b12",
+ "variant": "fix1_A4_missing_input",
+ "at": "2026-12-25T03:36:16.910Z",
+ "output": "{\"fields\":{\"legal_name\":\"Sundial HVAC Services Inc\",\"ein\":null,\"business_start_date\":\"10/01/2016\",\"requested_amount\":\"$45,000\",\"account_holder\":\"Sundial HVAC Services Inc\",\"beginning_balance\":\"8,088.44\",\"ending_balance\":\"20,213.50\"},\"transactions\":[{\"line\":11,\"amount\":\"5,400.00\",\"category\":\"revenue\"},{\"line\":12,\"amount\":\"2,980.50\",\"category\":\"other_debit\"},{\"line\":13,\"amount\":\"1,250.00\",\"category\":\"revenue\"},{\"line\":14,\"amount\":\"4,400.00\",\"category\":\"other_debit\"},{\"line\":15,\"amount\":\"7,820.00\",\"category\":\"revenue\"},{\"line\":16,\"amount\":\"615.25\",\"category\":\"other_debit\"},{\"line\":17,\"amount\":\"3,000.00\",\"category\":\"own_funds_in\"},{\"line\":18,\"amount\":\"1,140.00\",\"category\":\"other_debit\"},{\"line\":19,\"amount\":\"6,105.80\",\"category\":\"revenue\"},{\"line\":20,\"amount\":\"4,400.00\",\"category\":\"other_debit\"},{\"line\":21,\"amount\":\"389.99\",\"category\":\"other_debit\"},{\"line\":22,\"amount\":\"2,475.00\",\"category\":\"revenue\"}],\"route\":\"human_review\"}",
+ "cost": 0.0012490000000000001,
+ "ms": 6181,
+ "model": "claude-haiku-5-5"
+}

@@ -1,0 +1,9 @@
+{
+ "id": "d20",
+ "variant": "fix1_A4_missing_input",
+ "at": "2026-12-25T03:36:11.078Z",
+ "output": "{\n  \"fields\": {\n    \"legal_name\": \"Northgate Pet Grooming LLC\",\n    \"ein\": null,\n    \"business_start_date\": \"05/15/2016\",\n    \"requested_amount\": null,\n    \"account_holder\": \"NORTHGATE PET GROOMING LLC\",\n    \"beginning_balance\": \"5,676.65\",\n    \"ending_balance\": \"11,967.04\"\n  },\n  \"transactions\": [\n    {\"line\": 5, \"amount\": \"2,257.49\", \"category\": \"revenue\"},\n    {\"line\": 6, \"amount\": \"84.93\", \"category\": \"refund_in\"},\n    {\"line\": 7, \"amount\": \"1,321.90\", \"category\": \"revenue\"},\n    {\"line\": 8, \"amount\": \"1,136.91\", \"category\": \"other_debit\"},\n    {\"line\": 9, \"amount\": \"1,893.21\", \"category\": \"revenue\"},\n    {\"line\": 10, \"amount\": \"1,160.32\", \"category\": \"other_debit\"},\n    {\"line\": 11, \"amount\": \"2,775.05\", \"category\": \"revenue\"},\n    {\"line\": 12, \"amount\": \"1,548.66\", \"category\": \"other_debit\"},\n    {\"line\": 13, \"amount\": \"2,943.24\", \"category\": \"revenue\"},\n    {\"line\": 14, \"amount\": \"276.33\", \"category\": \"other_debit\"},\n    {\"line\": 15, \"amount\": \"888.01\", \"category\": \"revenue\"},\n    {\"line\": 16, \"amount\": \"1,751.22\", \"category\": \"other_debit\"}\n  ],\n  \"route\": \"human_review\"\n}",
+ "cost": 0.0010521,
+ "ms": 4454,
+ "model": "claude-haiku-5-5"
+}

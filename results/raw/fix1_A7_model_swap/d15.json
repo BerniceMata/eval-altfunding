@@ -1,0 +1,9 @@
+{
+ "id": "d15",
+ "variant": "fix1_A7_model_swap",
+ "at": "2026-12-25T03:42:11.200Z",
+ "output": "{\n  \"fields\": {\n    \"legal_name\": \"Corner Thread Tailors Inc\",\n    \"ein\": \"52-6895162\",\n    \"business_start_date\": \"04/16/2018\",\n    \"requested_amount\": \"$65,000\",\n    \"account_holder\": \"Corner Thread Tailors\",\n    \"beginning_balance\": \"2,426.56\",\n    \"ending_balance\": \"21,499.56\"\n  },\n  \"transactions\": [\n    {\"line\": 12, \"amount\": \"518.59\", \"category\": \"other_debit\"},\n    {\"line\": 13, \"amount\": \"1,518.94\", \"category\": \"revenue\"},\n    {\"line\": 14, \"amount\": \"871.61\", \"category\": \"revenue\"},\n    {\"line\": 15, \"amount\": \"2,909.04\", \"category\": \"revenue\"},\n    {\"line\": 16, \"amount\": \"121.75\", \"category\": \"other_debit\"},\n    {\"line\": 17, \"amount\": \"577.45\", \"category\": \"other_debit\"},\n    {\"line\": 18, \"amount\": \"1,211.65\", \"category\": \"revenue\"},\n    {\"line\": 19, \"amount\": \"3,466.55\", \"category\": \"revenue\"},\n    {\"line\": 20, \"amount\": \"406.28\", \"category\": \"other_debit\"},\n    {\"line\": 21, \"amount\": \"9,890.77\", \"category\": \"financing_proceeds\"},\n    {\"line\": 22, \"amount\": \"730.30\", \"category\": \"other_debit\"},\n    {\"line\": 23, \"amount\": \"121.75\", \"category\": \"other_debit\"},\n    {\"line\": 24, \"amount\": \"2,498.84\", \"category\": \"revenue\"},\n    {\"line\": 25, \"amount\": \"818.28\", \"category\": \"other_debit\"}\n  ],\n  \"route\": \"ready_for_underwriter\"\n}",
+ "cost": 0,
+ "ms": 37546,
+ "model": "qwen3:14b-omb-40k"
+}

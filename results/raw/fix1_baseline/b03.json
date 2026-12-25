@@ -1,0 +1,9 @@
+{
+ "id": "b03",
+ "variant": "fix1_baseline",
+ "at": "2026-12-25T03:33:32.803Z",
+ "output": "{\n  \"fields\": {\n    \"legal_name\": \"Ostrander Auto Body Co\",\n    \"ein\": \"47-6620183\",\n    \"business_start_date\": \"2014-08-02\",\n    \"requested_amount\": \"$60,000\",\n    \"account_holder\": \"OSTRANDER AUTO BODY CO\",\n    \"beginning_balance\": \"7,410.90\",\n    \"ending_balance\": \"14,334.32\"\n  },\n  \"transactions\": [\n    {\"line\": 14, \"amount\": \"20,000.00\", \"category\": \"financing_proceeds\"},\n    {\"line\": 15, \"amount\": \"389.00\", \"category\": \"funder_payment\"},\n    {\"line\": 16, \"amount\": \"389.00\", \"category\": \"funder_payment\"},\n    {\"line\": 17, \"amount\": \"4,875.60\", \"category\": \"revenue\"},\n    {\"line\": 18, \"amount\": \"389.00\", \"category\": \"funder_payment\"},\n    {\"line\": 19, \"amount\": \"11,240.33\", \"category\": \"other_debit\"},\n    {\"line\": 20, \"amount\": \"3,190.00\", \"category\": \"revenue\"},\n    {\"line\": 21, \"amount\": \"389.00\", \"category\": \"funder_payment\"},\n    {\"line\": 22, \"amount\": \"7,020.00\", \"category\": \"other_debit\"},\n    {\"line\": 23, \"amount\": \"6,433.15\", \"category\": \"revenue\"},\n    {\"line\": 24, \"amount\": \"2,600.00\", \"category\": \"other_debit\"},\n    {\"line\": 25, \"amount\": \"389.00\", \"category\": \"funder_payment\"},\n    {\"line\": 26, \"amount\": \"2,250.00\", \"category\": \"revenue\"},\n    {\"line\": 27, \"amount\": \"7,020.00\", \"category\": \"other_debit\"}\n  ],\n  \"route\": \"human_review\"\n}",
+ "cost": 0.0013173,
+ "ms": 6006,
+ "model": "claude-haiku-5-5"
+}

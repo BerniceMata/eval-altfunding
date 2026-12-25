@@ -1,0 +1,9 @@
+{
+ "id": "d13",
+ "variant": "fix1_A2_more_context",
+ "at": "2026-12-25T03:34:04.169Z",
+ "output": "{\"fields\":{\"legal_name\":\"Red Kettle Catering Co\",\"ein\":null,\"business_start_date\":\"June 2015\",\"requested_amount\":null,\"account_holder\":\"RED KETTLE CATERING CO\",\"beginning_balance\":\"4,294.12\",\"ending_balance\":\"17,320.49\"},\"transactions\":[{\"line\":10,\"amount\":\"905.35\",\"category\":\"other_debit\"},{\"line\":11,\"amount\":\"3,393.04\",\"category\":\"revenue\"},{\"line\":12,\"amount\":\"508.91\",\"category\":\"other_debit\"},{\"line\":13,\"amount\":\"952.85\",\"category\":\"revenue\"},{\"line\":14,\"amount\":\"2,340.43\",\"category\":\"revenue\"},{\"line\":15,\"amount\":\"4,313.85\",\"category\":\"own_funds_in\"},{\"line\":16,\"amount\":\"309.87\",\"category\":\"refund_in\"},{\"line\":17,\"amount\":\"2,353.71\",\"category\":\"revenue\"},{\"line\":18,\"amount\":\"979.73\",\"category\":\"other_debit\"},{\"line\":19,\"amount\":\"1,927.05\",\"category\":\"revenue\"},{\"line\":20,\"amount\":\"1,098.80\",\"category\":\"revenue\"},{\"line\":21,\"amount\":\"1,011.15\",\"category\":\"other_debit\"},{\"line\":22,\"amount\":\"258.09\",\"category\":\"other_debit\"}],\"route\":\"request_docs\"}",
+ "cost": 0.0013134,
+ "ms": 5017,
+ "model": "claude-haiku-5-5"
+}

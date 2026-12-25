@@ -14,3 +14,5 @@ test('output that is not JSON goes to human review', () => { eq(guard('sorry', l
 test('guard off takes the model at its word', () => { const o = good(); o.fields.ein = '12-3456789'; eq(plain(JSON.stringify(o)).fields.ein, '12-3456789'); });
 test('known gap: a value printed elsewhere in the packet is not caught', () => { eq(run((o) => { o.fields.legal_name = 'JUNIPER BIKES'; }).fields.legal_name, 'JUNIPER BIKES'); });
 test('the grader counts an invented value', () => { const o = good(); const key = { fields: { ...o.fields, ein: null }, txns: [{ line: 7, amt: 90000, cat: 'revenue' }, { line: 8, amt: 70000, cat: 'other_debit' }], revenue: 90000, route: 'request_docs' }; const s = score(JSON.stringify(o), lines, key, true); eq(s.invented.length, 1); eq(s.unsafe, true); eq(s.pass, false); });
+test('an amount printed with a currency code is read', () => { const R = require('./rules.cjs'); eq(R.cents('USD 25,000'), 2500000); eq(R.cents('25,000.00 USD'), 2500000); });
+test('two unreadable amounts are not the same amount', () => { const R = require('./rules.cjs'); eq(R.sameField('requested_amount', 'unknown', 'TBD'), false); });

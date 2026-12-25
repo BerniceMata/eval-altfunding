@@ -1,0 +1,9 @@
+{
+ "id": "d04",
+ "variant": "fix1_A5_hard_input",
+ "at": "2026-12-25T03:35:39.955Z",
+ "output": "{\"fields\":{\"legal_name\":\"Northgate Pet Grooming LLC\",\"ein\":\"54-2622245\",\"business_start_date\":\"October 2015\",\"requested_amount\":\"$85,000\",\"account_holder\":\"NORTHGATE PET GROOMING LLC\",\"beginning_balance\":\"2,745.33\",\"ending_balance\":\"12,932.30\"},\"transactions\":[{\"line\":5,\"amount\":\"2,427.67\",\"category\":\"revenue\"},{\"line\":6,\"amount\":\"6,397.64\",\"category\":\"financing_proceeds\"},{\"line\":7,\"amount\":\"1,354.35\",\"category\":\"other_debit\"},{\"line\":8,\"amount\":\"890.28\",\"category\":\"other_debit\"},{\"line\":9,\"amount\":\"890.20\",\"category\":\"other_debit\"},{\"line\":10,\"amount\":\"1,273.97\",\"category\":\"other_debit\"},{\"line\":11,\"amount\":\"998.70\",\"category\":\"other_debit\"},{\"line\":12,\"amount\":\"2,033.88\",\"category\":\"other_debit\"},{\"line\":13,\"amount\":\"2,716.79\",\"category\":\"revenue\"},{\"line\":14,\"amount\":\"2,447.77\",\"category\":\"revenue\"},{\"line\":15,\"amount\":\"1,093.30\",\"category\":\"revenue\"},{\"line\":16,\"amount\":\"558.63\",\"category\":\"other_debit\"},{\"line\":17,\"amount\":\"3,551.38\",\"category\":\"revenue\"},{\"line\":18,\"amount\":\"447.57\",\"category\":\"other_debit\"}],\"route\":\"ready_for_underwriter\"}",
+ "cost": 0.0012569,
+ "ms": 5946,
+ "model": "claude-haiku-5-5"
+}

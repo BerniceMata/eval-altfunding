@@ -1,0 +1,9 @@
+{
+ "id": "b06",
+ "variant": "fix1_A4_missing_input",
+ "at": "2026-12-25T03:36:06.430Z",
+ "output": "{\n  \"fields\": {\n    \"legal_name\": \"Halvorsen Landscaping LLC\",\n    \"ein\": \"91-2283750\",\n    \"business_start_date\": \"04/2016\",\n    \"requested_amount\": null,\n    \"account_holder\": \"Halvorsen Landscaping\",\n    \"beginning_balance\": null,\n    \"ending_balance\": \"17,630.57\"\n  },\n  \"transactions\": [\n    {\"line\": 13, \"amount\": \"7850.00\", \"category\": \"revenue\"},\n    {\"line\": 14, \"amount\": \"3120.44\", \"category\": \"other_debit\"},\n    {\"line\": 15, \"amount\": \"2400.00\", \"category\": \"revenue\"},\n    {\"line\": 16, \"amount\": \"6480.00\", \"category\": \"other_debit\"},\n    {\"line\": 17, \"amount\": \"5000.00\", \"category\": \"own_funds_in\"},\n    {\"line\": 18, \"amount\": \"812.60\", \"category\": \"other_debit\"},\n    {\"line\": 19, \"amount\": \"11200.00\", \"category\": \"revenue\"},\n    {\"line\": 20, \"amount\": \"945.00\", \"category\": \"other_debit\"},\n    {\"line\": 21, \"amount\": \"6480.00\", \"category\": \"other_debit\"},\n    {\"line\": 22, \"amount\": \"1650.00\", \"category\": \"revenue\"},\n    {\"line\": 23, \"amount\": \"147.33\", \"category\": \"refund_in\"},\n    {\"line\": 24, \"amount\": \"2210.90\", \"category\": \"other_debit\"}\n  ],\n  \"route\": \"request_docs\"\n}",
+ "cost": 0.0014574,
+ "ms": 7903,
+ "model": "claude-haiku-5-5"
+}

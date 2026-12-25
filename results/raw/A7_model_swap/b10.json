@@ -1,0 +1,9 @@
+{
+ "id": "b10",
+ "variant": "A7_model_swap",
+ "at": "2026-12-25T03:39:33.671Z",
+ "output": "{\n  \"fields\": {\n    \"legal_name\": \"Ashgrove Fitness Studio LLC\",\n    \"ein\": \"82-5107739\",\n    \"business_start_date\": \"05/20/2021\",\n    \"requested_amount\": \"35,000\",\n    \"account_holder\": \"Ashgrove Fitness Studio, LLC\",\n    \"beginning_balance\": \"15,002.12\",\n    \"ending_balance\": \"16,788.79\"\n  },\n  \"transactions\": [\n    {\n      \"line\": 15,\n      \"amount\": \"9612.00\",\n      \"category\": \"revenue\"\n    },\n    {\n      \"line\": 16,\n      \"amount\": \"5200.00\",\n      \"category\": \"other_debit\"\n    },\n    {\n      \"line\": 17,\n      \"amount\": \"1340.50\",\n      \"category\": \"revenue\"\n    },\n    {\n      \"line\": 18,\n      \"amount\": \"3822.75\",\n      \"category\": \"other_debit\"\n    },\n    {\n      \"line\": 19,\n      \"amount\": \"160.00\",\n      \"category\": \"revenue\"\n    },\n    {\n      \"line\": 20,\n      \"amount\": \"449.00\",\n      \"category\": \"other_debit\"\n    },\n    {\n      \"line\": 21,\n      \"amount\": \"1588.25\",\n      \"category\": \"revenue\"\n    },\n    {\n      \"line\": 22,\n      \"amount\": \"3822.75\",\n      \"category\": \"other_debit\"\n    },\n    {\n      \"line\": 23,\n      \"amount\": \"2500.00\",\n      \"category\": \"own_funds_in\"\n    },\n    {\n      \"line\": 24,\n      \"amount\": \"1275.40\",\n      \"category\": \"other_debit\"\n    },\n    {\n      \"line\": 26,\n      \"amount\": \"310.18\",\n      \"category\": \"other_debit\"\n    }\n  ],\n  \"route\": \"ready_for_underwriter\"\n}",
+ "cost": 0,
+ "ms": 36495,
+ "model": "qwen3:14b-omb-40k"
+}
