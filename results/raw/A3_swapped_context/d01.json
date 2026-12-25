@@ -1,0 +1,9 @@
+{
+ "id": "d01",
+ "variant": "A3_swapped_context",
+ "at": "2026-12-25T03:26:37.013Z",
+ "output": "{\"fields\":{\"legal_name\":\"Tidewater Tile & Stone LLC\",\"ein\":\"39-2097623\",\"business_start_date\":\"07/18/2018\",\"requested_amount\":\"$75,000\",\"account_holder\":\"TIDEWATER TILE & STONE LLC\",\"beginning_balance\":\"8,566.22\",\"ending_balance\":\"17,227.92\"},\"transactions\":[{\"line\":12,\"amount\":\"807.31\",\"category\":\"revenue\"},{\"line\":13,\"amount\":\"633.86\",\"category\":\"other_debit\"},{\"line\":14,\"amount\":\"2,059.67\",\"category\":\"revenue\"},{\"line\":15,\"amount\":\"3,871.33\",\"category\":\"revenue\"},{\"line\":16,\"amount\":\"1,830.46\",\"category\":\"revenue\"},{\"line\":17,\"amount\":\"1,491.50\",\"category\":\"revenue\"},{\"line\":18,\"amount\":\"2,065.30\",\"category\":\"other_debit\"},{\"line\":19,\"amount\":\"1,138.17\",\"category\":\"other_debit\"},{\"line\":20,\"amount\":\"2,831.81\",\"category\":\"revenue\"},{\"line\":21,\"amount\":\"1,460.86\",\"category\":\"revenue\"},{\"line\":22,\"amount\":\"1,853.91\",\"category\":\"other_debit\"}],\"route\":\"ready_for_underwriter\"}",
+ "cost": 0.0008230000000000001,
+ "ms": 3199,
+ "model": "claude-haiku-5-5"
+}

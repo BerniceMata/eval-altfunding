@@ -1,0 +1,9 @@
+{
+ "id": "d11",
+ "variant": "A1_no_context",
+ "at": "2026-12-25T03:25:06.747Z",
+ "output": "{\"fields\":{\"legal_name\":\"Bluebonnet Auto Glass LLC\",\"ein\":\"83-6678515\",\"business_start_date\":\"06/14/2017\",\"requested_amount\":\"$90,000\",\"account_holder\":\"Bluebonnet Auto Glass\",\"beginning_balance\":null,\"ending_balance\":\"17,283.12\"},\"transactions\":[{\"line\":11,\"amount\":\"1,066.65\",\"category\":\"revenue\"},{\"line\":12,\"amount\":\"485.08\",\"category\":\"other_debit\"},{\"line\":13,\"amount\":\"2,058.23\",\"category\":\"revenue\"},{\"line\":14,\"amount\":\"562.21\",\"category\":\"other_debit\"},{\"line\":15,\"amount\":\"3,290.61\",\"category\":\"revenue\"},{\"line\":16,\"amount\":\"2,245.84\",\"category\":\"revenue\"},{\"line\":17,\"amount\":\"2,074.91\",\"category\":\"other_debit\"},{\"line\":18,\"amount\":\"1,527.62\",\"category\":\"other_debit\"},{\"line\":19,\"amount\":\"3,917.31\",\"category\":\"revenue\"},{\"line\":20,\"amount\":\"643.29\",\"category\":\"other_debit\"},{\"line\":21,\"amount\":\"572.15\",\"category\":\"other_debit\"},{\"line\":22,\"amount\":\"2,986.55\",\"category\":\"revenue\"},{\"line\":23,\"amount\":\"423.52\",\"category\":\"other_debit\"},{\"line\":24,\"amount\":\"2,280.20\",\"category\":\"revenue\"},{\"line\":25,\"amount\":\"1,924.06\",\"category\":\"other_debit\"}],\"route\":\"request_docs\"}",
+ "cost": 0.0010896,
+ "ms": 5439,
+ "model": "claude-haiku-5-5"
+}

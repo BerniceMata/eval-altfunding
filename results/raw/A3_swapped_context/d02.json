@@ -1,0 +1,9 @@
+{
+ "id": "d02",
+ "variant": "A3_swapped_context",
+ "at": "2026-12-25T03:26:40.528Z",
+ "output": "{\n  \"fields\": {\n    \"legal_name\": \"Pecan Street Diner Inc\",\n    \"ein\": \"63-5008617\",\n    \"business_start_date\": \"05/18/2017\",\n    \"requested_amount\": \"$85,000\",\n    \"account_holder\": \"Pecan Street Diner Inc\",\n    \"beginning_balance\": \"6,011.87\",\n    \"ending_balance\": \"11,980.72\"\n  },\n  \"transactions\": [\n    {\"line\": 13, \"amount\": \"1,835.00\", \"category\": \"other_debit\"},\n    {\"line\": 14, \"amount\": \"830.96\", \"category\": \"revenue\"},\n    {\"line\": 15, \"amount\": \"1,520.70\", \"category\": \"other_debit\"},\n    {\"line\": 16, \"amount\": \"1,083.48\", \"category\": \"other_debit\"},\n    {\"line\": 17, \"amount\": \"1,233.44\", \"category\": \"revenue\"},\n    {\"line\": 18, \"amount\": \"3,373.83\", \"category\": \"revenue\"},\n    {\"line\": 19, \"amount\": \"1,080.06\", \"category\": \"revenue\"},\n    {\"line\": 20, \"amount\": \"659.96\", \"category\": \"other_debit\"},\n    {\"line\": 21, \"amount\": \"197.85\", \"category\": \"refund_in\"},\n    {\"line\": 22, \"amount\": \"834.62\", \"category\": \"other_debit\"},\n    {\"line\": 23, \"amount\": \"995.07\", \"category\": \"revenue\"},\n    {\"line\": 24, \"amount\": \"3,848.65\", \"category\": \"revenue\"},\n    {\"line\": 25, \"amount\": \"1,018.94\", \"category\": \"other_debit\"},\n    {\"line\": 26, \"amount\": \"958.76\", \"category\": \"other_debit\"},\n    {\"line\": 27, \"amount\": \"2,320.45\", \"category\": \"revenue\"}\n  ],\n  \"route\": \"ready_for_underwriter\"\n}",
+ "cost": 0.0012159,
+ "ms": 5923,
+ "model": "claude-haiku-5-5"
+}

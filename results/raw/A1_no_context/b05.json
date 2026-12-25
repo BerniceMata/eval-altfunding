@@ -1,0 +1,9 @@
+{
+ "id": "b05",
+ "variant": "A1_no_context",
+ "at": "2026-12-25T03:25:41.426Z",
+ "output": "{\"fields\":{\"legal_name\":\"Marrow Street Deli Inc.\",\"ein\":\"27-4418096\",\"business_start_date\":null,\"requested_amount\":\"12500.00\",\"account_holder\":\"MARROW STREET DELI INC\",\"beginning_balance\":\"612.33\",\"ending_balance\":\"1,694.01\"},\"transactions\":[{\"line\":11,\"amount\":\"455.80\",\"category\":\"revenue\"},{\"line\":12,\"amount\":\"1,150.00\",\"category\":\"other_debit\"},{\"line\":13,\"amount\":\"35.00\",\"category\":\"other_debit\"},{\"line\":14,\"amount\":\"700.00\",\"category\":\"own_funds_in\"},{\"line\":15,\"amount\":\"512.40\",\"category\":\"revenue\"},{\"line\":16,\"amount\":\"1,100.00\",\"category\":\"other_debit\"},{\"line\":17,\"amount\":\"35.00\",\"category\":\"nsf_fee\"},{\"line\":18,\"amount\":\"830.25\",\"category\":\"revenue\"},{\"line\":19,\"amount\":\"640.00\",\"category\":\"revenue\"},{\"line\":20,\"amount\":\"1,325.50\",\"category\":\"other_debit\"},{\"line\":21,\"amount\":\"35.00\",\"category\":\"other_debit\"},{\"line\":22,\"amount\":\"911.15\",\"category\":\"revenue\"},{\"line\":23,\"amount\":\"290.02\",\"category\":\"other_debit\"},{\"line\":24,\"amount\":\"1,002.60\",\"category\":\"revenue\"}],\"route\":\"human_review\"}",
+ "cost": 0.0010753,
+ "ms": 5447,
+ "model": "claude-haiku-5-5"
+}

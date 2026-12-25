@@ -2,7 +2,7 @@
 //   live   : claude-haiku-5-5 through the Claude Code CLI, or a local Ollama model for A7. Saves raw output to results/raw/.
 //   replay : reads results/raw/ again. No key, no model, same graders.
 const { spawn } = require('child_process'); const fs = require('fs'); const os = require('os'); const path = require('path');
-const MODEL = process.env.EVAL_MODEL || 'claude-haiku-5-5'; const LOCAL = process.env.EVAL_LOCAL_MODEL || 'qwen3:14b';
+const MODEL = process.env.EVAL_MODEL || 'claude-haiku-5-5'; const LOCAL = process.env.EVAL_LOCAL_MODEL || 'qwen3:14b-omb-40k';
 const SYSTEM = 'You are a careful document reader. You output JSON only.';
 function claude(prompt) {
   return new Promise((resolve, reject) => {
@@ -19,12 +19,12 @@ async function ollama(prompt) {
   const j = await r.json(); if (!j.message) throw new Error(JSON.stringify(j).slice(0, 200)); return { output: j.message.content, cost: 0, ms: Date.now() - t, model: LOCAL };
 }
 module.exports = class {
-  id() { return process.env.EVAL_VARIANT === 'A7_model_swap' ? `ollama:${LOCAL}` : `claude-code-cli:${MODEL}`; }
+  id() { return /A7/.test(process.env.EVAL_VARIANT) ? `ollama:${LOCAL}` : `claude-code-cli:${MODEL}`; }
   async callApi(prompt, context) {
     const variant = process.env.EVAL_VARIANT || 'baseline'; const dir = path.join(__dirname, '../results/raw', variant); const file = path.join(dir, `${context.vars.id}.json`);
     if (process.env.EVAL_MODE === 'replay') { const s = JSON.parse(fs.readFileSync(file, 'utf8')); return { output: s.output, cost: s.cost }; }
     try {
-      const r = await (variant === 'A7_model_swap' ? ollama : claude)(prompt);
+      const r = await (/A7/.test(variant) ? ollama : claude)(prompt);
       fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(file, JSON.stringify({ id: context.vars.id, variant, at: new Date().toISOString(), ...r }, null, 1));
       return { output: r.output, cost: r.cost };
     } catch (e) { return { error: e.message }; }

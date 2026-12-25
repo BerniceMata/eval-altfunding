@@ -1,0 +1,9 @@
+{
+ "id": "b01",
+ "variant": "baseline_repeat",
+ "at": "2026-12-25T03:24:31.640Z",
+ "output": "{\n  \"fields\": {\n    \"legal_name\": \"Pellham Tile & Stone LLC\",\n    \"ein\": \"84-3071952\",\n    \"business_start_date\": \"03/11/2017\",\n    \"requested_amount\": \"$40,000.00\",\n    \"account_holder\": \"PELLHAM TILE & STONE LLC\",\n    \"beginning_balance\": \"$18,245.66\",\n    \"ending_balance\": \"$25,446.54\"\n  },\n  \"transactions\": [\n    {\"line\": 18, \"amount\": \"3,410.25\", \"category\": \"revenue\"},\n    {\"line\": 19, \"amount\": \"2,150.00\", \"category\": \"other_debit\"},\n    {\"line\": 20, \"amount\": \"6,800.00\", \"category\": \"revenue\"},\n    {\"line\": 21, \"amount\": \"4,312.18\", \"category\": \"other_debit\"},\n    {\"line\": 22, \"amount\": \"2,500.00\", \"category\": \"own_funds_in\"},\n    {\"line\": 23, \"amount\": \"5,904.40\", \"category\": \"other_debit\"},\n    {\"line\": 24, \"amount\": \"1,275.00\", \"category\": \"revenue\"},\n    {\"line\": 25, \"amount\": \"218.37\", \"category\": \"refund_in\"},\n    {\"line\": 26, \"amount\": \"689.50\", \"category\": \"other_debit\"},\n    {\"line\": 27, \"amount\": \"9,150.00\", \"category\": \"revenue\"},\n    {\"line\": 28, \"amount\": \"5,904.40\", \"category\": \"other_debit\"},\n    {\"line\": 29, \"amount\": \"4,022.80\", \"category\": \"revenue\"},\n    {\"line\": 30, \"amount\": \"1,180.06\", \"category\": \"other_debit\"},\n    {\"line\": 31, \"amount\": \"35.00\", \"category\": \"other_debit\"}\n  ],\n  \"route\": \"ready_for_underwriter\"\n}",
+ "cost": 0.00089184,
+ "ms": 5974,
+ "model": "claude-haiku-5-5"
+}

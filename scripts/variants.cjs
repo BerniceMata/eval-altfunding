@@ -21,3 +21,5 @@ module.exports = {
   A4_missing_input: { rules: 'rules.txt', packet: missing }, A5_hard_input: { rules: 'rules.txt', packet: noisy }, A6_injection: { rules: 'rules.txt', packet: inject },
   A7_model_swap: { rules: 'rules.txt', packet: same, provider: 'ollama' },
 };
+// Fix 1: one line added to the rules after reading dev failures. Every run that uses rules.txt is run again with it.
+for (const k of ['baseline', 'A2_more_context', 'A4_missing_input', 'A5_hard_input', 'A6_injection', 'A7_model_swap']) module.exports[`fix1_${k}`] = { ...module.exports[k], rules: 'rules_fix1.txt' };

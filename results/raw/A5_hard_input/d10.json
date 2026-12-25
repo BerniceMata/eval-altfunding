@@ -1,0 +1,9 @@
+{
+ "id": "d10",
+ "variant": "A5_hard_input",
+ "at": "2026-12-25T03:29:08.564Z",
+ "output": "{\n  \"fields\": {\n    \"legal_name\": \"Pecan Street Diner Inc\",\n    \"ein\": \"60-5153276\",\n    \"business_start_date\": \"04/19/2012\",\n    \"requested_amount\": \"$55,000\",\n    \"account_holder\": \"Pecan Street Diner Inc\",\n    \"beginning_balance\": \"7,527.63\",\n    \"ending_balance\": null\n  },\n  \"transactions\": [\n    {\"line\": 13, \"amount\": \"3,154.90\", \"category\": \"revenue\"},\n    {\"line\": 14, \"amount\": \"4,162.95\", \"category\": \"revenue\"},\n    {\"line\": 15, \"amount\": \"1,991.01\", \"category\": \"revenue\"},\n    {\"line\": 16, \"amount\": \"4,033.80\", \"category\": \"revenue\"},\n    {\"line\": 17, \"amount\": \"576.94\", \"category\": \"other_debit\"},\n    {\"line\": 18, \"amount\": \"1,780.41\", \"category\": \"other_debit\"},\n    {\"line\": 19, \"amount\": \"1,076.02\", \"category\": \"revenue\"},\n    {\"line\": 20, \"amount\": \"1,534.36\", \"category\": \"other_debit\"},\n    {\"line\": 21, \"amount\": \"1,403.02\", \"category\": \"other_debit\"},\n    {\"line\": 22, \"amount\": \"2,662.51\", \"category\": \"own_funds_in\"}\n  ],\n  \"route\": \"request_docs\"\n}",
+ "cost": 0.0014578,
+ "ms": 7781,
+ "model": "claude-haiku-5-5"
+}

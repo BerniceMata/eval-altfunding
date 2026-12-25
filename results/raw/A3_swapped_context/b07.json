@@ -1,0 +1,9 @@
+{
+ "id": "b07",
+ "variant": "A3_swapped_context",
+ "at": "2026-12-25T03:27:54.850Z",
+ "output": "{\"fields\":{\"legal_name\":\"Brightwater Cleaning Services LLC\",\"ein\":\"58-1736604\",\"business_start_date\":\"11/2020\",\"requested_amount\":\"$22,000\",\"account_holder\":\"Banks Property Holdings LLC\",\"beginning_balance\":\"$11,900.00\",\"ending_balance\":\"$14,523.42\"},\"transactions\":[{\"line\":12,\"amount\":\"3600.00\",\"category\":\"revenue\"},{\"line\":13,\"amount\":\"1500.00\",\"category\":\"other_debit\"},{\"line\":14,\"amount\":\"2150.00\",\"category\":\"revenue\"},{\"line\":15,\"amount\":\"4280.75\",\"category\":\"other_debit\"},{\"line\":16,\"amount\":\"1975.50\",\"category\":\"revenue\"},{\"line\":17,\"amount\":\"318.40\",\"category\":\"other_debit\"},{\"line\":18,\"amount\":\"2800.00\",\"category\":\"revenue\"},{\"line\":19,\"amount\":\"4280.75\",\"category\":\"other_debit\"},{\"line\":20,\"amount\":\"2210.00\",\"category\":\"revenue\"},{\"line\":21,\"amount\":\"640.00\",\"category\":\"other_debit\"},{\"line\":22,\"amount\":\"1000.00\",\"category\":\"revenue\"},{\"line\":23,\"amount\":\"92.18\",\"category\":\"other_debit\"}],\"route\":\"ready_for_underwriter\"}",
+ "cost": 0.0010040000000000001,
+ "ms": 4955,
+ "model": "claude-haiku-5-5"
+}

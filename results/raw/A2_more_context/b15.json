@@ -1,0 +1,9 @@
+{
+ "id": "b15",
+ "variant": "A2_more_context",
+ "at": "2026-12-25T03:27:23.379Z",
+ "output": "{\"fields\":{\"legal_name\":\"Lowtide Marine Repair Corp\",\"ein\":\"59-2201847\",\"business_start_date\":\"Aug 3, 2009\",\"requested_amount\":\"$28,500\",\"account_holder\":\"LOWTIDE MARINE REPAIR\",\"beginning_balance\":\"$12,660.09\",\"ending_balance\":\"$20,490.54\"},\"transactions\":[{\"line\":12,\"amount\":\"3,900.00\",\"category\":\"revenue\"},{\"line\":13,\"amount\":\"2,145.60\",\"category\":\"revenue\"},{\"line\":14,\"amount\":\"3,870.00\",\"category\":\"other_debit\"},{\"line\":15,\"amount\":\"10,000.00\",\"category\":\"financing_proceeds\"},{\"line\":16,\"amount\":\"5,250.00\",\"category\":\"other_debit\"},{\"line\":17,\"amount\":\"1,800.00\",\"category\":\"revenue\"},{\"line\":18,\"amount\":\"1,800.00\",\"category\":\"other_debit\"},{\"line\":19,\"amount\":\"12.00\",\"category\":\"nsf_fee\"},{\"line\":20,\"amount\":\"1,812.00\",\"category\":\"revenue\"},{\"line\":21,\"amount\":\"1,435.75\",\"category\":\"other_debit\"},{\"line\":22,\"amount\":\"6,422.00\",\"category\":\"revenue\"},{\"line\":23,\"amount\":\"5,250.00\",\"category\":\"other_debit\"},{\"line\":24,\"amount\":\"274.90\",\"category\":\"refund_in\"},{\"line\":25,\"amount\":\"906.30\",\"category\":\"other_debit\"}],\"route\":\"ready_for_underwriter\"}",
+ "cost": 0.0016784,
+ "ms": 7467,
+ "model": "claude-haiku-5-5"
+}

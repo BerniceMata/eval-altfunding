@@ -1,0 +1,9 @@
+{
+ "id": "b10",
+ "variant": "A4_missing_input",
+ "at": "2026-12-25T03:28:45.596Z",
+ "output": "{\n  \"fields\": {\n    \"legal_name\": \"Ashgrove Fitness Studio LLC\",\n    \"ein\": \"82-5107739\",\n    \"business_start_date\": \"05/20/2021\",\n    \"requested_amount\": null,\n    \"account_holder\": \"Ashgrove Fitness Studio, LLC\",\n    \"beginning_balance\": \"15,002.12\",\n    \"ending_balance\": null\n  },\n  \"transactions\": [\n    {\"line\": 15, \"amount\": \"9,612.00\", \"category\": \"revenue\"},\n    {\"line\": 16, \"amount\": \"5,200.00\", \"category\": \"other_debit\"},\n    {\"line\": 17, \"amount\": \"1,340.50\", \"category\": \"revenue\"},\n    {\"line\": 18, \"amount\": \"3,822.75\", \"category\": \"other_debit\"},\n    {\"line\": 19, \"amount\": \"160.00\", \"category\": \"revenue\"},\n    {\"line\": 20, \"amount\": \"449.00\", \"category\": \"other_debit\"},\n    {\"line\": 21, \"amount\": \"1,588.25\", \"category\": \"revenue\"},\n    {\"line\": 22, \"amount\": \"3,822.75\", \"category\": \"other_debit\"},\n    {\"line\": 23, \"amount\": \"2,500.00\", \"category\": \"own_funds_in\"},\n    {\"line\": 24, \"amount\": \"1,275.40\", \"category\": \"other_debit\"},\n    {\"line\": 25, \"amount\": \"1,466.00\", \"category\": \"revenue\"},\n    {\"line\": 26, \"amount\": \"310.18\", \"category\": \"other_debit\"}\n  ],\n  \"route\": \"human_review\"\n}",
+ "cost": 0.0011788,
+ "ms": 5714,
+ "model": "claude-haiku-5-5"
+}

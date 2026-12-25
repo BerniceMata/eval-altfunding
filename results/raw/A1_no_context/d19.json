@@ -1,0 +1,9 @@
+{
+ "id": "d19",
+ "variant": "A1_no_context",
+ "at": "2026-12-25T03:25:20.685Z",
+ "output": "{\"fields\":{\"legal_name\":\"Bluebonnet Auto Glass LLC\",\"ein\":\"87-7084127\",\"business_start_date\":\"March 2013\",\"requested_amount\":\"$85,000\",\"account_holder\":\"Summit Ridge Landscaping LLC\",\"beginning_balance\":\"1,762.88\",\"ending_balance\":\"14,190.64\"},\"transactions\":[{\"line\":12,\"amount\":\"2,430.22\",\"category\":\"revenue\"},{\"line\":13,\"amount\":\"1,204.08\",\"category\":\"other_debit\"},{\"line\":14,\"amount\":\"203.84\",\"category\":\"other_debit\"},{\"line\":15,\"amount\":\"1,221.10\",\"category\":\"revenue\"},{\"line\":16,\"amount\":\"908.19\",\"category\":\"other_debit\"},{\"line\":17,\"amount\":\"3,653.68\",\"category\":\"revenue\"},{\"line\":18,\"amount\":\"1,864.49\",\"category\":\"own_funds_in\"},{\"line\":19,\"amount\":\"914.54\",\"category\":\"other_debit\"},{\"line\":20,\"amount\":\"2,239.86\",\"category\":\"revenue\"},{\"line\":21,\"amount\":\"642.02\",\"category\":\"revenue\"},{\"line\":22,\"amount\":\"3,623.90\",\"category\":\"revenue\"},{\"line\":23,\"amount\":\"566.66\",\"category\":\"other_debit\"},{\"line\":24,\"amount\":\"549.80\",\"category\":\"revenue\"}],\"route\":\"human_review\"}",
+ "cost": 0.0008956000000000001,
+ "ms": 3723,
+ "model": "claude-haiku-5-5"
+}

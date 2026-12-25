@@ -1,0 +1,9 @@
+{
+ "id": "d07",
+ "variant": "A2_more_context",
+ "at": "2026-12-25T03:27:16.975Z",
+ "output": "{\"fields\":{\"legal_name\":\"Corner Thread Tailors Inc\",\"ein\":null,\"business_start_date\":\"June 2018\",\"requested_amount\":\"$15,000\",\"account_holder\":\"Corner Thread Tailors\",\"beginning_balance\":\"6,221.22\",\"ending_balance\":\"19,525.78\"},\"transactions\":[{\"line\":11,\"amount\":\"3,907.43\",\"category\":\"revenue\"},{\"line\":12,\"amount\":\"3,209.78\",\"category\":\"revenue\"},{\"line\":13,\"amount\":\"550.63\",\"category\":\"revenue\"},{\"line\":14,\"amount\":\"3,933.12\",\"category\":\"revenue\"},{\"line\":15,\"amount\":\"1,739.30\",\"category\":\"other_debit\"},{\"line\":16,\"amount\":\"3,322.52\",\"category\":\"revenue\"},{\"line\":17,\"amount\":\"1,700.59\",\"category\":\"other_debit\"},{\"line\":18,\"amount\":\"841.83\",\"category\":\"revenue\"},{\"line\":19,\"amount\":\"3,649.83\",\"category\":\"revenue\"},{\"line\":20,\"amount\":\"830.17\",\"category\":\"other_debit\"},{\"line\":21,\"amount\":\"392.47\",\"category\":\"other_debit\"},{\"line\":22,\"amount\":\"1,689.41\",\"category\":\"other_debit\"},{\"line\":23,\"amount\":\"986.54\",\"category\":\"other_debit\"},{\"line\":24,\"amount\":\"530.32\",\"category\":\"other_debit\"},{\"line\":25,\"amount\":\"1,758.22\",\"category\":\"revenue\"}],\"route\":\"request_docs\"}",
+ "cost": 0.0013563,
+ "ms": 5232,
+ "model": "claude-haiku-5-5"
+}

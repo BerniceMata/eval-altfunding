@@ -1,0 +1,9 @@
+{
+ "id": "b16",
+ "variant": "A4_missing_input",
+ "at": "2026-12-25T03:28:56.104Z",
+ "output": "{\n  \"fields\": {\n    \"legal_name\": \"Poppyseed Early Learning Center LLC\",\n    \"ein\": \"88-1256047\",\n    \"business_start_date\": \"08/28/2022\",\n    \"requested_amount\": \"$20,000\",\n    \"account_holder\": null,\n    \"beginning_balance\": \"$6,882.40\",\n    \"ending_balance\": null\n  },\n  \"transactions\": [\n    {\"line\": 12, \"amount\": \"4,560.00\", \"category\": \"revenue\"},\n    {\"line\": 13, \"amount\": \"3,100.00\", \"category\": \"other_debit\"},\n    {\"line\": 14, \"amount\": \"385.00\", \"category\": \"revenue\"},\n    {\"line\": 15, \"amount\": \"1,200.00\", \"category\": \"own_funds_in\"},\n    {\"line\": 16, \"amount\": \"4,815.20\", \"category\": \"other_debit\"},\n    {\"line\": 17, \"amount\": \"2,940.00\", \"category\": \"revenue\"},\n    {\"line\": 18, \"amount\": \"743.18\", \"category\": \"refund_in\"},\n    {\"line\": 19, \"amount\": \"366.45\", \"category\": \"other_debit\"},\n    {\"line\": 20, \"amount\": \"4,610.00\", \"category\": \"revenue\"},\n    {\"line\": 21, \"amount\": \"4,815.20\", \"category\": \"other_debit\"},\n    {\"line\": 22, \"amount\": \"218.00\", \"category\": \"other_debit\"},\n    {\"line\": 23, \"amount\": \"410.00\", \"category\": \"revenue\"}\n  ],\n  \"route\": \"request_docs\"\n}",
+ "cost": 0.0009856,
+ "ms": 4035,
+ "model": "claude-haiku-5-5"
+}

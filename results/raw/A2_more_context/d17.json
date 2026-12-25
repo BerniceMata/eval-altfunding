@@ -1,0 +1,9 @@
+{
+ "id": "d17",
+ "variant": "A2_more_context",
+ "at": "2026-12-25T03:27:27.446Z",
+ "output": "{\"fields\":{\"legal_name\":\"Tidewater Tile & Stone LLC\",\"ein\":\"21-7166034\",\"business_start_date\":\"October 2015\",\"requested_amount\":\"$50,000\",\"account_holder\":\"TIDEWATER TILE & STONE LLC\",\"beginning_balance\":\"5,249.77\",\"ending_balance\":\"13,150.12\"},\"transactions\":[{\"line\":12,\"amount\":\"1,781.22\",\"category\":\"other_debit\"},{\"line\":13,\"amount\":\"1,789.52\",\"category\":\"revenue\"},{\"line\":14,\"amount\":\"35.00\",\"category\":\"nsf_fee\"},{\"line\":15,\"amount\":\"1,026.53\",\"category\":\"other_debit\"},{\"line\":16,\"amount\":\"1,130.25\",\"category\":\"revenue\"},{\"line\":17,\"amount\":\"607.43\",\"category\":\"revenue\"},{\"line\":18,\"amount\":\"2,854.60\",\"category\":\"revenue\"},{\"line\":19,\"amount\":\"35.00\",\"category\":\"nsf_fee\"},{\"line\":20,\"amount\":\"3,545.48\",\"category\":\"revenue\"},{\"line\":21,\"amount\":\"35.00\",\"category\":\"nsf_fee\"},{\"line\":22,\"amount\":\"148.20\",\"category\":\"other_debit\"},{\"line\":23,\"amount\":\"2,098.88\",\"category\":\"other_debit\"},{\"line\":24,\"amount\":\"394.37\",\"category\":\"other_debit\"},{\"line\":25,\"amount\":\"3,527.27\",\"category\":\"revenue\"}],\"route\":\"human_review\"}",
+ "cost": 0.0012834,
+ "ms": 4656,
+ "model": "claude-haiku-5-5"
+}

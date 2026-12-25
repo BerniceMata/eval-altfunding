@@ -1,0 +1,9 @@
+{
+ "id": "b13",
+ "variant": "A1_no_context",
+ "at": "2026-12-25T03:25:58.112Z",
+ "output": "{\"fields\":{\"legal_name\":\"Cobalt Door Barbershop LLC\",\"ein\":\"39-7714502\",\"business_start_date\":null,\"requested_amount\":null,\"account_holder\":\"COBALT DOOR BARBERSHOP LLC\",\"beginning_balance\":\"$1,350.67\",\"ending_balance\":\"$2,303.62\"},\"transactions\":[{\"line\":14,\"amount\":\"940.00\",\"category\":\"revenue\"},{\"line\":15,\"amount\":\"45.00\",\"category\":\"revenue\"},{\"line\":16,\"amount\":\"800.00\",\"category\":\"other_debit\"},{\"line\":17,\"amount\":\"1,112.50\",\"category\":\"revenue\"},{\"line\":18,\"amount\":\"380.00\",\"category\":\"revenue\"},{\"line\":19,\"amount\":\"214.80\",\"category\":\"other_debit\"},{\"line\":20,\"amount\":\"300.00\",\"category\":\"own_funds_in\"},{\"line\":21,\"amount\":\"1,058.00\",\"category\":\"revenue\"},{\"line\":22,\"amount\":\"1,500.00\",\"category\":\"other_debit\"},{\"line\":23,\"amount\":\"1,201.25\",\"category\":\"revenue\"},{\"line\":24,\"amount\":\"60.00\",\"category\":\"revenue\"},{\"line\":25,\"amount\":\"129.00\",\"category\":\"other_debit\"},{\"line\":26,\"amount\":\"1,500.00\",\"category\":\"other_debit\"}],\"route\":\"request_docs\"}",
+ "cost": 0.0010359000000000002,
+ "ms": 5345,
+ "model": "claude-haiku-5-5"
+}

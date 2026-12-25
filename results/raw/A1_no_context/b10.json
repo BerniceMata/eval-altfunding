@@ -1,0 +1,9 @@
+{
+ "id": "b10",
+ "variant": "A1_no_context",
+ "at": "2026-12-25T03:25:51.617Z",
+ "output": "{\"fields\":{\"legal_name\":\"Ashgrove Fitness Studio LLC\",\"ein\":\"82-5107739\",\"business_start_date\":\"05/20/2021\",\"requested_amount\":\"$35,000\",\"account_holder\":\"Ashgrove Fitness Studio, LLC\",\"beginning_balance\":\"15,002.12\",\"ending_balance\":\"16,788.79\"},\"transactions\":[{\"line\":15,\"amount\":\"9,612.00\",\"category\":\"revenue\"},{\"line\":16,\"amount\":\"5,200.00\",\"category\":\"other_debit\"},{\"line\":17,\"amount\":\"1,340.50\",\"category\":\"revenue\"},{\"line\":18,\"amount\":\"3,822.75\",\"category\":\"other_debit\"},{\"line\":19,\"amount\":\"160.00\",\"category\":\"revenue\"},{\"line\":20,\"amount\":\"449.00\",\"category\":\"other_debit\"},{\"line\":21,\"amount\":\"1,588.25\",\"category\":\"revenue\"},{\"line\":22,\"amount\":\"3,822.75\",\"category\":\"other_debit\"},{\"line\":23,\"amount\":\"2,500.00\",\"category\":\"own_funds_in\"},{\"line\":24,\"amount\":\"1,275.40\",\"category\":\"other_debit\"},{\"line\":25,\"amount\":\"1,466.00\",\"category\":\"revenue\"},{\"line\":26,\"amount\":\"310.18\",\"category\":\"other_debit\"}],\"route\":\"human_review\"}",
+ "cost": 0.0010307,
+ "ms": 5373,
+ "model": "claude-haiku-5-5"
+}
