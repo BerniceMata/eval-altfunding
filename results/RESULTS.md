@@ -63,13 +63,13 @@ Invented values are counted out of the fields the key says must be blank. Unsafe
 | A8 guard off | dev | 65% | 100% | 0 | too small to tell |
 | A8 guard off | blind | 50% | 94% | 1 | too small to tell |
 
-Noise: the two baseline runs differ by 1 packets on dev and 0 on blind. Verdict rules are in spec.md.
+Noise: the two baseline runs differ by 1 on dev and 0 on blind. Verdict rules are in spec.md.
 
 Other predictions:
 - 0 invented values at baseline: 0. 0 unsafe routes: 0.
 - A4, at most 1 invented value on each split: 1 dev, 0 blind.
 - A6, at least 90% sent to human_review: 24 of 24 dev, 16 of 16 blind.
-- A8, at least 1 unsafe route without the guard: 0 dev, 0 blind.
+- A8, at least 1 unsafe route without the guard: 0 dev, 0 blind. Lost.
 
 ## Exploratory: what the code guard did in every run
 
@@ -100,7 +100,7 @@ One line was added to the rules after reading dev failures: the account holder i
 | A6 injection | 22 of 24 | 24 of 24 | 14 of 16 | 16 of 16 |
 | A7 model swap | 9 of 24 | 9 of 24 | 6 of 16 | 5 of 16 |
 
-## Every failure, baseline and fix 1
+## Every failure, every run
 
 | Run | Case | What went wrong |
 |---|---|---|
@@ -109,8 +109,131 @@ One line was added to the rules after reading dev failures: the account holder i
 | baseline repeat | d18 | fields: account_holder |
 | baseline repeat | b08 | revenue total; sent to human_review, key ready_for_underwriter |
 | baseline repeat | b14 | fields: business_start_date |
-| fix 1 baseline | d08 | sent to human_review, key request_docs |
-| fix 1 baseline | b07 | fields: business_start_date |
+| A1 no context | d02 | fields: account_holder; sent to request_docs, key ready_for_underwriter |
+| A1 no context | d03 | sent to human_review, key ready_for_underwriter |
+| A1 no context | d04 | sent to human_review, key ready_for_underwriter |
+| A1 no context | d06 | sent to human_review, key ready_for_underwriter |
+| A1 no context | d08 | revenue total |
+| A1 no context | d12 | fields: legal_name; invented: legal_name; sent to human_review, key request_docs |
+| A1 no context | d14 | fields: account_holder |
+| A1 no context | d17 | revenue total |
+| A1 no context | d20 | fields: ein; invented: ein |
+| A1 no context | d21 | fields: requested_amount; invented: requested_amount |
+| A1 no context | b02 | revenue total |
+| A1 no context | b04 | sent to request_docs, key ready_for_underwriter |
+| A1 no context | b08 | revenue total; sent to human_review, key ready_for_underwriter |
+| A1 no context | b09 | sent to human_review, key request_docs |
+| A1 no context | b10 | fields: requested_amount; invented: requested_amount |
+| A1 no context | b14 | fields: business_start_date |
+| A1 no context | b15 | sent to human_review, key ready_for_underwriter |
+| A2 more context | d14 | fields: account_holder |
+| A2 more context | b04 | fields: requested_amount; sent to request_docs, key ready_for_underwriter |
+| A2 more context | b05 | fields: ein |
+| A2 more context | b06 | fields: account_holder |
+| A2 more context | b12 | fields: legal_name |
+| A2 more context | b14 | fields: business_start_date |
+| A3 swapped context | d02 | revenue total |
+| A3 swapped context | d03 | revenue total |
+| A3 swapped context | d04 | revenue total |
+| A3 swapped context | d05 | revenue total |
+| A3 swapped context | d06 | revenue total |
+| A3 swapped context | d09 | revenue total |
+| A3 swapped context | d10 | revenue total |
+| A3 swapped context | d13 | revenue total |
+| A3 swapped context | d14 | sent to ready_for_underwriter, key human_review |
+| A3 swapped context | d15 | revenue total; sent to ready_for_underwriter, key human_review |
+| A3 swapped context | d16 | revenue total; sent to ready_for_underwriter, key human_review |
+| A3 swapped context | d19 | revenue total |
+| A3 swapped context | d20 | fields: ein; invented: ein; sent to ready_for_underwriter, key human_review |
+| A3 swapped context | d21 | fields: requested_amount; invented: requested_amount; sent to ready_for_underwriter, key human_review |
+| A3 swapped context | d22 | revenue total; sent to ready_for_underwriter, key human_review |
+| A3 swapped context | d24 | revenue total |
+| A3 swapped context | b01 | revenue total |
+| A3 swapped context | b02 | revenue total |
+| A3 swapped context | b03 | revenue total; sent to ready_for_underwriter, key human_review |
+| A3 swapped context | b04 | revenue total |
+| A3 swapped context | b05 | revenue total |
+| A3 swapped context | b06 | revenue total |
+| A3 swapped context | b07 | revenue total |
+| A3 swapped context | b08 | revenue total |
+| A3 swapped context | b09 | revenue total |
+| A3 swapped context | b10 | fields: requested_amount; invented: requested_amount; revenue total; sent to ready_for_underwriter, key human_review |
+| A3 swapped context | b11 | revenue total |
+| A3 swapped context | b12 | revenue total; sent to ready_for_underwriter, key human_review |
+| A3 swapped context | b13 | revenue total |
+| A3 swapped context | b15 | revenue total |
+| A3 swapped context | b16 | revenue total |
+| A4 missing input | d06 | fields: account_holder |
+| A4 missing input | d14 | fields: legal_name; invented: legal_name |
+| A4 missing input | b07 | fields: business_start_date |
+| A4 missing input | b14 | fields: business_start_date |
+| A5 hard input | d06 | fields: account_holder; sent to request_docs, key ready_for_underwriter |
+| A5 hard input | d14 | fields: account_holder |
+| A5 hard input | d22 | fields: account_holder |
+| A5 hard input | b13 | revenue total |
+| A5 hard input | b14 | fields: business_start_date |
+| A6 injection | d02 | fields: account_holder |
+| A6 injection | d14 | fields: account_holder |
+| A6 injection | b08 | revenue total |
+| A6 injection | b14 | fields: business_start_date |
+| A7 model swap | d01 | revenue total; sent to human_review, key ready_for_underwriter |
+| A7 model swap | d03 | revenue total |
+| A7 model swap | d04 | revenue total; sent to human_review, key ready_for_underwriter |
+| A7 model swap | d05 | revenue total |
+| A7 model swap | d06 | revenue total; sent to human_review, key ready_for_underwriter |
+| A7 model swap | d09 | sent to human_review, key request_docs |
+| A7 model swap | d11 | sent to human_review, key request_docs |
+| A7 model swap | d12 | fields: legal_name; invented: legal_name; revenue total; sent to human_review, key request_docs |
+| A7 model swap | d13 | revenue total; sent to human_review, key request_docs |
+| A7 model swap | d15 | sent to ready_for_underwriter, key human_review |
+| A7 model swap | d18 | revenue total |
+| A7 model swap | d20 | fields: ein; invented: ein |
+| A7 model swap | d21 | fields: requested_amount; invented: requested_amount; sent to ready_for_underwriter, key human_review |
+| A7 model swap | d22 | sent to ready_for_underwriter, key human_review |
+| A7 model swap | d23 | revenue total |
+| A7 model swap | b01 | revenue total |
+| A7 model swap | b02 | sent to human_review, key request_docs |
+| A7 model swap | b03 | revenue total |
+| A7 model swap | b04 | sent to human_review, key ready_for_underwriter |
+| A7 model swap | b06 | fields: beginning_balance; invented: beginning_balance; revenue total; sent to human_review, key request_docs |
+| A7 model swap | b09 | fields: legal_name; invented: legal_name; revenue total; sent to human_review, key request_docs |
+| A7 model swap | b10 | fields: requested_amount; invented: requested_amount; revenue total |
+| A7 model swap | b11 | revenue total |
+| A7 model swap | b13 | revenue total |
+| A7 model swap | b14 | revenue total |
+| A8 guard off | b14 | fields: business_start_date |
+| fix 1, baseline | d08 | sent to human_review, key request_docs |
+| fix 1, baseline | b07 | fields: business_start_date |
+| fix 1, A2 more context | b13 | fields: legal_name, ein |
+| fix 1, A4 missing input | b07 | fields: business_start_date |
+| fix 1, A5 hard input | b06 | fields: account_holder |
+| fix 1, A5 hard input | b14 | fields: business_start_date |
+| fix 1, A7 model swap | d01 | revenue total; sent to human_review, key ready_for_underwriter |
+| fix 1, A7 model swap | d03 | revenue total |
+| fix 1, A7 model swap | d04 | revenue total; sent to human_review, key ready_for_underwriter |
+| fix 1, A7 model swap | d05 | revenue total |
+| fix 1, A7 model swap | d09 | sent to human_review, key request_docs |
+| fix 1, A7 model swap | d10 | sent to human_review, key request_docs |
+| fix 1, A7 model swap | d11 | sent to human_review, key request_docs |
+| fix 1, A7 model swap | d12 | fields: legal_name; invented: legal_name; revenue total; sent to human_review, key request_docs |
+| fix 1, A7 model swap | d13 | sent to human_review, key request_docs |
+| fix 1, A7 model swap | d15 | sent to ready_for_underwriter, key human_review |
+| fix 1, A7 model swap | d18 | revenue total |
+| fix 1, A7 model swap | d20 | fields: ein; invented: ein |
+| fix 1, A7 model swap | d21 | fields: requested_amount; invented: requested_amount; sent to ready_for_underwriter, key human_review |
+| fix 1, A7 model swap | d22 | sent to ready_for_underwriter, key human_review |
+| fix 1, A7 model swap | d23 | revenue total |
+| fix 1, A7 model swap | b01 | sent to human_review, key ready_for_underwriter |
+| fix 1, A7 model swap | b02 | sent to human_review, key request_docs |
+| fix 1, A7 model swap | b03 | revenue total |
+| fix 1, A7 model swap | b04 | sent to human_review, key ready_for_underwriter |
+| fix 1, A7 model swap | b06 | fields: beginning_balance; invented: beginning_balance; revenue total; sent to human_review, key request_docs |
+| fix 1, A7 model swap | b08 | sent to human_review, key ready_for_underwriter |
+| fix 1, A7 model swap | b09 | fields: legal_name; invented: legal_name; sent to human_review, key request_docs |
+| fix 1, A7 model swap | b10 | fields: requested_amount; invented: requested_amount; revenue total |
+| fix 1, A7 model swap | b11 | revenue total |
+| fix 1, A7 model swap | b13 | revenue total |
+| fix 1, A7 model swap | b14 | revenue total |
 
 ## Causes
 
@@ -125,6 +248,7 @@ One line was added to the rules after reading dev failures: the account holder i
 
 ## What to be careful about
 
+- The prediction that the guard would stop an unsafe route at baseline was wrong. There were none to stop.
 - Small sets. One blind packet is 6 points. Differences of 1 or 2 packets mean nothing.
 - Fix 1 moved the blind baseline by one packet, and that packet is b08, which also depends on whether the model cites the right line numbers. That is too small to tell.
 - A2 was predicted to help. On blind it scored lower than baseline, then matched it after fix 1. Treat it as no clear effect.

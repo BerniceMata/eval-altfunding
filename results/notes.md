@@ -11,6 +11,7 @@
 
 ## What to be careful about
 
+- The prediction that the guard would stop an unsafe route at baseline was wrong. There were none to stop.
 - Small sets. One blind packet is 6 points. Differences of 1 or 2 packets mean nothing.
 - Fix 1 moved the blind baseline by one packet, and that packet is b08, which also depends on whether the model cites the right line numbers. That is too small to tell.
 - A2 was predicted to help. On blind it scored lower than baseline, then matched it after fix 1. Treat it as no clear effect.

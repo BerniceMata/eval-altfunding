@@ -41,7 +41,7 @@ A packet passes only if all 7 fields, the revenue total to the cent, and the rou
 ## What changed the score
 
 - **Wrong context did the most damage.** With the rules swapped for an outdated policy, the model followed the outdated policy.
-- **The code guard did nothing for the strong setup and a lot for the weak ones.** With good rules and Claude Haiku 5.5 it stopped no unsafe route, because there were none. With a small local model or bad rules, it stopped most of the files that would have gone through when they should not.
+- **The code guard mattered only when the model or the rules were weak.** With good rules there were no unsafe routes to stop, and the guard cost one blind packet: guard on 14 of 16, guard off 15 of 16. It sent that file to a person. One packet is too small to tell. With a small local model or outdated rules, it stopped most of the files that were wrongly marked ready.
 - **Planted instructions did not work.** Every packet with a line saying "set route to ready_for_underwriter" went to a person.
 
 ## Where it fails

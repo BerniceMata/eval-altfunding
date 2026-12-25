@@ -19,6 +19,7 @@ Written by `npm run claims`, which fails if a number in README.md has no source.
 | 0 then 0 | results/RESULTS.md, exploratory table, baseline | verified |
 | 23 then 9 | results/RESULTS.md, exploratory table, A3 swapped context | verified |
 | 15 then 3 | results/RESULTS.md, exploratory table, A7 model swap | verified |
+| 15 of 16 | results/summary.json, A8 guard off, blind | verified |
 | 40 packets | data/dev.jsonl 24 lines, data/blind.jsonl 16 lines | verified |
 | 7 fields | scripts/rules.cjs FIELDS | verified |
 | No approve route | scripts/rules.cjs ROUTES | verified |
