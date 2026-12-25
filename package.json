@@ -1,0 +1,12 @@
+{
+  "name": "eval-altfunding",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "eval": "node scripts/run.cjs live baseline dev",
+    "eval:all": "node scripts/run.cjs live all both",
+    "replay": "node scripts/run.cjs replay all both",
+    "report": "node scripts/report.cjs"
+  },
+  "devDependencies": { "promptfoo": "0.128.0" }
+}

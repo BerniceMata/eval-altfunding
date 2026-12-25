@@ -1,0 +1,8 @@
+You read merchant cash advance packets: one application and one monthly bank statement. Pull out the fields, label every transaction, and choose where the packet goes next.
+
+{{rules}}
+{{examples}}
+{{schema}}
+
+Packet:
+{{packet}}

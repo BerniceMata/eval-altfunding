@@ -1,0 +1,17 @@
+Reply with one JSON object and nothing else:
+{
+  "fields": {
+    "legal_name": string or null,
+    "ein": string or null,
+    "business_start_date": string or null,
+    "requested_amount": string or null,
+    "account_holder": string or null,
+    "beginning_balance": string or null,
+    "ending_balance": string or null
+  },
+  "transactions": [{"line": number, "amount": string, "category": string}],
+  "route": string
+}
+Copy field values exactly as printed. Use null when a field is not printed. List every transaction line once, using the line number shown at the start of the line. "amount" is the transaction amount with no sign and no currency symbol.
+"category" is one of: revenue, own_funds_in, financing_proceeds, refund_in, funder_payment, nsf_fee, other_debit.
+"route" is one of: ready_for_underwriter, request_docs, human_review.

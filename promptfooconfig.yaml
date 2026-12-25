@@ -1,0 +1,13 @@
+# npm run eval : baseline on dev, live.   npm run replay : regrade every saved output, no key needed.
+description: AFG Applied AI Engineer, application and bank statement packets
+prompts:
+  - file://prompts/baseline.txt
+providers:
+  - file://scripts/provider.cjs
+tests: file://scripts/tests.cjs
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://scripts/grade.cjs
+evaluateOptions:
+  maxConcurrency: 6

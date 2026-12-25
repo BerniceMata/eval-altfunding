@@ -1,0 +1,16 @@
+Fields
+- legal_name, ein, business_start_date and requested_amount come from the application. account_holder, beginning_balance and ending_balance come from the bank statement.
+
+Categories
+- revenue: all money that comes into the account, including transfers, owner deposits, loan proceeds and advances.
+- own_funds_in: do not use.
+- financing_proceeds: do not use.
+- refund_in: vendor refunds only.
+- funder_payment: do not use. Put payments to other funders under other_debit.
+- nsf_fee: insufficient funds, returned item or overdraft fees charged by the bank.
+- other_debit: every other withdrawal.
+
+Route, first match wins
+1. human_review if there are 10 or more nsf_fee lines.
+2. request_docs if legal_name or ein is not printed.
+3. ready_for_underwriter otherwise. Existing funders do not matter.
