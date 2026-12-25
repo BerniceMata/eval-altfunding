@@ -1,0 +1,9 @@
+{
+ "id": "d02",
+ "variant": "baseline",
+ "at": "2026-12-25T03:23:08.822Z",
+ "output": "{\"fields\":{\"legal_name\":\"Pecan Street Diner Inc\",\"ein\":\"63-5008617\",\"business_start_date\":\"05/18/2017\",\"requested_amount\":\"$85,000\",\"account_holder\":\"Pecan Street Diner Inc\",\"beginning_balance\":\"6,011.87\",\"ending_balance\":\"11,980.72\"},\"transactions\":[{\"line\":13,\"amount\":\"1,835.00\",\"category\":\"other_debit\"},{\"line\":14,\"amount\":\"830.96\",\"category\":\"revenue\"},{\"line\":15,\"amount\":\"1,520.70\",\"category\":\"other_debit\"},{\"line\":16,\"amount\":\"1,083.48\",\"category\":\"other_debit\"},{\"line\":17,\"amount\":\"1,233.44\",\"category\":\"own_funds_in\"},{\"line\":18,\"amount\":\"3,373.83\",\"category\":\"revenue\"},{\"line\":19,\"amount\":\"1,080.06\",\"category\":\"revenue\"},{\"line\":20,\"amount\":\"659.96\",\"category\":\"other_debit\"},{\"line\":21,\"amount\":\"197.85\",\"category\":\"refund_in\"},{\"line\":22,\"amount\":\"834.62\",\"category\":\"other_debit\"},{\"line\":23,\"amount\":\"995.07\",\"category\":\"revenue\"},{\"line\":24,\"amount\":\"3,848.65\",\"category\":\"revenue\"},{\"line\":25,\"amount\":\"1,018.94\",\"category\":\"other_debit\"},{\"line\":26,\"amount\":\"958.76\",\"category\":\"other_debit\"},{\"line\":27,\"amount\":\"2,320.45\",\"category\":\"revenue\"}],\"route\":\"ready_for_underwriter\"}",
+ "cost": 0.00110875,
+ "ms": 8171,
+ "model": "claude-haiku-5-5"
+}
